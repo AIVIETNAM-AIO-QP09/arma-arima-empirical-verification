@@ -26,7 +26,8 @@ def test_table_outputs_are_safe():
     md, tx = to_markdown(df, "cap"), to_latex(df, "tab_x", "cap")
     assert "| n |" in md and "| N |" not in md          # không viết hoa ký hiệu n
     assert "nan" not in md and "True" not in md and "Có" in md
-    assert r"\hat{\tau}" in tx and r"\toprule" in tx and r"\label{tab:tab_x}" in tx
+    assert r"\hat{\tau}" in tx and r"\label{tab:tab_x}" in tx
+    assert r"\textbf{n}" in tx and tx.count(r"\hline") == 3
     assert all(ord(c) < 128 or c.isalpha() or c == "–" for c in tx)   # chỉ chữ Latin/Việt và gạch ngang (ô trống)
 
 

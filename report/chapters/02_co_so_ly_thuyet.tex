@@ -8,20 +8,17 @@ Chương này tổng hợp kiến thức lý thuyết mà các chương sau dùn
 \begin{table}[H]
 \centering\small
 \caption{Các ký hiệu chính}\label{tab:kyhieu}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{|p{3.4cm}|p{12.6cm}|}
-\toprule
-Ký hiệu & Ý nghĩa \\
-\midrule
-$\{Y_t\}$, $y_1,\dots,y_n$ & chuỗi thời gian, coi như quá trình ngẫu nhiên, và dữ liệu quan sát \\
-$\varepsilon_t\sim WN(0,\sigma^2)$ & nhiễu trắng có trung bình $0$, phương sai $\sigma^2$ \\
-$B$, $\nabla=1-B$, $\nabla_s=1-B^s$ & toán tử lùi $BY_t=Y_{t-1}$, toán tử sai phân và sai phân mùa vụ chu kỳ $s$ \\
-$\gamma(h)$, $\rho(h)$, $\alpha(h)$ & tự hiệp phương sai, tự tương quan và tự tương quan riêng phần tại độ trễ $h$; dạng mẫu: $\hat\gamma(h)$, $\hat\rho(h)$, $\hat\alpha(h)$ \\
-$\phi(z)$, $\theta(z)$ & đa thức AR $1-\phi_1z-\dots-\phi_pz^p$ và đa thức MA $1+\theta_1z+\dots+\theta_qz^q$ \\
-$\psi_j$, $\Psi_j$ & hệ số của $\theta(z)/\phi(z)$ và của $\theta(z)/\{\phi(z)(1-z)^d\}$ \\
-$Q_{LB}(H)$ & thống kê Ljung--Box với $H$ độ trễ \\
-$\hat Y_{n+h|n}$, $e_n(h)$ & dự báo $h$ bước tại thời điểm $n$ và sai số dự báo tương ứng \\
-\bottomrule
+\begin{tabular}{|L{3.4cm}|L{12.6cm}|}
+\hline
+\textbf{Ký hiệu} & \textbf{Ý nghĩa} \\ \hline
+$\{Y_t\}$, $y_1,\dots,y_n$ & chuỗi thời gian, coi như quá trình ngẫu nhiên, và dữ liệu quan sát \\ \hline
+$\varepsilon_t\sim WN(0,\sigma^2)$ & nhiễu trắng có trung bình $0$, phương sai $\sigma^2$ \\ \hline
+$B$, $\nabla=1-B$, $\nabla_s=1-B^s$ & toán tử lùi $BY_t=Y_{t-1}$, toán tử sai phân và sai phân mùa vụ chu kỳ $s$ \\ \hline
+$\gamma(h)$, $\rho(h)$, $\alpha(h)$ & tự hiệp phương sai, tự tương quan và tự tương quan riêng phần tại độ trễ $h$; dạng mẫu: $\hat\gamma(h)$, $\hat\rho(h)$, $\hat\alpha(h)$ \\ \hline
+$\phi(z)$, $\theta(z)$ & đa thức AR $1-\phi_1z-\dots-\phi_pz^p$ và đa thức MA $1+\theta_1z+\dots+\theta_qz^q$ \\ \hline
+$\psi_j$, $\Psi_j$ & hệ số của $\theta(z)/\phi(z)$ và của $\theta(z)/\{\phi(z)(1-z)^d\}$ \\ \hline
+$Q_{LB}(H)$ & thống kê Ljung--Box với $H$ độ trễ \\ \hline
+$\hat Y_{n+h|n}$, $e_n(h)$ & dự báo $h$ bước tại thời điểm $n$ và sai số dự báo tương ứng \\ \hline
 \end{tabular}
 \end{table}
 
@@ -165,17 +162,14 @@ Tính nhân quả phụ thuộc nghiệm của $\phi$, còn tính khả nghịch
 \begin{table}[H]
 \centering\small
 \caption{Nhận dạng mô hình từ ACF và PACF}\label{tab:nhandang}
-\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{|l|l|l|}
-\toprule
-Mô hình & ACF $\rho(h)$ & PACF $\alpha(h)$ \\
-\midrule
-Nhiễu trắng & bằng $0$ với mọi $h\ge1$ & bằng $0$ với mọi $h\ge1$ \\
-AR$(p)$ & suy giảm dần, dạng mũ hoặc dao động tắt dần & bị cắt cụt sau độ trễ $p$ \\
-MA$(q)$ & bị cắt cụt sau độ trễ $q$ & suy giảm dần \\
-ARMA$(p,q)$, $p,q\ge1$ & suy giảm dần & suy giảm dần \\
-Không dừng & suy giảm rất chậm, gần tuyến tính & $\alpha(1)\approx1$ \\
-\bottomrule
+\hline
+\textbf{Mô hình} & \textbf{ACF $\rho(h)$} & \textbf{PACF $\alpha(h)$} \\ \hline
+Nhiễu trắng & bằng $0$ với mọi $h\ge1$ & bằng $0$ với mọi $h\ge1$ \\ \hline
+AR$(p)$ & suy giảm dần, dạng mũ hoặc dao động tắt dần & bị cắt cụt sau độ trễ $p$ \\ \hline
+MA$(q)$ & bị cắt cụt sau độ trễ $q$ & suy giảm dần \\ \hline
+ARMA$(p,q)$, $p,q\ge1$ & suy giảm dần & suy giảm dần \\ \hline
+Không dừng & suy giảm rất chậm, gần tuyến tính & $\alpha(1)\approx1$ \\ \hline
 \end{tabular}
 \end{table}
 

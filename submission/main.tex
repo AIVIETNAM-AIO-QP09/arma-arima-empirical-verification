@@ -130,7 +130,9 @@
 \BeforeBeginEnvironment{codeblock}{\par\noindent\begin{minipage}{\linewidth}}  % không ngắt khối mã giữa hai trang
 \AfterEndEnvironment{codeblock}{\end{minipage}\par}
 
-\renewcommand{\arraystretch}{1.1}  % hàng bảng thoáng hơn khi có đường kẻ dọc
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.3}
 \begin{document}
 
 % ================= TRANG BÌA =================
@@ -175,7 +177,6 @@
 \vspace{0.5cm}
 \textbf{Danh sách sinh viên thực hiện}\\[4pt]
 \normalsize
-\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{|c|l|l|c|p{3.2cm}|}
 	\hline
 	\textbf{STT} & \textbf{Họ} & \textbf{Tên} & \textbf{MSSV} & \textbf{Ghi chú} \\
@@ -256,49 +257,42 @@ Trong 84 cặp nội dung và bộ dữ liệu được kiểm chứng, 70 cặp
 
 \begin{center}
 \small
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{|p{2.6cm}|p{14.4cm}|}
-\toprule
-Ký hiệu & Ý nghĩa \\
-\midrule
-\multicolumn{2}{|l|}{\textit{Bộ dữ liệu}} \\
-HU & Hồ Huron: mực nước hồ hằng năm \\
-LY & Linh miêu: logarit số linh miêu bị bẫy hằng năm \\
-DR & DAX dạng suất sinh lợi: suất sinh lợi log hằng ngày của chỉ số DAX \\
-NI & Nile: lưu lượng hằng năm của sông Nile \\
-AP & AirPassengers: logarit số hành khách hàng không hằng tháng \\
-DP & DAX dạng log giá: logarit giá đóng cửa hằng ngày của chỉ số DAX \\
-DAX, SMI & chỉ số chứng khoán của Đức, chỉ số chứng khoán của Thụy Sĩ \\
-DL1--DL6 & nguồn dữ liệu đánh số trong mục Tài liệu tham khảo \\
-\midrule
-\multicolumn{2}{|l|}{\textit{Mô hình}} \\
-AR & tự hồi quy (autoregressive) \\
-MA & trung bình trượt (moving average) \\
-ARMA & tự hồi quy trung bình trượt \\
-ARIMA & ARMA cho chuỗi đã lấy sai phân (tích hợp) \\
-SARIMA & ARIMA có thành phần mùa vụ \\
-GARCH & mô hình phương sai có điều kiện thay đổi theo thời gian \\
-$I(d)$ & chuỗi tích hợp bậc $d$, tức chuỗi dừng sau $d$ lần lấy sai phân \\
-WN, iid & nhiễu trắng; độc lập và cùng phân phối \\
-\midrule
-\multicolumn{2}{|l|}{\textit{Phương pháp ước lượng và kiểm định}} \\
-ACF, PACF & hàm tự tương quan, hàm tự tương quan riêng phần \\
-YW, OLS, ML & ước lượng Yule--Walker, bình phương tối thiểu, cực đại hợp lý \\
-LB, $Q_{LB}$ & kiểm định Ljung--Box và thống kê của nó \\
-ADF, KPSS & kiểm định nghiệm đơn vị Dickey--Fuller mở rộng; kiểm định tính dừng Kwiatkowski--Phillips--Schmidt--Shin \\
-DM & kiểm định Diebold--Mariano \\
-AIC, BIC & tiêu chuẩn thông tin Akaike, tiêu chuẩn thông tin Bayes \\
-SD, SE & độ lệch chuẩn; sai số chuẩn \\
-\midrule
-\multicolumn{2}{|l|}{\textit{Thước đo sai số}} \\
-MAE, RMSE & sai số tuyệt đối trung bình; căn bậc hai của sai số bình phương trung bình \\
-MAPE, MASE & sai số phần trăm tuyệt đối trung bình; sai số tuyệt đối trung bình đã chuẩn hóa \\
-MCSE & sai số Monte Carlo của một kết quả mô phỏng \\
-\midrule
-\multicolumn{2}{|l|}{\textit{Quy ước trong báo cáo}} \\
-CH1--CH3 & ba câu hỏi nghiên cứu nêu ở \muc{1.2} \\
-P, M, K & xếp loại phù hợp, phù hợp một phần, không phù hợp \\
-\bottomrule
+\begin{tabular}{|L{2.6cm}|L{14.4cm}|}
+\hline
+\textbf{Ký hiệu} & \textbf{Ý nghĩa} \\ \hline
+\multicolumn{2}{|l|}{\textit{Bộ dữ liệu}} \\ \hline
+HU & Hồ Huron: mực nước hồ hằng năm \\ \hline
+LY & Linh miêu: logarit số linh miêu bị bẫy hằng năm \\ \hline
+DR & DAX dạng suất sinh lợi: suất sinh lợi log hằng ngày của chỉ số DAX \\ \hline
+NI & Nile: lưu lượng hằng năm của sông Nile \\ \hline
+AP & AirPassengers: logarit số hành khách hàng không hằng tháng \\ \hline
+DP & DAX dạng log giá: logarit giá đóng cửa hằng ngày của chỉ số DAX \\ \hline
+DAX, SMI & chỉ số chứng khoán của Đức, chỉ số chứng khoán của Thụy Sĩ \\ \hline
+DL1--DL6 & nguồn dữ liệu đánh số trong mục Tài liệu tham khảo \\ \hline
+\multicolumn{2}{|l|}{\textit{Mô hình}} \\ \hline
+AR & tự hồi quy (autoregressive) \\ \hline
+MA & trung bình trượt (moving average) \\ \hline
+ARMA & tự hồi quy trung bình trượt \\ \hline
+ARIMA & ARMA cho chuỗi đã lấy sai phân (tích hợp) \\ \hline
+SARIMA & ARIMA có thành phần mùa vụ \\ \hline
+GARCH & mô hình phương sai có điều kiện thay đổi theo thời gian \\ \hline
+$I(d)$ & chuỗi tích hợp bậc $d$, tức chuỗi dừng sau $d$ lần lấy sai phân \\ \hline
+WN, iid & nhiễu trắng; độc lập và cùng phân phối \\ \hline
+\multicolumn{2}{|l|}{\textit{Phương pháp ước lượng và kiểm định}} \\ \hline
+ACF, PACF & hàm tự tương quan, hàm tự tương quan riêng phần \\ \hline
+YW, OLS, ML & ước lượng Yule--Walker, bình phương tối thiểu, cực đại hợp lý \\ \hline
+LB, $Q_{LB}$ & kiểm định Ljung--Box và thống kê của nó \\ \hline
+ADF, KPSS & kiểm định nghiệm đơn vị Dickey--Fuller mở rộng; kiểm định tính dừng Kwiatkowski--Phillips--Schmidt--Shin \\ \hline
+DM & kiểm định Diebold--Mariano \\ \hline
+AIC, BIC & tiêu chuẩn thông tin Akaike, tiêu chuẩn thông tin Bayes \\ \hline
+SD, SE & độ lệch chuẩn; sai số chuẩn \\ \hline
+\multicolumn{2}{|l|}{\textit{Thước đo sai số}} \\ \hline
+MAE, RMSE & sai số tuyệt đối trung bình; căn bậc hai của sai số bình phương trung bình \\ \hline
+MAPE, MASE & sai số phần trăm tuyệt đối trung bình; sai số tuyệt đối trung bình đã chuẩn hóa \\ \hline
+MCSE & sai số Monte Carlo của một kết quả mô phỏng \\ \hline
+\multicolumn{2}{|l|}{\textit{Quy ước trong báo cáo}} \\ \hline
+CH1--CH3 & ba câu hỏi nghiên cứu nêu ở \muc{1.2} \\ \hline
+P, M, K & xếp loại phù hợp, phù hợp một phần, không phù hợp \\ \hline
 \end{tabular}
 \end{center}
 
@@ -327,46 +321,42 @@ Về phương pháp, báo cáo dùng mô hình ARMA, ARIMA và ARIMA mùa vụ c
 Nội dung kiểm chứng gồm 28 kết quả lý thuyết, được liệt kê cùng ký hiệu bộ dữ liệu áp dụng trong Bảng~\ref{tab:danhmuc}. Trong số đó, 18 kết quả được kiểm chứng bằng dữ liệu thực, 10 bằng cả dữ liệu thực lẫn mô phỏng.
 
 {\footnotesize
-\begin{longtable}{|p{2.2cm}|p{6.6cm}|p{5.2cm}|p{2.2cm}|}
+\begin{longtable}{|L{2.2cm}|L{6.6cm}|L{5.2cm}|L{2.2cm}|}
 \caption{Danh mục các nội dung kiểm chứng}\label{tab:danhmuc}\\
-\toprule
-Địa chỉ & Nội dung & Ký hiệu bộ dữ liệu áp dụng & Hình thức \\
-\midrule
+\hline
+\textbf{Địa chỉ} & \textbf{Nội dung} & \textbf{Ký hiệu bộ dữ liệu áp dụng} & \textbf{Hình thức} \\ \hline
 \endfirsthead
-\toprule
-Địa chỉ & Nội dung & Ký hiệu bộ dữ liệu áp dụng & Hình thức \\
-\midrule
+\hline
+\textbf{Địa chỉ} & \textbf{Nội dung} & \textbf{Ký hiệu bộ dữ liệu áp dụng} & \textbf{Hình thức} \\ \hline
 \endhead
-\bottomrule
-\endlastfoot
-\ndlk{4.1(a)} & Tính dừng và nhiễu trắng & HU, LY, DR & Dữ liệu thực \\
-\ndlk{4.1(b)} & Tính chất của tự hiệp phương sai & HU, LY, DR & Dữ liệu thực \\
-\ndlk{4.1(c)} & Trung bình mẫu của chuỗi phụ thuộc & HU, LY, DR & Cả hai \\
-\ndlk{4.1(d)} & Quá trình tuyến tính & HU, LY, DR & Dữ liệu thực \\
-\ndlk{4.2(a)} & Mô hình AR(1) & HU, LY, DR & Cả hai \\
-\ndlk{4.2(b)} & Mô hình AR(p) và hệ Yule–Walker & LY, HU, DR & Dữ liệu thực \\
-\ndlk{4.2(c)} & Mô hình AR(2) & HU, LY, DR & Dữ liệu thực \\
-\ndlk{4.2(d)} & Mô hình MA(q) & HU, LY, DR & Cả hai \\
-\ndlk{4.2(e)} & Mô hình ARMA(p, q) & HU, LY, DR & Cả hai \\
-\ndlk{4.3(a)} & Tự tương quan và kiểm định Ljung–Box & HU, LY, DR & Cả hai \\
-\ndlk{4.3(b)} & Tự tương quan riêng phần & HU, LY, DR & Dữ liệu thực \\
-\ndlk{4.3(c)} & Ước lượng tham số & LY, HU, DR & Cả hai \\
-\ndlk{4.3(d)} & Lựa chọn bậc & LY, HU, DR & Dữ liệu thực \\
-\ndlk{4.3(e)} & Chẩn đoán phần dư & HU, LY, DR & Dữ liệu thực \\
-\ndlk{5.1(a)} & Xu thế tất định và ngẫu nhiên & NI, AP, DP & Dữ liệu thực \\
-\ndlk{5.1(b)} & Bước ngẫu nhiên & NI, AP, DP & Cả hai \\
-\ndlk{5.2(a)} & Mô hình ARIMA và độ trôi & NI, AP, DP & Dữ liệu thực \\
-\ndlk{5.2(b)} & Mô hình ARIMA mùa vụ & NI, AP, DP & Dữ liệu thực \\
-\ndlk{5.3(a)} & Sai phân và sai phân quá mức & NI, AP, DP & Cả hai \\
-\ndlk{5.3(b)} & Kiểm định nghiệm đơn vị & NI, AP, DP & Cả hai \\
-\ndlk{6.1(a)} & Ảnh hưởng vĩnh viễn của cú sốc & NI, AP, DP & Dữ liệu thực \\
-\ndlk{6.1(b)} & Làm trơn mũ và mô hình mức cục bộ & NI, AP, DP & Dữ liệu thực \\
-\ndlk{6.2(a)} & Dự báo tối ưu và khoảng dự báo & NI, AP, DP & Cả hai \\
-\ndlk{6.2(b)} & Dự báo trên thang logarit & NI, AP, DP & Dữ liệu thực \\
-\ndlk{6.3(a)} & Mốc chuẩn và thước đo sai số & NI, AP, DP & Dữ liệu thực \\
-\ndlk{6.3(b)} & Gốc cuốn chiếu & NI, AP, DP & Dữ liệu thực \\
-\ndlk{6.3(c)} & Hàm mất mát và kiểm định Diebold–Mariano & NI, AP, DP & Dữ liệu thực \\
-\ndlk{6.3(d)} & Quy trình báo cáo dự báo & NI, AP, DP & Dữ liệu thực \\
+\ndlk{4.1(a)} & Tính dừng và nhiễu trắng & HU, LY, DR & Dữ liệu thực \\ \hline
+\ndlk{4.1(b)} & Tính chất của tự hiệp phương sai & HU, LY, DR & Dữ liệu thực \\ \hline
+\ndlk{4.1(c)} & Trung bình mẫu của chuỗi phụ thuộc & HU, LY, DR & Cả hai \\ \hline
+\ndlk{4.1(d)} & Quá trình tuyến tính & HU, LY, DR & Dữ liệu thực \\ \hline
+\ndlk{4.2(a)} & Mô hình AR(1) & HU, LY, DR & Cả hai \\ \hline
+\ndlk{4.2(b)} & Mô hình AR(p) và hệ Yule–Walker & LY, HU, DR & Dữ liệu thực \\ \hline
+\ndlk{4.2(c)} & Mô hình AR(2) & HU, LY, DR & Dữ liệu thực \\ \hline
+\ndlk{4.2(d)} & Mô hình MA(q) & HU, LY, DR & Cả hai \\ \hline
+\ndlk{4.2(e)} & Mô hình ARMA(p, q) & HU, LY, DR & Cả hai \\ \hline
+\ndlk{4.3(a)} & Tự tương quan và kiểm định Ljung–Box & HU, LY, DR & Cả hai \\ \hline
+\ndlk{4.3(b)} & Tự tương quan riêng phần & HU, LY, DR & Dữ liệu thực \\ \hline
+\ndlk{4.3(c)} & Ước lượng tham số & LY, HU, DR & Cả hai \\ \hline
+\ndlk{4.3(d)} & Lựa chọn bậc & LY, HU, DR & Dữ liệu thực \\ \hline
+\ndlk{4.3(e)} & Chẩn đoán phần dư & HU, LY, DR & Dữ liệu thực \\ \hline
+\ndlk{5.1(a)} & Xu thế tất định và ngẫu nhiên & NI, AP, DP & Dữ liệu thực \\ \hline
+\ndlk{5.1(b)} & Bước ngẫu nhiên & NI, AP, DP & Cả hai \\ \hline
+\ndlk{5.2(a)} & Mô hình ARIMA và độ trôi & NI, AP, DP & Dữ liệu thực \\ \hline
+\ndlk{5.2(b)} & Mô hình ARIMA mùa vụ & NI, AP, DP & Dữ liệu thực \\ \hline
+\ndlk{5.3(a)} & Sai phân và sai phân quá mức & NI, AP, DP & Cả hai \\ \hline
+\ndlk{5.3(b)} & Kiểm định nghiệm đơn vị & NI, AP, DP & Cả hai \\ \hline
+\ndlk{6.1(a)} & Ảnh hưởng vĩnh viễn của cú sốc & NI, AP, DP & Dữ liệu thực \\ \hline
+\ndlk{6.1(b)} & Làm trơn mũ và mô hình mức cục bộ & NI, AP, DP & Dữ liệu thực \\ \hline
+\ndlk{6.2(a)} & Dự báo tối ưu và khoảng dự báo & NI, AP, DP & Cả hai \\ \hline
+\ndlk{6.2(b)} & Dự báo trên thang logarit & NI, AP, DP & Dữ liệu thực \\ \hline
+\ndlk{6.3(a)} & Mốc chuẩn và thước đo sai số & NI, AP, DP & Dữ liệu thực \\ \hline
+\ndlk{6.3(b)} & Gốc cuốn chiếu & NI, AP, DP & Dữ liệu thực \\ \hline
+\ndlk{6.3(c)} & Hàm mất mát và kiểm định Diebold–Mariano & NI, AP, DP & Dữ liệu thực \\ \hline
+\ndlk{6.3(d)} & Quy trình báo cáo dự báo & NI, AP, DP & Dữ liệu thực \\ \hline
 \end{longtable}}
 
 \subsection{Bố cục}
@@ -383,20 +373,17 @@ Chương này tổng hợp kiến thức lý thuyết mà các chương sau dùn
 \begin{table}[H]
 \centering\small
 \caption{Các ký hiệu chính}\label{tab:kyhieu}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{|p{3.4cm}|p{12.6cm}|}
-\toprule
-Ký hiệu & Ý nghĩa \\
-\midrule
-$\{Y_t\}$, $y_1,\dots,y_n$ & chuỗi thời gian, coi như quá trình ngẫu nhiên, và dữ liệu quan sát \\
-$\varepsilon_t\sim WN(0,\sigma^2)$ & nhiễu trắng có trung bình $0$, phương sai $\sigma^2$ \\
-$B$, $\nabla=1-B$, $\nabla_s=1-B^s$ & toán tử lùi $BY_t=Y_{t-1}$, toán tử sai phân và sai phân mùa vụ chu kỳ $s$ \\
-$\gamma(h)$, $\rho(h)$, $\alpha(h)$ & tự hiệp phương sai, tự tương quan và tự tương quan riêng phần tại độ trễ $h$; dạng mẫu: $\hat\gamma(h)$, $\hat\rho(h)$, $\hat\alpha(h)$ \\
-$\phi(z)$, $\theta(z)$ & đa thức AR $1-\phi_1z-\dots-\phi_pz^p$ và đa thức MA $1+\theta_1z+\dots+\theta_qz^q$ \\
-$\psi_j$, $\Psi_j$ & hệ số của $\theta(z)/\phi(z)$ và của $\theta(z)/\{\phi(z)(1-z)^d\}$ \\
-$Q_{LB}(H)$ & thống kê Ljung--Box với $H$ độ trễ \\
-$\hat Y_{n+h|n}$, $e_n(h)$ & dự báo $h$ bước tại thời điểm $n$ và sai số dự báo tương ứng \\
-\bottomrule
+\begin{tabular}{|L{3.4cm}|L{12.6cm}|}
+\hline
+\textbf{Ký hiệu} & \textbf{Ý nghĩa} \\ \hline
+$\{Y_t\}$, $y_1,\dots,y_n$ & chuỗi thời gian, coi như quá trình ngẫu nhiên, và dữ liệu quan sát \\ \hline
+$\varepsilon_t\sim WN(0,\sigma^2)$ & nhiễu trắng có trung bình $0$, phương sai $\sigma^2$ \\ \hline
+$B$, $\nabla=1-B$, $\nabla_s=1-B^s$ & toán tử lùi $BY_t=Y_{t-1}$, toán tử sai phân và sai phân mùa vụ chu kỳ $s$ \\ \hline
+$\gamma(h)$, $\rho(h)$, $\alpha(h)$ & tự hiệp phương sai, tự tương quan và tự tương quan riêng phần tại độ trễ $h$; dạng mẫu: $\hat\gamma(h)$, $\hat\rho(h)$, $\hat\alpha(h)$ \\ \hline
+$\phi(z)$, $\theta(z)$ & đa thức AR $1-\phi_1z-\dots-\phi_pz^p$ và đa thức MA $1+\theta_1z+\dots+\theta_qz^q$ \\ \hline
+$\psi_j$, $\Psi_j$ & hệ số của $\theta(z)/\phi(z)$ và của $\theta(z)/\{\phi(z)(1-z)^d\}$ \\ \hline
+$Q_{LB}(H)$ & thống kê Ljung--Box với $H$ độ trễ \\ \hline
+$\hat Y_{n+h|n}$, $e_n(h)$ & dự báo $h$ bước tại thời điểm $n$ và sai số dự báo tương ứng \\ \hline
 \end{tabular}
 \end{table}
 
@@ -540,17 +527,14 @@ Tính nhân quả phụ thuộc nghiệm của $\phi$, còn tính khả nghịch
 \begin{table}[H]
 \centering\small
 \caption{Nhận dạng mô hình từ ACF và PACF}\label{tab:nhandang}
-\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{|l|l|l|}
-\toprule
-Mô hình & ACF $\rho(h)$ & PACF $\alpha(h)$ \\
-\midrule
-Nhiễu trắng & bằng $0$ với mọi $h\ge1$ & bằng $0$ với mọi $h\ge1$ \\
-AR$(p)$ & suy giảm dần, dạng mũ hoặc dao động tắt dần & bị cắt cụt sau độ trễ $p$ \\
-MA$(q)$ & bị cắt cụt sau độ trễ $q$ & suy giảm dần \\
-ARMA$(p,q)$, $p,q\ge1$ & suy giảm dần & suy giảm dần \\
-Không dừng & suy giảm rất chậm, gần tuyến tính & $\alpha(1)\approx1$ \\
-\bottomrule
+\hline
+\textbf{Mô hình} & \textbf{ACF $\rho(h)$} & \textbf{PACF $\alpha(h)$} \\ \hline
+Nhiễu trắng & bằng $0$ với mọi $h\ge1$ & bằng $0$ với mọi $h\ge1$ \\ \hline
+AR$(p)$ & suy giảm dần, dạng mũ hoặc dao động tắt dần & bị cắt cụt sau độ trễ $p$ \\ \hline
+MA$(q)$ & bị cắt cụt sau độ trễ $q$ & suy giảm dần \\ \hline
+ARMA$(p,q)$, $p,q\ge1$ & suy giảm dần & suy giảm dần \\ \hline
+Không dừng & suy giảm rất chậm, gần tuyến tính & $\alpha(1)\approx1$ \\ \hline
 \end{tabular}
 \end{table}
 
@@ -851,20 +835,16 @@ DR và DP cùng là chỉ số DAX nhưng ở hai dạng. Log giá đóng cửa 
 \begin{table}[H]
 \centering\footnotesize
 \caption{Sáu bộ dữ liệu được sử dụng}\label{tab:dulieu}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{|p{1.4cm}|p{3.4cm}|p{2.0cm}|p{4.4cm}|r|p{2.6cm}|p{3.4cm}|}
-\toprule
-Ký hiệu & Nguồn & Quan sát & Biến được mô hình hóa & $n$ & Thời gian & Phép biến đổi \\
-\midrule
-HU & \dlk{2} & hằng năm & mực nước hồ, tính bằng ft & 98 & 1875--1972 & không; thêm biến xu thế $x=\text{năm}-1920$ \\
-LY & \dlk{3} & hằng năm & số linh miêu bị bẫy ở Canada & 114 & 1821--1934 & $\log_{10}$ \\
-DR & \dlk{4} & ngày giao dịch & suất sinh lợi log, tính bằng \% & 1859 & $t=2,\dots,1860$ & $100\,\Delta\log P_t$ \\
-NI & \dlk{5} & hằng năm & lưu lượng sông Nile tại Aswan, đơn vị $10^8\,\mathrm{m}^3$ & 100 & 1871--1970 & không; huấn luyện 80, kiểm định 20 \\
-AP & \dlk{6} & hằng tháng & hành khách hàng không quốc tế, đơn vị nghìn người & 144 & 01/1949--12/1960 & $\log$; huấn luyện 120, kiểm định 24 \\
-DP & \dlk{4} & ngày giao dịch & log giá đóng cửa & 1860 & $t=1,\dots,1860$ & $\log P_t$; huấn luyện 1500, kiểm định 360 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
+\begin{tabularx}{\linewidth}{|l|l|L{1.8cm}|Y|r|L{2.4cm}|L{3.7cm}|}
+\hline
+\textbf{Ký hiệu} & \textbf{Nguồn} & \textbf{Quan sát} & \textbf{Biến được mô hình hóa} & \textbf{$n$} & \textbf{Thời gian} & \textbf{Phép biến đổi} \\ \hline
+HU & \dlk{2} & hằng năm & mực nước hồ, tính bằng ft & 98 & 1875--1972 & không; thêm biến xu thế $x=\text{năm}-1920$ \\ \hline
+LY & \dlk{3} & hằng năm & số linh miêu bị bẫy ở Canada & 114 & 1821--1934 & $\log_{10}$ \\ \hline
+DR & \dlk{4} & ngày giao dịch & suất sinh lợi log, tính bằng \% & 1859 & $t=2,\dots,1860$ & $100\,\Delta\log P_t$ \\ \hline
+NI & \dlk{5} & hằng năm & lưu lượng sông Nile tại Aswan, đơn vị $10^8\,\mathrm{m}^3$ & 100 & 1871--1970 & không; huấn luyện 80, kiểm định 20 \\ \hline
+AP & \dlk{6} & hằng tháng & hành khách hàng không quốc tế, đơn vị nghìn người & 144 & 01/1949--12/1960 & $\log$; huấn luyện 120, kiểm định 24 \\ \hline
+DP & \dlk{4} & ngày giao dịch & log giá đóng cửa & 1860 & $t=1,\dots,1860$ & $\log P_t$; huấn luyện 1500, kiểm định 360 \\ \hline
+\end{tabularx}
 \end{table}
 
 \subsection{Xử lý dữ liệu}
@@ -891,16 +871,14 @@ Ta nhìn nhanh từng chuỗi qua bảng thống kê mô tả ở Bảng~\ref{ta
 \caption{Thống kê mô tả của biến được mô hình hóa trong sáu bộ dữ liệu}\label{tab:tab_eda_descriptive}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|l|r|l|l|r|r|r|r|r|r|}
-\toprule
-Bộ dữ liệu & Biến & n & Từ & Đến & Trung bình & SD & min & max & Độ lệch & Kurtosis dư \\
-\midrule
-HU & level\_ft & 98 & 1875 & 1972 & 579 & 1.318 & 576 & 581.9 & -0.1398 & -0.5008 \\
-LY & log10\_count & 114 & 1821 & 1934 & 2.904 & 0.5584 & 1.591 & 3.845 & -0.362 & -0.7336 \\
-DR & ret\_pct & 1859 & 2 & 1860 & 0.0652 & 1.03 & -9.628 & 5.076 & -0.5541 & 6.28 \\
-NI & flow & 100 & 1871 & 1970 & 919.4 & 169.2 & 456 & 1370.0 & 0.3224 & -0.3049 \\
-AP & log\_passengers & 144 & 1949-01 & 1960-12 & 5.542 & 0.4415 & 4.644 & 6.433 & -0.1207 & -0.9721 \\
-DP & log\_close & 1860 & 1 & 1860 & 7.763 & 0.3632 & 7.246 & 8.73 & 0.9338 & -0.0383 \\
-\bottomrule
+\hline
+\textbf{Bộ dữ liệu} & \textbf{Biến} & \textbf{n} & \textbf{Từ} & \textbf{Đến} & \textbf{Trung bình} & \textbf{SD} & \textbf{min} & \textbf{max} & \textbf{Độ lệch} & \textbf{Kurtosis dư} \\ \hline
+HU & level\_ft & 98 & 1875 & 1972 & 579 & 1.318 & 576 & 581.9 & -0.1398 & -0.5008 \\ \hline
+LY & log10\_count & 114 & 1821 & 1934 & 2.904 & 0.5584 & 1.591 & 3.845 & -0.362 & -0.7336 \\ \hline
+DR & ret\_pct & 1859 & 2 & 1860 & 0.0652 & 1.03 & -9.628 & 5.076 & -0.5541 & 6.28 \\ \hline
+NI & flow & 100 & 1871 & 1970 & 919.4 & 169.2 & 456 & 1370.0 & 0.3224 & -0.3049 \\ \hline
+AP & log\_passengers & 144 & 1949-01 & 1960-12 & 5.542 & 0.4415 & 4.644 & 6.433 & -0.1207 & -0.9721 \\ \hline
+DP & log\_close & 1860 & 1 & 1860 & 7.763 & 0.3632 & 7.246 & 8.73 & 0.9338 & -0.0383 \\ \hline
 \end{tabular}
 \end{adjustbox}\par\vspace{2pt}{\footnotesize\textit{Ghi chú:} n: số quan sát; SD: độ lệch chuẩn (mẫu số $n-1$); độ lệch: skewness; kurtosis dư: kurtosis trừ 3. HU, NI: thang gốc; LY: $\log_{10}$; DR: \%; AP, DP: log.}
 \end{table}
@@ -928,22 +906,19 @@ chẳng hạn khoảng $0.005$ khi $B=2000$ và $\hat p\approx0.95$, còn với 
 \begin{table}[H]
 \centering\footnotesize
 \caption{Các mô phỏng và mô hình ``sự thật'' tương ứng}\label{tab:mophong}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{|l|p{12.5cm}|}
-\toprule
-Nội dung & Mô hình dùng làm ``sự thật'' \\
-\midrule
-\ndlk{4.1(c)} & AR(1) với $\phi=0.6$, $n=100$ \\
-\ndlk{4.2(a)} & AR(1) với $\hat\phi$ và $\hat\sigma$ của HU, $n=98$ \\
-\ndlk{4.2(d)} & MA(2) với $\hat\theta$ của HU, $n=98$ \\
-\ndlk{4.2(e)} & nhiễu trắng, $n=200$, để minh họa việc khớp thừa tham số ARMA(1,1) \\
-\ndlk{4.3(a)} & nhiễu iid $N(0,1)$, $n=200$ \\
-\ndlk{4.3(c)} & AR(2) với $\hat\phi$ của LY, $n=114$ \\
-\ndlk{5.1(b)} & bước ngẫu nhiên có trôi với $\hat\delta$ và $\hat\sigma$ của DP, và các bước ngẫu nhiên độc lập \\
-\ndlk{5.3(a)} & nhiễu trắng $n=400$ ($1000$ chuỗi) cho $\hat\rho(1)$ của chuỗi đã sai phân; nhiễu trắng và bước ngẫu nhiên $n=100$, $B=5000$ cho hai chi phí \\
-\ndlk{5.3(b)} & bước ngẫu nhiên ($n=200$), AR(1) với $\phi=0.95,0.9,0.8$ ($n=100,200$) và nhiễu iid $N(0,1)$ có mức tăng $2$ từ quan sát thứ $51$ ($n=100$) \\
-\ndlk{6.2(a)} & ARIMA$(0,1,1)$ với $\theta=-0.5$, và với tham số của NI \\
-\bottomrule
+\begin{tabular}{|l|L{12.5cm}|}
+\hline
+\textbf{Nội dung} & \textbf{Mô hình dùng làm ``sự thật''} \\ \hline
+\ndlk{4.1(c)} & AR(1) với $\phi=0.6$, $n=100$ \\ \hline
+\ndlk{4.2(a)} & AR(1) với $\hat\phi$ và $\hat\sigma$ của HU, $n=98$ \\ \hline
+\ndlk{4.2(d)} & MA(2) với $\hat\theta$ của HU, $n=98$ \\ \hline
+\ndlk{4.2(e)} & nhiễu trắng, $n=200$, để minh họa việc khớp thừa tham số ARMA(1,1) \\ \hline
+\ndlk{4.3(a)} & nhiễu iid $N(0,1)$, $n=200$ \\ \hline
+\ndlk{4.3(c)} & AR(2) với $\hat\phi$ của LY, $n=114$ \\ \hline
+\ndlk{5.1(b)} & bước ngẫu nhiên có trôi với $\hat\delta$ và $\hat\sigma$ của DP, và các bước ngẫu nhiên độc lập \\ \hline
+\ndlk{5.3(a)} & nhiễu trắng $n=400$ ($1000$ chuỗi) cho $\hat\rho(1)$ của chuỗi đã sai phân; nhiễu trắng và bước ngẫu nhiên $n=100$, $B=5000$ cho hai chi phí \\ \hline
+\ndlk{5.3(b)} & bước ngẫu nhiên ($n=200$), AR(1) với $\phi=0.95,0.9,0.8$ ($n=100,200$) và nhiễu iid $N(0,1)$ có mức tăng $2$ từ quan sát thứ $51$ ($n=100$) \\ \hline
+\ndlk{6.2(a)} & ARIMA$(0,1,1)$ với $\theta=-0.5$, và với tham số của NI \\ \hline
 \end{tabular}
 \end{table}
 
@@ -960,15 +935,12 @@ Mỗi nội dung kiểm chứng kết thúc bằng một nhận xét xếp loạ
 \begin{table}[H]
 \centering\footnotesize
 \caption{Thang xếp loại mức độ phù hợp}\label{tab:thangdo}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\linewidth}{|l|X|X|}
-\toprule
-Mức & Đại lượng tính toán hoặc mô phỏng & Kết quả trên dữ liệu thực \\
-\midrule
-Phù hợp & Sai khác với công thức hoặc thư viện trong dung sai ở \muc{3.3} (thường $10^{-8}$, riêng phương sai dự báo mùa vụ dùng dung sai tương đối $2\times10^{-3}$). Sai số mô phỏng trong $3$ MCSE. & Kết luận khớp lý thuyết ở mức ý nghĩa 5\%, hoặc nằm trong dải $\pm1.96/\sqrt n$. \\
-Phù hợp một phần & Đúng về dạng hoặc chiều hướng nhưng sai khác lớn hơn dung sai trên. & Đúng với một số bộ dữ liệu, độ trễ hoặc chân trời nhưng không với tất cả. \\
-Không phù hợp & Trái với dạng hoặc chiều hướng mà lý thuyết nêu. & Trái với kết luận của lý thuyết ở hầu hết các bộ áp dụng. \\
-\bottomrule
+\begin{tabularx}{\linewidth}{|l|Y|Y|}
+\hline
+\textbf{Mức} & \textbf{Đại lượng tính toán hoặc mô phỏng} & \textbf{Kết quả trên dữ liệu thực} \\ \hline
+Phù hợp & Sai khác với công thức hoặc thư viện trong dung sai ở \muc{3.3} (thường $10^{-8}$, riêng phương sai dự báo mùa vụ dùng dung sai tương đối $2\times10^{-3}$). Sai số mô phỏng trong $3$ MCSE. & Kết luận khớp lý thuyết ở mức ý nghĩa 5\%, hoặc nằm trong dải $\pm1.96/\sqrt n$. \\ \hline
+Phù hợp một phần & Đúng về dạng hoặc chiều hướng nhưng sai khác lớn hơn dung sai trên. & Đúng với một số bộ dữ liệu, độ trễ hoặc chân trời nhưng không với tất cả. \\ \hline
+Không phù hợp & Trái với dạng hoặc chiều hướng mà lý thuyết nêu. & Trái với kết luận của lý thuyết ở hầu hết các bộ áp dụng. \\ \hline
 \end{tabularx}
 \end{table}
 
@@ -999,14 +971,12 @@ for ten in ("HU", "LY", "DR"):
 \centering\footnotesize
 \caption{Kiểm tra trực quan tính dừng: trung bình và phương sai trượt, $\hat\rho(1)$ và $Q_{LB}(10)$ của chuỗi và của bình phương độ lệch}\label{tab:tab_b11_01_stationarity}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{|l|r|r|r|r|r|r|r|}
-\toprule
-Bộ dữ liệu & n & Cửa sổ & SD của TB trượt / SD của y & Phương sai trượt max/min & $\hat{\rho}$(1) & p-value $Q_{LB}$(10) của y & p-value $Q_{LB}$(10) của y$^{2}$ \\
-\midrule
-HU & 98 & 20 & 0.5227 & 7.643 & 0.8319 & $<10^{-4}$ & $<10^{-4}$ \\
-LY & 114 & 20 & 0.2317 & 3.81 & 0.7851 & $<10^{-4}$ & $<10^{-4}$ \\
-DR & 1859 & 250 & 0.0649 & 5.901 & $-4.346\times10^{-4}$ & 0.7837 & $<10^{-4}$ \\
-\bottomrule
+\begin{tabular}{|l|r|r|>{\raggedleft\arraybackslash}p{\dimexpr 0.180\linewidth-2\tabcolsep\relax}|>{\raggedleft\arraybackslash}p{\dimexpr 0.180\linewidth-2\tabcolsep\relax}|r|r|r|}
+\hline
+\textbf{Bộ dữ liệu} & \textbf{n} & \textbf{Cửa sổ} & \textbf{SD của TB trượt / SD của y} & \textbf{Phương sai trượt max/min} & \textbf{$\hat{\rho}$(1)} & \textbf{p-value $Q_{LB}$(10) của y} & \textbf{p-value $Q_{LB}$(10) của y$^{2}$} \\ \hline
+HU & 98 & 20 & 0.5227 & 7.643 & 0.8319 & $<10^{-4}$ & $<10^{-4}$ \\ \hline
+LY & 114 & 20 & 0.2317 & 3.81 & 0.7851 & $<10^{-4}$ & $<10^{-4}$ \\ \hline
+DR & 1859 & 250 & 0.0649 & 5.901 & $-4.346\times10^{-4}$ & 0.7837 & $<10^{-4}$ \\ \hline
 \end{tabular}
 \end{adjustbox}\par\vspace{2pt}{\footnotesize\textit{Ghi chú:} Cửa sổ trượt 20 năm (HU, LY) và 250 ngày giao dịch (DR). $Q_{LB}$ tính trên mức nước gốc của HU (có xu thế).}
 \end{table}
@@ -1037,14 +1007,12 @@ for ten in ("HU", "LY", "DR"):
 \centering\footnotesize
 \caption{Tính chất của hàm tự hiệp phương sai mẫu với mẫu số $n$ và $n-h$}\label{tab:tab_b11_02_gamma_properties}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{|l|r|c|r|r|r|r|}
-\toprule
-Bộ dữ liệu & n & $\hat{\gamma}$(0) $\ge$ 0 & max\textbar{}$\hat{\rho}$(h)\textbar{}, mẫu số n & max\textbar{}$\hat{\rho}$(h)\textbar{}, mẫu số n–h & Trị riêng nhỏ nhất của $\hat{\Gamma}$, mẫu số n & Trị riêng nhỏ nhất của $\hat{\Gamma}$, mẫu số n–h \\
-\midrule
-HU & 98 & Có & 1 & 1.148 & 0.0127 & -7.319 \\
-LY & 114 & Có & 1 & 1 & $9.412\times10^{-4}$ & -0.4807 \\
-DR & 1859 & Có & 1 & 2.001 & 0.0588 & -4.386 \\
-\bottomrule
+\begin{tabular}{|l|r|c|r|r|>{\raggedleft\arraybackslash}p{\dimexpr 0.180\linewidth-2\tabcolsep\relax}|>{\raggedleft\arraybackslash}p{\dimexpr 0.180\linewidth-2\tabcolsep\relax}|}
+\hline
+\textbf{Bộ dữ liệu} & \textbf{n} & \textbf{$\hat{\gamma}$(0) $\ge$ 0} & \textbf{max\textbar{}$\hat{\rho}$(h)\textbar{}, mẫu số n} & \textbf{max\textbar{}$\hat{\rho}$(h)\textbar{}, mẫu số n–h} & \textbf{Trị riêng nhỏ nhất của $\hat{\Gamma}$, mẫu số n} & \textbf{Trị riêng nhỏ nhất của $\hat{\Gamma}$, mẫu số n–h} \\ \hline
+HU & 98 & Có & 1 & 1.148 & 0.0127 & -7.319 \\ \hline
+LY & 114 & Có & 1 & 1 & $9.412\times10^{-4}$ & -0.4807 \\ \hline
+DR & 1859 & Có & 1 & 2.001 & 0.0588 & -4.386 \\ \hline
 \end{tabular}
 \end{adjustbox}\par\vspace{2pt}{\footnotesize\textit{Ghi chú:} Ma trận $\hat\Gamma$ cỡ $n\times n$; trị riêng nhỏ nhất âm nghĩa là không xác định không âm.}
 \end{table}
@@ -1074,12 +1042,10 @@ ml = ARIMA(Y["HU"], exog=X_HU, order=(2, 0, 0)).fit(cov_type="oim")
 \caption{Độ phủ của khoảng tin cậy 95\% cho trung bình, AR(1) với $\phi=0.6$, $n=100$, $B=2000$}\label{tab:tab_b11_03_coverage}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.368\linewidth-2\tabcolsep\relax}|r|r|r|}
-\toprule
-Khoảng tin cậy & Độ phủ & MCSE & Danh nghĩa \\
-\midrule
-ngây thơ  ȳ $\pm$ 1.96 s/$\sqrt{n}$ & 0.6465 & 0.0107 & 0.95 \\[3pt]
-hiệu chỉnh  ȳ $\pm$ 1.96 s$\sqrt{\tau/n}$, $\tau$ = 4 & 0.944 & 0.0051 & 0.95 \\[3pt]
-\bottomrule
+\hline
+\textbf{Khoảng tin cậy} & \textbf{Độ phủ} & \textbf{MCSE} & \textbf{Danh nghĩa} \\ \hline
+ngây thơ  ȳ $\pm$ 1.96 s/$\sqrt{n}$ & 0.6465 & 0.0107 & 0.95 \\ \hline
+hiệu chỉnh  ȳ $\pm$ 1.96 s$\sqrt{\tau/n}$, $\tau$ = 4 & 0.944 & 0.0051 & 0.95 \\ \hline
 \end{tabular}
 \end{adjustbox}\par\vspace{2pt}{\footnotesize\textit{Ghi chú:} MCSE: sai số Monte Carlo $\sqrt{p(1-p)/B}$. Trung bình thật $\mu=0$.}
 \end{table}
@@ -1088,18 +1054,16 @@ hiệu chỉnh  ȳ $\pm$ 1.96 s$\sqrt{\tau/n}$, $\tau$ = 4 & 0.944 & 0.0051 & 0.
 \caption{Sai số chuẩn của trung bình mẫu: giả định iid và có xét phụ thuộc}\label{tab:tab_b11_03_mean_se}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|r|}
-\toprule
-Đại lượng & HU & LY & DR \\
-\midrule
-n & 98 & 114 & 1859 \\
-K & 3 & 4 & 7 \\
-SE iid & 0.1332 & 0.0523 & 0.0239 \\
-$\hat{\tau}$ (Bartlett) & 3.087 & 2.361 & 0.9163 \\
-SE hiệu chỉnh & 0.2328 & 0.08 & 0.0229 \\
-$\hat{\tau}$ (AR(1)) & 10.9 & 8.308 & 0.9991 \\
-SE theo công thức đầy đủ, h $\le$ n/4 & 0.4064 & – & 0.0247 \\
-$n_{\mathrm{eff}}$ = n/$\hat{\tau}$ (Bartlett) & 31.75 & 48.28 & 2028.8 \\
-\bottomrule
+\hline
+\textbf{Đại lượng} & \textbf{HU} & \textbf{LY} & \textbf{DR} \\ \hline
+n & 98 & 114 & 1859 \\ \hline
+K & 3 & 4 & 7 \\ \hline
+SE iid & 0.1332 & 0.0523 & 0.0239 \\ \hline
+$\hat{\tau}$ (Bartlett) & 3.087 & 2.361 & 0.9163 \\ \hline
+SE hiệu chỉnh & 0.2328 & 0.08 & 0.0229 \\ \hline
+$\hat{\tau}$ (AR(1)) & 10.9 & 8.308 & 0.9991 \\ \hline
+SE theo công thức đầy đủ, h $\le$ n/4 & 0.4064 & – & 0.0247 \\ \hline
+$n_{\mathrm{eff}}$ = n/$\hat{\tau}$ (Bartlett) & 31.75 & 48.28 & 2028.8 \\ \hline
 \end{tabular}
 \end{adjustbox}\par\vspace{2pt}{\footnotesize\textit{Ghi chú:} $\hat\tau$ Bartlett cắt cụt ở $K=\lfloor4(n/100)^{2/9}\rfloor$; $\hat\tau$ Bartlett luôn không âm nên dùng được cho cả ba bộ. Cột ``SE theo công thức đầy đủ'' dùng công thức đầy đủ của $\Var\bar Y$ thay $\hat\gamma$, chỉ dùng độ trễ $h\le n/4$; cắt cụt trọng số $(1-h/n)$ làm mất tính xác định dương, nên với ACF dao động (LY) tổng này âm và được ghi dấu –.}
 \end{table}
@@ -1108,12 +1072,10 @@ $n_{\mathrm{eff}}$ = n/$\hat{\tau}$ (Bartlett) & 31.75 & 48.28 & 2028.8 \\
 \caption{Hệ số dốc xu thế của hồ Huron: OLS (sai số iid) so với ML có sai số AR(2)}\label{tab:tab_b11_03_slope_se}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|r|}
-\toprule
-Phương pháp & Hệ số dốc (ft/năm) & SE (ft/năm) & Thống kê t \\
-\midrule
-OLS (sai số iid) & -0.0242 & 0.004 & -5.996 \\
-ML, sai số AR(2) & -0.0216 & 0.0081 & -2.654 \\
-\bottomrule
+\hline
+\textbf{Phương pháp} & \textbf{Hệ số dốc (ft/năm)} & \textbf{SE (ft/năm)} & \textbf{Thống kê t} \\ \hline
+OLS (sai số iid) & -0.0242 & 0.004 & -5.996 \\ \hline
+ML, sai số AR(2) & -0.0216 & 0.0081 & -2.654 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -1139,18 +1101,16 @@ overlay_theory(ax, range(1, 21), rho[1:], "ACF ly thuyet AR(2)")     # chong len
 \caption{AR(2) khớp bằng ML: trọng số $\psi_j$ và ACF lý thuyết, cài đặt tay so với statsmodels}\label{tab:tab_b11_05_psi_acf}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|}
-\toprule
-Đại lượng & HU & LY \\
-\midrule
-$\hat{\phi}_{1}$ & 1.005 & 1.378 \\
-$\hat{\phi}_{2}$ & -0.2913 & -0.7399 \\
-$\hat{\sigma}^{2}$ & 0.4566 & 0.0511 \\
-$\psi_{1}$ & 1.005 & 1.378 \\
-$\psi_{2}$ & 0.7184 & 1.158 \\
-$\psi_{3}$ & 0.4291 & 0.5759 \\
-max\textbar{}$\psi$ tay – arma2ma\textbar{} & 0 & 0 \\
-max\textbar{}$\rho$ tay – arma\_acf\textbar{} & $1.11\times10^{-16}$ & $2.22\times10^{-16}$ \\
-\bottomrule
+\hline
+\textbf{Đại lượng} & \textbf{HU} & \textbf{LY} \\ \hline
+$\hat{\phi}_{1}$ & 1.005 & 1.378 \\ \hline
+$\hat{\phi}_{2}$ & -0.2913 & -0.7399 \\ \hline
+$\hat{\sigma}^{2}$ & 0.4566 & 0.0511 \\ \hline
+$\psi_{1}$ & 1.005 & 1.378 \\ \hline
+$\psi_{2}$ & 0.7184 & 1.158 \\ \hline
+$\psi_{3}$ & 0.4291 & 0.5759 \\ \hline
+max\textbar{}$\psi$ tay – arma2ma\textbar{} & 0 & 0 \\ \hline
+max\textbar{}$\rho$ tay – arma\_acf\textbar{} & $1.11\times10^{-16}$ & $2.22\times10^{-16}$ \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -1181,16 +1141,14 @@ for _ in range(2000):
 \caption{HU: ACF mẫu của phần dư khử xu thế so với $\hat\phi^h$ của mô hình AR(1)}\label{tab:tab_b11_06_ar1_acf}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|r|r|r|}
-\toprule
-Độ trễ h & $\hat{\rho}$(h) mẫu (phần dư khử xu thế) & $\hat{\phi}^{h}$ \\
-\midrule
-1 & 0.7616 & 0.7835 \\
-2 & 0.4644 & 0.6138 \\
-3 & 0.2611 & 0.4809 \\
-4 & 0.1402 & 0.3768 \\
-5 & 0.0804 & 0.2952 \\
-6 & 0.034 & 0.2313 \\
-\bottomrule
+\hline
+\textbf{Độ trễ h} & \textbf{$\hat{\rho}$(h) mẫu (phần dư khử xu thế)} & \textbf{$\hat{\phi}^{h}$} \\ \hline
+1 & 0.7616 & 0.7835 \\ \hline
+2 & 0.4644 & 0.6138 \\ \hline
+3 & 0.2611 & 0.4809 \\ \hline
+4 & 0.1402 & 0.3768 \\ \hline
+5 & 0.0804 & 0.2952 \\ \hline
+6 & 0.034 & 0.2313 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -1199,20 +1157,18 @@ for _ in range(2000):
 \caption{LY: ACF mẫu so với $\hat\phi^h$ của mô hình AR(1) khớp bằng cực đại hợp lý}\label{tab:tab_b11_06_ly_ar1}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|r|r|r|}
-\toprule
-Độ trễ h & $\hat{\rho}$(h) mẫu & $\hat{\phi}^{h}$ của AR(1) \\
-\midrule
-1 & 0.7851 & 0.7921 \\
-2 & 0.3402 & 0.6274 \\
-3 & -0.1323 & 0.4969 \\
-4 & -0.4939 & 0.3936 \\
-5 & -0.6205 & 0.3118 \\
-6 & -0.4879 & 0.2469 \\
-7 & -0.1578 & 0.1956 \\
-8 & 0.2349 & 0.1549 \\
-9 & 0.5372 & 0.1227 \\
-10 & 0.6055 & 0.0972 \\
-\bottomrule
+\hline
+\textbf{Độ trễ h} & \textbf{$\hat{\rho}$(h) mẫu} & \textbf{$\hat{\phi}^{h}$ của AR(1)} \\ \hline
+1 & 0.7851 & 0.7921 \\ \hline
+2 & 0.3402 & 0.6274 \\ \hline
+3 & -0.1323 & 0.4969 \\ \hline
+4 & -0.4939 & 0.3936 \\ \hline
+5 & -0.6205 & 0.3118 \\ \hline
+6 & -0.4879 & 0.2469 \\ \hline
+7 & -0.1578 & 0.1956 \\ \hline
+8 & 0.2349 & 0.1549 \\ \hline
+9 & 0.5372 & 0.1227 \\ \hline
+10 & 0.6055 & 0.0972 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -1221,14 +1177,12 @@ for _ in range(2000):
 \caption{HU, AR(1): MSE dự báo $h$ bước, công thức $\sigma^2(1-\phi^{2h})/(1-\phi^2)$ và statsmodels}\label{tab:tab_b11_06_ar1_forecast_mse}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|r|r|r|r|}
-\toprule
-Chân trời h & MSE tay $\sigma^2(1-\phi^{2h})/(1-\phi^2)$ & MSE từ statsmodels & $\gamma$(0) giới hạn \\
-\midrule
-1 & 0.4965 & 0.4965 & 1.286 \\
-2 & 0.8013 & 0.8013 & 1.286 \\
-5 & 1.174 & 1.174 & 1.286 \\
-10 & 1.276 & 1.276 & 1.286 \\
-\bottomrule
+\hline
+\textbf{Chân trời h} & \textbf{MSE tay $\sigma^2(1-\phi^{2h})/(1-\phi^2)$} & \textbf{MSE từ statsmodels} & \textbf{$\gamma$(0) giới hạn} \\ \hline
+1 & 0.4965 & 0.4965 & 1.286 \\ \hline
+2 & 0.8013 & 0.8013 & 1.286 \\ \hline
+5 & 1.174 & 1.174 & 1.286 \\ \hline
+10 & 1.276 & 1.276 & 1.286 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -1237,12 +1191,10 @@ Chân trời h & MSE tay $\sigma^2(1-\phi^{2h})/(1-\phi^2)$ & MSE từ statsmode
 \caption{AR(1) với $(\hat\phi,\hat\sigma)$ của HU, $n=98$, $B=2000$: kiểm tra $\gamma(0)$ và $\rho(1)$}\label{tab:tab_b11_06_ar1_simulation}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|r|r|}
-\toprule
-Đại lượng & Lý thuyết (tiệm cận) & Kỳ vọng mẫu hữu hạn & Trung bình mô phỏng & MCSE \\
-\midrule
-$\hat{\gamma}$(0) (mẫu số n) & 1.286 & 1.182 & 1.176 & 0.0076 \\
-$\hat{\rho}$(1) & 0.7835 & 0.7413 & 0.7375 & 0.0016 \\
-\bottomrule
+\hline
+\textbf{Đại lượng} & \textbf{Lý thuyết (tiệm cận)} & \textbf{Kỳ vọng mẫu hữu hạn} & \textbf{Trung bình mô phỏng} & \textbf{MCSE} \\ \hline
+$\hat{\gamma}$(0) (mẫu số n) & 1.286 & 1.182 & 1.176 & 0.0076 \\ \hline
+$\hat{\rho}$(1) & 0.7835 & 0.7413 & 0.7375 & 0.0016 \\ \hline
 \end{tabular}
 \end{adjustbox}\par\vspace{2pt}{\footnotesize\textit{Ghi chú:} Kỳ vọng mẫu hữu hạn: $\E\hat\gamma(0)=\gamma(0)-\Var\bar Y$ (chính xác) và $\E\hat\rho(1)\approx\phi-(1+4\phi)/n$ (xấp xỉ).}
 \end{table}
@@ -1268,17 +1220,15 @@ for ten, p in (("LY", 2), ("LY", 11), ("HU", 2), ("DR", 2)):
 \caption{Ước lượng Yule–Walker giải bằng tay: so với thư viện, môđun nghiệm và tính nhân quả}\label{tab:tab_b11_07_yule_walker}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|r|r|}
-\toprule
-Đại lượng & LY, 2 & LY, 11 & HU, 2 & DR, 2 \\
-\midrule
-$\hat{\phi}_{1}$ & 1.35 & 1.139 & 0.9714 & $-4.462\times10^{-4}$ \\
-$\hat{\phi}_{2}$ & -0.72 & -0.508 & -0.2754 & -0.0267 \\
-$\hat{\sigma}^{2}$ (tay) & 0.0571 & 0.0427 & 0.4857 & 1.06 \\
-max\textbar{}$\hat{\phi}$ tay – thư viện\textbar{} & $4.441\times10^{-16}$ & $1.046\times10^{-14}$ & $1.665\times10^{-16}$ & $3.469\times10^{-18}$ \\
-\textbar{}$\hat{\Gamma}\hat{\phi}$ – $\hat{\gamma}$\textbar{} & $2.776\times10^{-17}$ & $1.173\times10^{-16}$ & $1.11\times10^{-16}$ & $6.939\times10^{-18}$ \\
-min \textbar{}z\textbar{} & 1.178 & 1.016 & 1.905 & 6.117 \\
-Nhân quả & Có & Có & Có & Có \\
-\bottomrule
+\hline
+\textbf{Đại lượng} & \textbf{LY, 2} & \textbf{LY, 11} & \textbf{HU, 2} & \textbf{DR, 2} \\ \hline
+$\hat{\phi}_{1}$ & 1.35 & 1.139 & 0.9714 & $-4.462\times10^{-4}$ \\ \hline
+$\hat{\phi}_{2}$ & -0.72 & -0.508 & -0.2754 & -0.0267 \\ \hline
+$\hat{\sigma}^{2}$ (tay) & 0.0571 & 0.0427 & 0.4857 & 1.06 \\ \hline
+max\textbar{}$\hat{\phi}$ tay – thư viện\textbar{} & $4.441\times10^{-16}$ & $1.046\times10^{-14}$ & $1.665\times10^{-16}$ & $3.469\times10^{-18}$ \\ \hline
+\textbar{}$\hat{\Gamma}\hat{\phi}$ – $\hat{\gamma}$\textbar{} & $2.776\times10^{-17}$ & $1.173\times10^{-16}$ & $1.11\times10^{-16}$ & $6.939\times10^{-18}$ \\ \hline
+min \textbar{}z\textbar{} & 1.178 & 1.016 & 1.905 & 6.117 \\ \hline
+Nhân quả & Có & Có & Có & Có \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -1304,20 +1254,18 @@ chu_ky_2 = 2 * np.pi / abs(np.angle(z[0]))         # tu argument cua nghiem
 \caption{AR(2): vị trí trong tam giác nhân quả, loại nghiệm và chu kỳ}\label{tab:tab_b11_08_ar2_triangle}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|}
-\toprule
-Đại lượng & LY (Yule–Walker) & HU (ML, có xu thế) \\
-\midrule
-$\phi_{1}$ & 1.35 & 1.005 \\
-$\phi_{2}$ & -0.72 & -0.2913 \\
-$\phi_{1}$+$\phi_{2}<$1 & Có & Có \\
-$\phi_{2}$–$\phi_{1}<$1 & Có & Có \\
-\textbar{}$\phi_{2}$\textbar{}$<$1 & Có & Có \\
-Trong tam giác & Có & Có \\
-Nghiệm phức & Có & Có \\
-Môđun nghiệm & 1.178 & 1.853 \\
-Chu kỳ 2$\pi$/$\omega$ & 9.658 & 16.8 \\
-Chu kỳ 2$\pi$/\textbar{}arg z\textbar{} & 9.658 & 16.8 \\
-\bottomrule
+\hline
+\textbf{Đại lượng} & \textbf{LY (Yule–Walker)} & \textbf{HU (ML, có xu thế)} \\ \hline
+$\phi_{1}$ & 1.35 & 1.005 \\ \hline
+$\phi_{2}$ & -0.72 & -0.2913 \\ \hline
+$\phi_{1}$+$\phi_{2}<$1 & Có & Có \\ \hline
+$\phi_{2}$–$\phi_{1}<$1 & Có & Có \\ \hline
+\textbar{}$\phi_{2}$\textbar{}$<$1 & Có & Có \\ \hline
+Trong tam giác & Có & Có \\ \hline
+Nghiệm phức & Có & Có \\ \hline
+Môđun nghiệm & 1.178 & 1.853 \\ \hline
+Chu kỳ 2$\pi$/$\omega$ & 9.658 & 16.8 \\ \hline
+Chu kỳ 2$\pi$/\textbar{}arg z\textbar{} & 9.658 & 16.8 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -1346,19 +1294,17 @@ vuot = (np.abs(R_hat[:, 1:]) > A.bartlett_band(98, R.theoretical_acf([], th2, 8)
 \caption{MA(1): $\rho(1)=\theta/(1+\theta^2)$, khả nghịch và cặp mô hình $(\theta,\sigma^2)$, $(1/\theta,\theta^2\sigma^2)$}\label{tab:tab_b11_09_ma1}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|}
-\toprule
-Đại lượng & DR: MA(1) & HU: MA(1) \\
-\midrule
-$\hat{\theta}$ & $-4.951\times10^{-4}$ & 0.7822 \\
-SE($\hat{\theta}$) & 0.0183 & 0.0717 \\
-$\hat{\sigma}^{2}$ & 1.06 & 0.6011 \\
-$\rho$(1)=$\theta$/(1+$\theta^{2}$) & $-4.951\times10^{-4}$ & 0.4853 \\
-$\hat{\rho}$(1) mẫu & $-4.346\times10^{-4}$ & 0.7616 \\
-\textbar{}$\rho$(1)\textbar{} $\le$ 0.5 & Có & Có \\
-Khả nghịch & Có & Có \\
-$\gamma$(0),$\gamma$(1) của ($\theta$,$\sigma^{2}$) & 1.06, -0.000525 & 0.9688, 0.4702 \\
-$\gamma$(0),$\gamma$(1) của (1/$\theta$,$\theta^{2}\sigma^{2}$) & 1.06, -0.000525 & 0.9688, 0.4702 \\
-\bottomrule
+\hline
+\textbf{Đại lượng} & \textbf{DR: MA(1)} & \textbf{HU: MA(1)} \\ \hline
+$\hat{\theta}$ & $-4.951\times10^{-4}$ & 0.7822 \\ \hline
+SE($\hat{\theta}$) & 0.0183 & 0.0717 \\ \hline
+$\hat{\sigma}^{2}$ & 1.06 & 0.6011 \\ \hline
+$\rho$(1)=$\theta$/(1+$\theta^{2}$) & $-4.951\times10^{-4}$ & 0.4853 \\ \hline
+$\hat{\rho}$(1) mẫu & $-4.346\times10^{-4}$ & 0.7616 \\ \hline
+\textbar{}$\rho$(1)\textbar{} $\le$ 0.5 & Có & Có \\ \hline
+Khả nghịch & Có & Có \\ \hline
+$\gamma$(0),$\gamma$(1) của ($\theta$,$\sigma^{2}$) & 1.06, -0.000525 & 0.9688, 0.4702 \\ \hline
+$\gamma$(0),$\gamma$(1) của (1/$\theta$,$\theta^{2}\sigma^{2}$) & 1.06, -0.000525 & 0.9688, 0.4702 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -1367,18 +1313,16 @@ $\gamma$(0),$\gamma$(1) của (1/$\theta$,$\theta^{2}\sigma^{2}$) & 1.06, -0.000
 \caption{MA(2) với $\hat\theta$ của HU, $n=98$, $B=2000$: ACF mẫu cắt cụt sau độ trễ 2}\label{tab:tab_b11_09_ma2_simulation}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|r|r|r|r|r|}
-\toprule
-Độ trễ h & $\rho$(h) lý thuyết & Trung bình $\hat{\rho}$(h) & Tỷ lệ vượt dải iid & Tỷ lệ vượt dải Bartlett (q=2) \\
-\midrule
-1 & 0.6547 & 0.6352 & 1 & – \\
-2 & 0.212 & 0.1828 & 0.456 & – \\
-3 & 0 & -0.0266 & 0.1495 & 0.047 \\
-4 & 0 & -0.0262 & 0.1475 & 0.041 \\
-5 & 0 & -0.0324 & 0.1455 & 0.044 \\
-6 & 0 & -0.036 & 0.14 & 0.032 \\
-7 & 0 & -0.032 & 0.1495 & 0.039 \\
-8 & 0 & -0.0266 & 0.1505 & 0.039 \\
-\bottomrule
+\hline
+\textbf{Độ trễ h} & \textbf{$\rho$(h) lý thuyết} & \textbf{Trung bình $\hat{\rho}$(h)} & \textbf{Tỷ lệ vượt dải iid} & \textbf{Tỷ lệ vượt dải Bartlett (q=2)} \\ \hline
+1 & 0.6547 & 0.6352 & 1 & – \\ \hline
+2 & 0.212 & 0.1828 & 0.456 & – \\ \hline
+3 & 0 & -0.0266 & 0.1495 & 0.047 \\ \hline
+4 & 0 & -0.0262 & 0.1475 & 0.041 \\ \hline
+5 & 0 & -0.0324 & 0.1455 & 0.044 \\ \hline
+6 & 0 & -0.036 & 0.14 & 0.032 \\ \hline
+7 & 0 & -0.032 & 0.1495 & 0.039 \\ \hline
+8 & 0 & -0.0266 & 0.1505 & 0.039 \\ \hline
 \end{tabular}
 \end{adjustbox}\par\vspace{2pt}{\footnotesize\textit{Ghi chú:} Dải Bartlett chỉ tính cho $h>q=2$.}
 \end{table}
@@ -1407,24 +1351,22 @@ res_wn = ARIMA(wn, order=(1, 0, 1)).fit()                       # phi + theta ~ 
 \caption{ARMA(1,1) khớp bằng ML: nghiệm AR/MA, công thức đóng và cài đặt tổng quát}\label{tab:tab_b11_10_arma11}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|r|}
-\toprule
-Đại lượng & HU & LY & DR \\
-\midrule
-$\hat{\phi}$ & 0.6526 & 0.6695 & 0.7373 \\
-$\hat{\theta}$ & 0.3566 & 0.7153 & -0.7534 \\
-$\hat{\sigma}^{2}$ & 0.4566 & 0.0687 & 1.06 \\
-Nhân quả & Có & Có & Có \\
-Khả nghịch & Có & Có & Có \\
-min\textbar{}z\textbar{} AR & 1.532 & 1.494 & 1.356 \\
-min\textbar{}z\textbar{} MA & 2.804 & 1.398 & 1.327 \\
-Khoảng cách nghiệm AR–MA & 4.336 & 2.892 & 0.029 \\
-max\textbar{}$\psi$ tổng quát – công thức đóng\textbar{} & $5.551\times10^{-17}$ & $5.551\times10^{-17}$ & $1.735\times10^{-18}$ \\
-$\gamma$(0) công thức đóng & 1.267 & 0.3074 & 1.06 \\
-$\gamma$(0) = $\sigma^{2}\Sigma\psi^{2}$ & 1.267 & 0.3074 & 1.06 \\
-$\rho$(1) công thức đóng & 0.7812 & 0.8293 & -0.0157 \\
-$\rho$(1) = $\gamma$(1)/$\gamma$(0) & 0.7812 & 0.8293 & -0.0157 \\
-AIC & 212.4 & 28.29 & 5391.8 \\
-\bottomrule
+\hline
+\textbf{Đại lượng} & \textbf{HU} & \textbf{LY} & \textbf{DR} \\ \hline
+$\hat{\phi}$ & 0.6526 & 0.6695 & 0.7373 \\ \hline
+$\hat{\theta}$ & 0.3566 & 0.7153 & -0.7534 \\ \hline
+$\hat{\sigma}^{2}$ & 0.4566 & 0.0687 & 1.06 \\ \hline
+Nhân quả & Có & Có & Có \\ \hline
+Khả nghịch & Có & Có & Có \\ \hline
+min\textbar{}z\textbar{} AR & 1.532 & 1.494 & 1.356 \\ \hline
+min\textbar{}z\textbar{} MA & 2.804 & 1.398 & 1.327 \\ \hline
+Khoảng cách nghiệm AR–MA & 4.336 & 2.892 & 0.029 \\ \hline
+max\textbar{}$\psi$ tổng quát – công thức đóng\textbar{} & $5.551\times10^{-17}$ & $5.551\times10^{-17}$ & $1.735\times10^{-18}$ \\ \hline
+$\gamma$(0) công thức đóng & 1.267 & 0.3074 & 1.06 \\ \hline
+$\gamma$(0) = $\sigma^{2}\Sigma\psi^{2}$ & 1.267 & 0.3074 & 1.06 \\ \hline
+$\rho$(1) công thức đóng & 0.7812 & 0.8293 & -0.0157 \\ \hline
+$\rho$(1) = $\gamma$(1)/$\gamma$(0) & 0.7812 & 0.8293 & -0.0157 \\ \hline
+AIC & 212.4 & 28.29 & 5391.8 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -1433,14 +1375,12 @@ AIC & 212.4 & 28.29 & 5391.8 \\
 \caption{ARMA(1,1) khớp cho nhiễu trắng $n=200$: ước lượng và sai số chuẩn}\label{tab:tab_b11_10_overparameterized}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|}
-\toprule
-Tham số & Ước lượng & SE \\
-\midrule
-hằng số $\mu$ & -0.0804 & 0.0831 \\
-$\phi$ & 0.292 & 1.364 \\
-$\theta$ & -0.245 & 1.379 \\
-$\sigma^{2}$ & 1.211 & 0.1338 \\
-\bottomrule
+\hline
+\textbf{Tham số} & \textbf{Ước lượng} & \textbf{SE} \\ \hline
+hằng số $\mu$ & -0.0804 & 0.0831 \\ \hline
+$\phi$ & 0.292 & 1.364 \\ \hline
+$\theta$ & -0.245 & 1.379 \\ \hline
+$\sigma^{2}$ & 1.211 & 0.1338 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -1469,18 +1409,16 @@ ks = stats.kstest(Q, "chi2", args=(10,))                 # so voi chi binh phuon
 \caption{ACF mẫu: dải tin cậy, số độ trễ vượt dải ($h\le20$) và kiểm định Ljung–Box với $H=10$}\label{tab:tab_b11_04_acf_ljungbox}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|r|r|}
-\toprule
-Đại lượng & HU: mức nước gốc & LY: log$_{10}$ số linh miêu & DR: suất sinh lợi r & DR: bình phương r$^{2}$ \\
-\midrule
-n & 98 & 114 & 1859 & 1859 \\
-Dải iid $\pm$ & 0.198 & 0.1836 & 0.0455 & 0.0455 \\
-Dải Bartlett MA(1) $\pm$ & 0.3057 & 0.2743 & 0.0455 & – \\
-Số độ trễ vượt dải iid (h $\le$ 20) & 9 & 16 & 2 & 9 \\
-max\textbar{}$\hat{\rho}$ tay – $\hat{\rho}$ thư viện\textbar{} & 0 & 0 & 0 & 0 \\
-$Q_{LB}$(10), tự cài đặt & 189.9 & 286 & 6.366 & 110.7 \\
-$Q_{LB}$(10), thư viện & 189.9 & 286 & 6.366 & 110.7 \\
-p-value & $<10^{-4}$ & $<10^{-4}$ & 0.7837 & $<10^{-4}$ \\
-\bottomrule
+\hline
+\textbf{Đại lượng} & \textbf{HU: mức nước gốc} & \textbf{LY: log$_{10}$ số linh miêu} & \textbf{DR: suất sinh lợi r} & \textbf{DR: bình phương r$^{2}$} \\ \hline
+n & 98 & 114 & 1859 & 1859 \\ \hline
+Dải iid $\pm$ & 0.198 & 0.1836 & 0.0455 & 0.0455 \\ \hline
+Dải Bartlett MA(1) $\pm$ & 0.3057 & 0.2743 & 0.0455 & – \\ \hline
+Số độ trễ vượt dải iid (h $\le$ 20) & 9 & 16 & 2 & 9 \\ \hline
+max\textbar{}$\hat{\rho}$ tay – $\hat{\rho}$ thư viện\textbar{} & 0 & 0 & 0 & 0 \\ \hline
+$Q_{LB}$(10), tự cài đặt & 189.9 & 286 & 6.366 & 110.7 \\ \hline
+$Q_{LB}$(10), thư viện & 189.9 & 286 & 6.366 & 110.7 \\ \hline
+p-value & $<10^{-4}$ & $<10^{-4}$ & 0.7837 & $<10^{-4}$ \\ \hline
 \end{tabular}
 \end{adjustbox}\par\vspace{2pt}{\footnotesize\textit{Ghi chú:} Hai hàng $Q_{LB}$ (tự cài đặt và thư viện) trùng nhau; dải Bartlett giả định MA(1) với $\hat\rho(1)$ của chính chuỗi (không áp dụng cho $r_t^2$).}
 \end{table}
@@ -1489,15 +1427,13 @@ p-value & $<10^{-4}$ & $<10^{-4}$ & 0.7837 & $<10^{-4}$ \\
 \caption{Nhiễu iid $N(0,1)$, $n=200$, $B=2000$: tần suất vượt dải và phân phối của $Q_{LB}(10)$}\label{tab:tab_b11_04_simulation}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.410\linewidth-2\tabcolsep\relax}|r|r|r|r|}
-\toprule
-Đại lượng & Mô phỏng & Lý thuyết (tiệm cận) & Xấp xỉ mẫu hữu hạn & MCSE \\
-\midrule
-Tỷ lệ \textbar{}$\hat{\rho}$(h)\textbar{} vượt $\pm$1.96/$\sqrt{n}$ (h = 1..20) & 0.0435 & 0.05 & 0.0436 & 0.0011 \\[3pt]
-Tỷ lệ $Q_{LB}$(10) $>$ phân vị 95\% của $\chi^{2}_{10}$ & 0.0615 & 0.05 & – & 0.0049 \\[3pt]
-Trung bình của $Q_{LB}$ & 10.08 & 10 & – & 0.1058 \\[3pt]
-Phương sai của $Q_{LB}$ & 22.41 & 20 & – & – \\[3pt]
-p-value kiểm định KS so với $\chi^{2}_{10}$ & 0.4655 & – & – & – \\[3pt]
-\bottomrule
+\hline
+\textbf{Đại lượng} & \textbf{Mô phỏng} & \textbf{Lý thuyết (tiệm cận)} & \textbf{Xấp xỉ mẫu hữu hạn} & \textbf{MCSE} \\ \hline
+Tỷ lệ \textbar{}$\hat{\rho}$(h)\textbar{} vượt $\pm$1.96/$\sqrt{n}$ (h = 1..20) & 0.0435 & 0.05 & 0.0436 & 0.0011 \\ \hline
+Tỷ lệ $Q_{LB}$(10) $>$ phân vị 95\% của $\chi^{2}_{10}$ & 0.0615 & 0.05 & – & 0.0049 \\ \hline
+Trung bình của $Q_{LB}$ & 10.08 & 10 & – & 0.1058 \\ \hline
+Phương sai của $Q_{LB}$ & 22.41 & 20 & – & – \\ \hline
+p-value kiểm định KS so với $\chi^{2}_{10}$ & 0.4655 & – & – & – \\ \hline
 \end{tabular}
 \end{adjustbox}\par\vspace{2pt}{\footnotesize\textit{Ghi chú:} Xấp xỉ mẫu hữu hạn dùng $\E\hat\rho(h)\approx-1/n$ và $\Var\hat\rho(h)\approx(n-h)/\{n(n+2)\}$, lấy trung bình theo $h=1,\dots,20$. MCSE của tỷ lệ vượt dải coi $20B$ chỉ báo là độc lập.}
 \end{table}
@@ -1522,14 +1458,12 @@ kt2 = a[2] - (rho[2] - rho[1] ** 2) / (1 - rho[1] ** 2)       # cong thuc alpha(
 \centering\footnotesize
 \caption{PACF mẫu: Durbin–Levinson tự cài đặt so với statsmodels, độ trễ vượt dải và bậc AR gợi ý}\label{tab:tab_b11_11_pacf}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{|l|r|r|r|r|l|r|}
-\toprule
-Bộ dữ liệu & $\hat{\alpha}$(1) – $\hat{\rho}$(1) & $\hat{\alpha}$(2) – ($\hat{\rho}_{2}$–$\hat{\rho}_{1}^{2}$)/(1–$\hat{\rho}_{1}^{2}$) & max\textbar{}PACF tay – pacf()\textbar{} & Dải $\pm$ & Độ trễ vượt dải (h$\le$20) & Bậc AR gợi ý (số độ trễ vượt dải liên tiếp từ h = 1) \\
-\midrule
-HU (khử xu thế) & 0 & 0 & $1.665\times10^{-16}$ & 0.198 & [1, 2, 10] & 2 \\
-LY & 0 & 0 & $2.706\times10^{-15}$ & 0.1836 & [1, 2, 4, 7, 10, 11] & 2 \\
-DR & 0 & 0 & $6.939\times10^{-18}$ & 0.0455 & [11, 17] & 0 \\
-\bottomrule
+\begin{tabular}{|l|r|>{\raggedleft\arraybackslash}p{\dimexpr 0.180\linewidth-2\tabcolsep\relax}|r|r|l|>{\raggedleft\arraybackslash}p{\dimexpr 0.180\linewidth-2\tabcolsep\relax}|}
+\hline
+\textbf{Bộ dữ liệu} & \textbf{$\hat{\alpha}$(1) – $\hat{\rho}$(1)} & \textbf{$\hat{\alpha}$(2) – ($\hat{\rho}_{2}$–$\hat{\rho}_{1}^{2}$)/(1–$\hat{\rho}_{1}^{2}$)} & \textbf{max\textbar{}PACF tay – pacf()\textbar{}} & \textbf{Dải $\pm$} & \textbf{Độ trễ vượt dải (h$\le$20)} & \textbf{Bậc AR gợi ý (số độ trễ vượt dải liên tiếp từ h = 1)} \\ \hline
+HU (khử xu thế) & 0 & 0 & $1.665\times10^{-16}$ & 0.198 & [1, 2, 10] & 2 \\ \hline
+LY & 0 & 0 & $2.706\times10^{-15}$ & 0.1836 & [1, 2, 4, 7, 10, 11] & 2 \\ \hline
+DR & 0 & 0 & $6.939\times10^{-18}$ & 0.0455 & [11, 17] & 0 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -1558,19 +1492,17 @@ for _ in range(B):                                          # mo phong AR(2), n 
 \caption{Ước lượng AR(2) bằng Yule–Walker, OLS và cực đại hợp lý}\label{tab:tab_b11_12_estimators}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|l|r|r|r|r|}
-\toprule
-Bộ & Phương pháp & $\hat{\phi}_{1}$ & SE($\hat{\phi}_{1}$) & $\hat{\phi}_{2}$ & SE($\hat{\phi}_{2}$) \\
-\midrule
-LY & Yule–Walker & 1.35 & 0.065 & -0.72 & 0.065 \\
-LY & OLS (AutoReg) & 1.384 & 0.063 & -0.7478 & 0.0631 \\
-LY & ML (ARIMA) & 1.378 & 0.0616 & -0.7399 & 0.0615 \\
-HU & Yule–Walker & 0.9714 & 0.0971 & -0.2754 & 0.0971 \\
-HU & OLS (AutoReg) & 1.002 & 0.0957 & -0.2838 & 0.0974 \\
-HU & ML (ARIMA) & 1.005 & 0.0964 & -0.2913 & 0.0989 \\
-DR & Yule–Walker & $-4.462\times10^{-4}$ & 0.0232 & -0.0267 & 0.0232 \\
-DR & OLS (AutoReg) & $-6.855\times10^{-4}$ & 0.0232 & -0.0268 & 0.0232 \\
-DR & ML (ARIMA) & $-4.299\times10^{-4}$ & 0.0232 & -0.0268 & 0.0232 \\
-\bottomrule
+\hline
+\textbf{Bộ} & \textbf{Phương pháp} & \textbf{$\hat{\phi}_{1}$} & \textbf{SE($\hat{\phi}_{1}$)} & \textbf{$\hat{\phi}_{2}$} & \textbf{SE($\hat{\phi}_{2}$)} \\ \hline
+LY & Yule–Walker & 1.35 & 0.065 & -0.72 & 0.065 \\ \hline
+LY & OLS (AutoReg) & 1.384 & 0.063 & -0.7478 & 0.0631 \\ \hline
+LY & ML (ARIMA) & 1.378 & 0.0616 & -0.7399 & 0.0615 \\ \hline
+HU & Yule–Walker & 0.9714 & 0.0971 & -0.2754 & 0.0971 \\ \hline
+HU & OLS (AutoReg) & 1.002 & 0.0957 & -0.2838 & 0.0974 \\ \hline
+HU & ML (ARIMA) & 1.005 & 0.0964 & -0.2913 & 0.0989 \\ \hline
+DR & Yule–Walker & $-4.462\times10^{-4}$ & 0.0232 & -0.0267 & 0.0232 \\ \hline
+DR & OLS (AutoReg) & $-6.855\times10^{-4}$ & 0.0232 & -0.0268 & 0.0232 \\ \hline
+DR & ML (ARIMA) & $-4.299\times10^{-4}$ & 0.0232 & -0.0268 & 0.0232 \\ \hline
 \end{tabular}
 \end{adjustbox}\par\vspace{2pt}{\footnotesize\textit{Ghi chú:} SE của Yule–Walker là SE tiệm cận $\sqrt{\operatorname{diag}(\hat\sigma^2\hat\Gamma_2^{-1}/n)}$.}
 \end{table}
@@ -1579,14 +1511,12 @@ DR & ML (ARIMA) & $-4.299\times10^{-4}$ & 0.0232 & -0.0268 & 0.0232 \\
 \caption{AR(2) với $\hat\phi$ của LY, $n=114$, $B=2000$: phân phối mẫu của $\hat\phi$}\label{tab:tab_b11_12_simulation}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|l|r|r|r|r|}
-\toprule
-Phương pháp & Tham số & Giá trị thật & Trung bình mô phỏng & SD mô phỏng & SD tiệm cận \\
-\midrule
-YW & $\phi$1 & 1.35 & 1.299 & 0.0734 & 0.065 \\
-YW & $\phi$2 & -0.72 & -0.6827 & 0.0685 & 0.065 \\
-OLS & $\phi$1 & 1.35 & 1.334 & 0.0669 & 0.065 \\
-OLS & $\phi$2 & -0.72 & -0.7128 & 0.0644 & 0.065 \\
-\bottomrule
+\hline
+\textbf{Phương pháp} & \textbf{Tham số} & \textbf{Giá trị thật} & \textbf{Trung bình mô phỏng} & \textbf{SD mô phỏng} & \textbf{SD tiệm cận} \\ \hline
+YW & $\phi$1 & 1.35 & 1.299 & 0.0734 & 0.065 \\ \hline
+YW & $\phi$2 & -0.72 & -0.6827 & 0.0685 & 0.065 \\ \hline
+OLS & $\phi$1 & 1.35 & 1.334 & 0.0669 & 0.065 \\ \hline
+OLS & $\phi$2 & -0.72 & -0.7128 & 0.0644 & 0.065 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -1614,14 +1544,12 @@ for ten, ff in cac_mo_hinh.items():           # AR(2), AR(11), trung binh qua kh
 \caption{LY: sai số dự báo 1 bước trên gốc cuốn chiếu, 1915--1934 (khớp lại mỗi năm)}\label{tab:tab_b11_13_ly_rolling}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.347\linewidth-2\tabcolsep\relax}|r|r|r|}
-\toprule
-Mô hình & Số gốc & RMSE 1 bước & MAE 1 bước \\
-\midrule
-AR(2) & 20 & 0.2339 & 0.1885 \\[3pt]
-AR(11) & 20 & 0.2033 & 0.1517 \\[3pt]
-AR(p) chọn theo AIC trong mỗi gốc & 20 & 0.2088 & 0.1645 \\[3pt]
-trung bình quá khứ & 20 & 0.5436 & 0.4629 \\[3pt]
-\bottomrule
+\hline
+\textbf{Mô hình} & \textbf{Số gốc} & \textbf{RMSE 1 bước} & \textbf{MAE 1 bước} \\ \hline
+AR(2) & 20 & 0.2339 & 0.1885 \\ \hline
+AR(11) & 20 & 0.2033 & 0.1517 \\ \hline
+AR(p) chọn theo AIC trong mỗi gốc & 20 & 0.2088 & 0.1645 \\ \hline
+trung bình quá khứ & 20 & 0.5436 & 0.4629 \\ \hline
 \end{tabular}
 \end{adjustbox}\par\vspace{2pt}{\footnotesize\textit{Ghi chú:} Dòng ``AR($p$) chọn theo AIC trong mỗi gốc'' chọn $p\in\{1,\dots,14\}$ tại từng gốc chỉ bằng dữ liệu trước gốc đó.}
 \end{table}
@@ -1630,16 +1558,14 @@ trung bình quá khứ & 20 & 0.5436 & 0.4629 \\[3pt]
 \caption{HU: so sánh các mô hình sai số ARMA cho hồi quy xu thế}\label{tab:tab_b11_13_hu_models}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|r|r|r|}
-\toprule
-Sai số u$_{t}$ & k & AIC & BIC & $Q_{LB}$(10) & p-value \\
-\midrule
-AR(1) & 4 & 218.5 & 228.8 & 12.26 & 0.1991 \\
-AR(2) & 5 & 212.4 & 225.3 & 3.945 & 0.8621 \\
-AR(3) & 6 & 214 & 229.5 & 3.356 & 0.8502 \\
-MA(1) & 4 & 237.2 & 247.5 & 32.49 & 0.0002 \\
-MA(2) & 5 & 219.8 & 232.7 & 10.82 & 0.2123 \\
-ARMA(1,1) & 5 & 212.4 & 225.3 & 3.775 & 0.8768 \\
-\bottomrule
+\hline
+\textbf{Sai số u$_{t}$} & \textbf{k} & \textbf{AIC} & \textbf{BIC} & \textbf{$Q_{LB}$(10)} & \textbf{p-value} \\ \hline
+AR(1) & 4 & 218.5 & 228.8 & 12.26 & 0.1991 \\ \hline
+AR(2) & 5 & 212.4 & 225.3 & 3.945 & 0.8621 \\ \hline
+AR(3) & 6 & 214 & 229.5 & 3.356 & 0.8502 \\ \hline
+MA(1) & 4 & 237.2 & 247.5 & 32.49 & 0.0002 \\ \hline
+MA(2) & 5 & 219.8 & 232.7 & 10.82 & 0.2123 \\ \hline
+ARMA(1,1) & 5 & 212.4 & 225.3 & 3.775 & 0.8768 \\ \hline
 \end{tabular}
 \end{adjustbox}\par\vspace{2pt}{\footnotesize\textit{Ghi chú:} $k$ gồm các hệ số ARMA, hằng số, hệ số dốc và $\sigma^2$; $Q_{LB}(10)$ với $10-p-q$ bậc tự do.}
 \end{table}
@@ -1648,19 +1574,17 @@ ARMA(1,1) & 5 & 212.4 & 225.3 & 3.775 & 0.8768 \\
 \caption{DR: AIC và BIC của ARMA($p,q$), $p,q\le2$}\label{tab:tab_b11_13_dr_grid}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|}
-\toprule
-(p, q) & AIC & BIC \\
-\midrule
-(0,0) & 5388.8 & 5399.9 \\
-(0,1) & 5390.8 & 5407.4 \\
-(0,2) & 5391.5 & 5413.6 \\
-(1,0) & 5390.8 & 5407.4 \\
-(1,1) & 5391.8 & 5413.9 \\
-(1,2) & 5392.8 & 5420.4 \\
-(2,0) & 5391.5 & 5413.6 \\
-(2,1) & 5392.8 & 5420.4 \\
-(2,2) & 5394.7 & 5427.9 \\
-\bottomrule
+\hline
+\textbf{(p, q)} & \textbf{AIC} & \textbf{BIC} \\ \hline
+(0,0) & 5388.8 & 5399.9 \\ \hline
+(0,1) & 5390.8 & 5407.4 \\ \hline
+(0,2) & 5391.5 & 5413.6 \\ \hline
+(1,0) & 5390.8 & 5407.4 \\ \hline
+(1,1) & 5391.8 & 5413.9 \\ \hline
+(1,2) & 5392.8 & 5420.4 \\ \hline
+(2,0) & 5391.5 & 5413.6 \\ \hline
+(2,1) & 5392.8 & 5420.4 \\ \hline
+(2,2) & 5394.7 & 5427.9 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -1685,23 +1609,21 @@ kt = R.causal_invertible_check(res.arparams, res.maparams)
 \caption{Chẩn đoán phần dư của các mô hình được chọn}\label{tab:tab_b11_14_residual_diagnostics}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|r|r|}
-\toprule
-Đại lượng & HU, AR(2) + xu thế & LY, AR(2) & LY, AR(11) & DR, chỉ trung bình \\
-\midrule
-k & 5 & 4 & 13 & 2 \\
-AIC & 212.4 & -5.009 & -24.03 & 5388.8 \\
-BIC & 225.3 & 5.935 & 11.54 & 5399.9 \\
-$\hat{\sigma}^{2}$ & 0.4566 & 0.0511 & 0.0361 & 1.06 \\
-min\textbar{}z\textbar{} AR & 1.853 & 1.163 & 1.015 & – \\
-Nhân quả & Có & Có & Có & Có \\
-H & 10 & 20 & 20 & 10 \\
-Df & 8 & 18 & 9 & 10 \\
-$Q_{LB}$ phần dư & 3.945 & 35.18 & 7.179 & 6.366 \\
-p & 0.8621 & 0.0090 & 0.6185 & 0.7837 \\
-\textbar{}tay – thư viện\textbar{} & 0 & 0 & 0 & $8.882\times10^{-16}$ \\
-$Q_{LB}$ phần dư$^{2}$ & 13.97 & 16.74 & 24.05 & 108.7 \\
-p (phần dư$^{2}$) & 0.1745 & 0.6699 & 0.2402 & $<10^{-4}$ \\
-\bottomrule
+\hline
+\textbf{Đại lượng} & \textbf{HU, AR(2) + xu thế} & \textbf{LY, AR(2)} & \textbf{LY, AR(11)} & \textbf{DR, chỉ trung bình} \\ \hline
+k & 5 & 4 & 13 & 2 \\ \hline
+AIC & 212.4 & -5.009 & -24.03 & 5388.8 \\ \hline
+BIC & 225.3 & 5.935 & 11.54 & 5399.9 \\ \hline
+$\hat{\sigma}^{2}$ & 0.4566 & 0.0511 & 0.0361 & 1.06 \\ \hline
+min\textbar{}z\textbar{} AR & 1.853 & 1.163 & 1.015 & – \\ \hline
+Nhân quả & Có & Có & Có & Có \\ \hline
+H & 10 & 20 & 20 & 10 \\ \hline
+Df & 8 & 18 & 9 & 10 \\ \hline
+$Q_{LB}$ phần dư & 3.945 & 35.18 & 7.179 & 6.366 \\ \hline
+p & 0.8621 & 0.0090 & 0.6185 & 0.7837 \\ \hline
+\textbar{}tay – thư viện\textbar{} & 0 & 0 & 0 & $8.882\times10^{-16}$ \\ \hline
+$Q_{LB}$ phần dư$^{2}$ & 13.97 & 16.74 & 24.05 & 108.7 \\ \hline
+p (phần dư$^{2}$) & 0.1745 & 0.6699 & 0.2402 & $<10^{-4}$ \\ \hline
 \end{tabular}
 \end{adjustbox}\par\vspace{2pt}{\footnotesize\textit{Ghi chú:} $Q_{LB}$ của phần dư dùng $H-p-q$ bậc tự do; của phần dư bình phương dùng $H$ bậc tự do.}
 \end{table}
@@ -1734,18 +1656,16 @@ for ten, y in SERIES.items():                      # NI, AP (log, huan luyen), D
 \caption{Chuỗi gốc, khử xu thế tuyến tính và sai phân bậc một: độ lệch chuẩn và $\hat\rho(h)$}\label{tab:tab_b12_01_levels_vs_differences}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|r|}
-\toprule
-Đại lượng & NI & AP & DP \\
-\midrule
-n & 100 & 120 & 1860 \\
-SD của y & 169.2 & 0.3917 & 0.3632 \\
-SD của $\nabla$y & 168.1 & 0.1058 & 0.0103 \\
-$\hat{\rho}$(1) của y & 0.4984 & 0.9455 & 0.9979 \\
-$\hat{\rho}$(10) của y & 0.0898 & 0.7111 & 0.9786 \\
-$\hat{\rho}$(1) sau khử xu thế OLS & 0.3749 & 0.676 & 0.9958 \\
-$\hat{\rho}$(10) sau khử xu thế OLS & -0.0683 & 0.1839 & 0.9603 \\
-$\hat{\rho}$(1) của $\nabla$y & -0.402 & 0.1834 & $-4.346\times10^{-4}$ \\
-\bottomrule
+\hline
+\textbf{Đại lượng} & \textbf{NI} & \textbf{AP} & \textbf{DP} \\ \hline
+n & 100 & 120 & 1860 \\ \hline
+SD của y & 169.2 & 0.3917 & 0.3632 \\ \hline
+SD của $\nabla$y & 168.1 & 0.1058 & 0.0103 \\ \hline
+$\hat{\rho}$(1) của y & 0.4984 & 0.9455 & 0.9979 \\ \hline
+$\hat{\rho}$(10) của y & 0.0898 & 0.7111 & 0.9786 \\ \hline
+$\hat{\rho}$(1) sau khử xu thế OLS & 0.3749 & 0.676 & 0.9958 \\ \hline
+$\hat{\rho}$(10) sau khử xu thế OLS & -0.0683 & 0.1839 & 0.9603 \\ \hline
+$\hat{\rho}$(1) của $\nabla$y & -0.402 & 0.1834 & $-4.346\times10^{-4}$ \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -1781,15 +1701,13 @@ for _ in range(B):                                    # hoi quy gia mao, n = 100
 \caption{Bước ngẫu nhiên mô phỏng với $(\hat\delta,\hat\sigma)$ của DP: $\operatorname{Var}Y_t$ và $EY_t$}\label{tab:tab_b12_02_rw_variance}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|r|r|r|r|r|r|}
-\toprule
-t & t$\cdot\hat{\sigma}^{2}$ (lý thuyết) & Var mô phỏng & E Y$_{t}$ = $\hat{\delta}$t & Trung bình mô phỏng & Tỷ số Var \\
-\midrule
-1 & $1.061\times10^{-4}$ & $1.129\times10^{-4}$ & $6.52\times10^{-4}$ & $7.104\times10^{-4}$ & 1.064 \\
-10 & 0.0011 & 0.0011 & 0.0065 & 0.0075 & 1.004 \\
-50 & 0.0053 & 0.0054 & 0.0326 & 0.0331 & 1.019 \\
-100 & 0.0106 & 0.0113 & 0.0652 & 0.0673 & 1.063 \\
-250 & 0.0265 & 0.0266 & 0.163 & 0.1658 & 1.002 \\
-\bottomrule
+\hline
+\textbf{t} & \textbf{t$\cdot\hat{\sigma}^{2}$ (lý thuyết)} & \textbf{Var mô phỏng} & \textbf{E Y$_{t}$ = $\hat{\delta}$t} & \textbf{Trung bình mô phỏng} & \textbf{Tỷ số Var} \\ \hline
+1 & $1.061\times10^{-4}$ & $1.129\times10^{-4}$ & $6.52\times10^{-4}$ & $7.104\times10^{-4}$ & 1.064 \\ \hline
+10 & 0.0011 & 0.0011 & 0.0065 & 0.0075 & 1.004 \\ \hline
+50 & 0.0053 & 0.0054 & 0.0326 & 0.0331 & 1.019 \\ \hline
+100 & 0.0106 & 0.0113 & 0.0652 & 0.0673 & 1.063 \\ \hline
+250 & 0.0265 & 0.0266 & 0.163 & 0.1658 & 1.002 \\ \hline
 \end{tabular}
 \end{adjustbox}\par\vspace{2pt}{\footnotesize\textit{Ghi chú:} $B=2000$ đường, $Y_0=0$.}
 \end{table}
@@ -1798,13 +1716,11 @@ t & t$\cdot\hat{\sigma}^{2}$ (lý thuyết) & Var mô phỏng & E Y$_{t}$ = $\ha
 \caption{Bước ngẫu nhiên mô phỏng: $\operatorname{Corr}(Y_t,Y_{t+h})$ so với $\sqrt{t/(t+h)}$}\label{tab:tab_b12_02_rw_correlation}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|}
-\toprule
-(t, h) & $\sqrt{t/(t+h)}$ & Tương quan mô phỏng \\
-\midrule
-(50, 10) & 0.9129 & 0.911 \\
-(100, 50) & 0.8165 & 0.8239 \\
-(100, 150) & 0.6325 & 0.6385 \\
-\bottomrule
+\hline
+\textbf{(t, h)} & \textbf{$\sqrt{t/(t+h)}$} & \textbf{Tương quan mô phỏng} \\ \hline
+(50, 10) & 0.9129 & 0.911 \\ \hline
+(100, 50) & 0.8165 & 0.8239 \\ \hline
+(100, 150) & 0.6325 & 0.6385 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -1813,15 +1729,13 @@ t & t$\cdot\hat{\sigma}^{2}$ (lý thuyết) & Var mô phỏng & E Y$_{t}$ = $\ha
 \caption{Trung bình ACF mẫu của bước ngẫu nhiên ($n=200$, $B=2000$)}\label{tab:tab_b12_02_rw_sample_acf}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|r|r|}
-\toprule
-Độ trễ h & Trung bình $\hat{\rho}$(h), n = 200 \\
-\midrule
-1 & 0.963 \\
-2 & 0.9272 \\
-5 & 0.8253 \\
-10 & 0.6745 \\
-20 & 0.4319 \\
-\bottomrule
+\hline
+\textbf{Độ trễ h} & \textbf{Trung bình $\hat{\rho}$(h), n = 200} \\ \hline
+1 & 0.963 \\ \hline
+2 & 0.9272 \\ \hline
+5 & 0.8253 \\ \hline
+10 & 0.6745 \\ \hline
+20 & 0.4319 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -1830,11 +1744,9 @@ t & t$\cdot\hat{\sigma}^{2}$ (lý thuyết) & Var mô phỏng & E Y$_{t}$ = $\ha
 \caption{Hồi quy giả mạo: tần suất bác bỏ $\beta_1=0$ ở mức 5\% cho hai bước ngẫu nhiên độc lập ($n=100$)}\label{tab:tab_b12_02_spurious_regression}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.378\linewidth-2\tabcolsep\relax}|r|r|r|}
-\toprule
-Kịch bản & Tần suất bác bỏ $\beta_{1}$ = 0 (mức 5\%) & MCSE & Danh nghĩa \\
-\midrule
-hai bước ngẫu nhiên độc lập, n = 100 & 0.769 & 0.0094 & 0.05 \\[3pt]
-\bottomrule
+\hline
+\textbf{Kịch bản} & \textbf{Tần suất bác bỏ $\beta_{1}$ = 0 (mức 5\%)} & \textbf{MCSE} & \textbf{Danh nghĩa} \\ \hline
+hai bước ngẫu nhiên độc lập, n = 100 & 0.769 & 0.0094 & 0.05 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -1843,14 +1755,12 @@ hai bước ngẫu nhiên độc lập, n = 100 & 0.769 & 0.0094 & 0.05 \\[3pt]
 \caption{Mở rộng: hồi quy $\log\mathrm{DAX}$ theo $\log\mathrm{SMI}$ và kiểm định Engle--Granger}\label{tab:tab_b12_ext_cointegration}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|}
-\toprule
-Đại lượng & Giá trị \\
-\midrule
-$\hat{\beta}$ & 0.8203 \\
-R$^{2}$ & 0.965 \\
-thống kê Engle–Granger & -2.502 \\
-p-value Engle–Granger & 0.2781 \\
-\bottomrule
+\hline
+\textbf{Đại lượng} & \textbf{Giá trị} \\ \hline
+$\hat{\beta}$ & 0.8203 \\ \hline
+R$^{2}$ & 0.965 \\ \hline
+thống kê Engle–Granger & -2.502 \\ \hline
+p-value Engle–Granger & 0.2781 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -1880,17 +1790,15 @@ du_bao = [f.get_forecast(100).predicted_mean for f in (dp_rw, dp_rw0)]   # co / 
 \caption{Tham số ARIMA đã khớp: ước lượng, sai số chuẩn và thống kê $z$}\label{tab:tab_b12_05_arima_params}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|l|r|r|r|}
-\toprule
-Mô hình & Tham số & Ước lượng & SE & Thống kê z \\
-\midrule
-NI: ARIMA(0,1,1), không trôi & $\theta$ & -0.7334 & 0.0744 & -9.857 \\
-NI: ARIMA(0,1,1), không trôi & $\sigma^{2}$ & 20599 & 2859.9 & 7.203 \\
-DP: ARIMA(0,1,0) + trôi & $\mu_{W}$ (độ trôi) & $6.471\times10^{-4}$ & $2.432\times10^{-4}$ & 2.66 \\
-DP: ARIMA(0,1,0) + trôi & $\sigma^{2}$ & $1.06\times10^{-4}$ & $1.74\times10^{-6}$ & 60.9 \\
-DP: ARIMA(1,1,0) + trôi & $\mu_{W}$ (độ trôi) & $6.52\times10^{-4}$ & $2.447\times10^{-4}$ & 2.665 \\
-DP: ARIMA(1,1,0) + trôi & $\phi$ & $-4.356\times10^{-4}$ & 0.0183 & -0.0237 \\
-DP: ARIMA(1,1,0) + trôi & $\sigma^{2}$ & $1.06\times10^{-4}$ & $1.755\times10^{-6}$ & 60.44 \\
-\bottomrule
+\hline
+\textbf{Mô hình} & \textbf{Tham số} & \textbf{Ước lượng} & \textbf{SE} & \textbf{Thống kê z} \\ \hline
+NI: ARIMA(0,1,1), không trôi & $\theta$ & -0.7334 & 0.0744 & -9.857 \\ \hline
+NI: ARIMA(0,1,1), không trôi & $\sigma^{2}$ & 20599 & 2859.9 & 7.203 \\ \hline
+DP: ARIMA(0,1,0) + trôi & $\mu_{W}$ (độ trôi) & $6.471\times10^{-4}$ & $2.432\times10^{-4}$ & 2.66 \\ \hline
+DP: ARIMA(0,1,0) + trôi & $\sigma^{2}$ & $1.06\times10^{-4}$ & $1.74\times10^{-6}$ & 60.9 \\ \hline
+DP: ARIMA(1,1,0) + trôi & $\mu_{W}$ (độ trôi) & $6.52\times10^{-4}$ & $2.447\times10^{-4}$ & 2.665 \\ \hline
+DP: ARIMA(1,1,0) + trôi & $\phi$ & $-4.356\times10^{-4}$ & 0.0183 & -0.0237 \\ \hline
+DP: ARIMA(1,1,0) + trôi & $\sigma^{2}$ & $1.06\times10^{-4}$ & $1.755\times10^{-6}$ & 60.44 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -1899,12 +1807,10 @@ DP: ARIMA(1,1,0) + trôi & $\sigma^{2}$ & $1.06\times10^{-4}$ & $1.755\times10^{
 \caption{DP: $\hat\delta$, $\hat\sigma^2$ tính tay từ $\nabla y$ so với ARIMA(0,1,0) có độ trôi}\label{tab:tab_b12_05_rw_manual_vs_arima}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|}
-\toprule
-Tham số & Tay (từ $\nabla$y) & ARIMA(0,1,0) + trôi \\
-\midrule
-$\hat{\delta}$ (độ trôi) & $6.52\times10^{-4}$ & $6.471\times10^{-4}$ \\
-$\hat{\sigma}^{2}$ & $1.061\times10^{-4}$ & $1.06\times10^{-4}$ \\
-\bottomrule
+\hline
+\textbf{Tham số} & \textbf{Tay (từ $\nabla$y)} & \textbf{ARIMA(0,1,0) + trôi} \\ \hline
+$\hat{\delta}$ (độ trôi) & $6.52\times10^{-4}$ & $6.471\times10^{-4}$ \\ \hline
+$\hat{\sigma}^{2}$ & $1.061\times10^{-4}$ & $1.06\times10^{-4}$ \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -1935,13 +1841,11 @@ dong = {1: r1, 11: r1 * r12, 12: r12, 13: r1 * r12}     # cong thuc dong
 \caption{ACF của chuỗi sai phân bậc một ở độ trễ mùa vụ 12 và 24}\label{tab:tab_b12_10_seasonal_lags}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|r|r|}
-\toprule
-Chuỗi sai phân & n & $\hat{\rho}$(12) & $\hat{\rho}$(24) & Dải $\pm$ \\
-\midrule
-AP (log, huấn luyện) & 119 & 0.8136 & 0.6898 & 0.1797 \\
-NI & 99 & -0.0436 & -0.0399 & 0.197 \\
-DP (log) & 1859 & 0.0218 & -0.0163 & 0.0455 \\
-\bottomrule
+\hline
+\textbf{Chuỗi sai phân} & \textbf{n} & \textbf{$\hat{\rho}$(12)} & \textbf{$\hat{\rho}$(24)} & \textbf{Dải $\pm$} \\ \hline
+AP (log, huấn luyện) & 119 & 0.8136 & 0.6898 & 0.1797 \\ \hline
+NI & 99 & -0.0436 & -0.0399 & 0.197 \\ \hline
+DP (log) & 1859 & 0.0218 & -0.0163 & 0.0455 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -1950,14 +1854,12 @@ DP (log) & 1859 & 0.0218 & -0.0163 & 0.0455 \\
 \caption{AP: ACF của $\nabla\nabla_{12}$ log tại các độ trễ đặc trưng so với giá trị lý thuyết của mô hình airline}\label{tab:tab_b12_10_airline_acf}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|r|r|r|r|}
-\toprule
-Độ trễ h & $\hat{\rho}$(h) của $\nabla\nabla_{12}$ & $\rho$(h) công thức đóng & $\rho$(h) từ MA(13) \\
-\midrule
-1 & -0.328 & -0.3066 & -0.3066 \\
-11 & 0.0762 & 0.1282 & 0.1282 \\
-12 & -0.4058 & -0.4183 & -0.4183 \\
-13 & 0.1824 & 0.1282 & 0.1282 \\
-\bottomrule
+\hline
+\textbf{Độ trễ h} & \textbf{$\hat{\rho}$(h) của $\nabla\nabla_{12}$} & \textbf{$\rho$(h) công thức đóng} & \textbf{$\rho$(h) từ MA(13)} \\ \hline
+1 & -0.328 & -0.3066 & -0.3066 \\ \hline
+11 & 0.0762 & 0.1282 & 0.1282 \\ \hline
+12 & -0.4058 & -0.4183 & -0.4183 \\ \hline
+13 & 0.1824 & 0.1282 & 0.1282 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -1967,19 +1869,17 @@ DP (log) & 1859 & 0.0218 & -0.0163 & 0.0455 \\
 \caption{AP: ba cách mô hình hóa mùa vụ, có và không có độ trôi, AIC và RMSE trên tập kiểm định 1959--1960}\label{tab:tab_b12_10_seasonality_models}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.315\linewidth-2\tabcolsep\relax}|r|r|r|r|}
-\toprule
-Mô hình & k & n dòng & AIC & RMSE giữ lại \\
-\midrule
-airline & 3 & 107 & -389.0 & 43.2 \\[3pt]
-11 biến giả + $\nabla$ + MA(1) & 13 & 119 & -424.3 & 85.5 \\[3pt]
-11 biến giả + $\nabla$ + MA(1) + trôi & 14 & 119 & -434.0 & 33.1 \\[3pt]
-Fourier K = 2 & 6 & 119 & -311.7 & 74.8 \\[3pt]
-Fourier K = 2 + trôi & 7 & 119 & -330.5 & 23.6 \\[3pt]
-Fourier K = 3 & 8 & 119 & -330.0 & 77.9 \\[3pt]
-Fourier K = 3 + trôi & 9 & 119 & -347.5 & 21.9 \\[3pt]
-Fourier K = 4 & 10 & 119 & -384.6 & 82.0 \\[3pt]
-Fourier K = 4 + trôi & 11 & 119 & -398.0 & 27.6 \\[3pt]
-\bottomrule
+\hline
+\textbf{Mô hình} & \textbf{k} & \textbf{n dòng} & \textbf{AIC} & \textbf{RMSE giữ lại} \\ \hline
+airline & 3 & 107 & -389.0 & 43.2 \\ \hline
+11 biến giả + $\nabla$ + MA(1) & 13 & 119 & -424.3 & 85.5 \\ \hline
+11 biến giả + $\nabla$ + MA(1) + trôi & 14 & 119 & -434.0 & 33.1 \\ \hline
+Fourier K = 2 & 6 & 119 & -311.7 & 74.8 \\ \hline
+Fourier K = 2 + trôi & 7 & 119 & -330.5 & 23.6 \\ \hline
+Fourier K = 3 & 8 & 119 & -330.0 & 77.9 \\ \hline
+Fourier K = 3 + trôi & 9 & 119 & -347.5 & 21.9 \\ \hline
+Fourier K = 4 & 10 & 119 & -384.6 & 82.0 \\ \hline
+Fourier K = 4 + trôi & 11 & 119 & -398.0 & 27.6 \\ \hline
 \end{tabular}
 \end{adjustbox}\par\vspace{2pt}{\footnotesize\textit{Ghi chú:} n dòng: số quan sát còn lại sau sai phân, như Ví dụ 4.2 của Bài 12. AIC chỉ so sánh trực tiếp được giữa các mô hình cùng cách sai phân. Dòng ``+ trôi'' thêm hằng số vào phương trình của $\nabla y$, tức một độ trôi; Ví dụ 4.2 dùng bản không có độ trôi.}
 \end{table}
@@ -2012,15 +1912,13 @@ e_tb.append(w[n] - w[:n].mean())                              # du bao bang trun
 \centering\footnotesize
 \caption{Sai phân thừa: $\hat\rho(1)$, phương sai dài hạn và $\hat\theta$ MA(1)}\label{tab:tab_b12_03_overdifferencing}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{|l|l|r|r|r|r|r|r|}
-\toprule
-Bộ & Chuỗi & n & sd & $\hat{\rho}$(1) & Phương sai dài hạn Bartlett & $\hat{\theta}$ MA(1) & SE($\hat{\theta}$) \\
-\midrule
-NI & $\nabla$y & 99 & 168.1 & -0.402 & 10252 & -0.7646 & 0.0744 \\
-NI & $\nabla^{2}$y (quá mức) & 98 & 282.9 & -0.6264 & 15391 & -0.9988 & 2.096 \\
-DP & $\nabla$y & 1859 & 0.0103 & $-4.346\times10^{-4}$ & $9.717\times10^{-5}$ & $-7.777\times10^{-4}$ & 0.0183 \\
-DP & $\nabla^{2}$y (quá mức) & 1858 & 0.0146 & -0.4859 & $2.719\times10^{-5}$ & -0.9986 & 0.0036 \\
-\bottomrule
+\begin{tabular}{|l|l|r|r|r|>{\raggedleft\arraybackslash}p{\dimexpr 0.180\linewidth-2\tabcolsep\relax}|r|r|}
+\hline
+\textbf{Bộ} & \textbf{Chuỗi} & \textbf{n} & \textbf{sd} & \textbf{$\hat{\rho}$(1)} & \textbf{Phương sai dài hạn Bartlett} & \textbf{$\hat{\theta}$ MA(1)} & \textbf{SE($\hat{\theta}$)} \\ \hline
+NI & $\nabla$y & 99 & 168.1 & -0.402 & 10252 & -0.7646 & 0.0744 \\ \hline
+NI & $\nabla^{2}$y (quá mức) & 98 & 282.9 & -0.6264 & 15391 & -0.9988 & 2.096 \\ \hline
+DP & $\nabla$y & 1859 & 0.0103 & $-4.346\times10^{-4}$ & $9.717\times10^{-5}$ & $-7.777\times10^{-4}$ & 0.0183 \\ \hline
+DP & $\nabla^{2}$y (quá mức) & 1858 & 0.0146 & -0.4859 & $2.719\times10^{-5}$ & -0.9986 & 0.0036 \\ \hline
 \end{tabular}
 \end{adjustbox}\par\vspace{2pt}{\footnotesize\textit{Ghi chú:} Phương sai dài hạn: ước lượng Bartlett cắt cụt ở $K=\lfloor4(n/100)^{2/9}\rfloor$.}
 \end{table}
@@ -2029,20 +1927,18 @@ DP & $\nabla^{2}$y (quá mức) & 1858 & 0.0146 & -0.4859 & $2.719\times10^{-5}$
 \caption{Ước lượng Bartlett của phương sai dài hạn theo số độ trễ $K$, chuỗi sai phân một lần và sai phân thừa}\label{tab:tab_b12_03_bartlett_by_k}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|r|r|}
-\toprule
-Bộ & K & Bartlett của $\nabla$y & Bartlett của $\nabla^{2}$y & Giá trị đóng $2(\hat\gamma_X(0)-\hat\gamma_X(K+1))/(K+1)$ \\
-\midrule
-NI & 3 & 10252 & 15391 & 15221 \\
-NI & 7 & 4664.9 & 5440.6 & 5378.6 \\
-NI & 15 & 2660.7 & 3234.5 & 3171.1 \\
-NI & 31 & 1574.4 & 1629.6 & 1580.6 \\
-NI & 63 & 718.6 & 833.8 & 799.3 \\
-DP & 3 & $1.026\times10^{-4}$ & $5.331\times10^{-5}$ & $5.301\times10^{-5}$ \\
-DP & 7 & $9.717\times10^{-5}$ & $2.719\times10^{-5}$ & $2.674\times10^{-5}$ \\
-DP & 15 & $9.885\times10^{-5}$ & $1.358\times10^{-5}$ & $1.313\times10^{-5}$ \\
-DP & 31 & $9.801\times10^{-5}$ & $6.9\times10^{-6}$ & $6.531\times10^{-6}$ \\
-DP & 63 & $1.006\times10^{-4}$ & $3.493\times10^{-6}$ & $3.196\times10^{-6}$ \\
-\bottomrule
+\hline
+\textbf{Bộ} & \textbf{K} & \textbf{Bartlett của $\nabla$y} & \textbf{Bartlett của $\nabla^{2}$y} & \textbf{Giá trị đóng $2(\hat\gamma_X(0)-\hat\gamma_X(K+1))/(K+1)$} \\ \hline
+NI & 3 & 10252 & 15391 & 15221 \\ \hline
+NI & 7 & 4664.9 & 5440.6 & 5378.6 \\ \hline
+NI & 15 & 2660.7 & 3234.5 & 3171.1 \\ \hline
+NI & 31 & 1574.4 & 1629.6 & 1580.6 \\ \hline
+NI & 63 & 718.6 & 833.8 & 799.3 \\ \hline
+DP & 3 & $1.026\times10^{-4}$ & $5.331\times10^{-5}$ & $5.301\times10^{-5}$ \\ \hline
+DP & 7 & $9.717\times10^{-5}$ & $2.719\times10^{-5}$ & $2.674\times10^{-5}$ \\ \hline
+DP & 15 & $9.885\times10^{-5}$ & $1.358\times10^{-5}$ & $1.313\times10^{-5}$ \\ \hline
+DP & 31 & $9.801\times10^{-5}$ & $6.9\times10^{-6}$ & $6.531\times10^{-6}$ \\ \hline
+DP & 63 & $1.006\times10^{-4}$ & $3.493\times10^{-6}$ & $3.196\times10^{-6}$ \\ \hline
 \end{tabular}
 \end{adjustbox}\par\vspace{2pt}{\footnotesize\textit{Ghi chú:} $X=\nabla y$. Cột cuối là giá trị đóng của tổng Bartlett $K$ độ trễ của $\nabla X$ khi thay $\gamma_X$ bằng $\hat\gamma_X$; nó giảm như $1/(K+1)$.}
 \end{table}
@@ -2051,13 +1947,11 @@ DP & 63 & $1.006\times10^{-4}$ & $3.493\times10^{-6}$ & $3.196\times10^{-6}$ \\
 \caption{Chi phí của sai phân thừa và thiếu: mô phỏng so với lý thuyết}\label{tab:tab_b12_03_cost_simulation}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.504\linewidth-2\tabcolsep\relax}|r|r|r|}
-\toprule
-Đại lượng & Giá trị mô phỏng & Lý thuyết & MCSE \\
-\midrule
-trung bình $\hat{\rho}$(1) của $\nabla\varepsilon$ (nhiễu trắng) & -0.4971 & -0.5 & 0.0011 \\[3pt]
-Var(Y$_{n+1}$ – Y$_{n}$) khi Y là nhiễu trắng ($\sigma^{2}$ = 1) & 2.005 & 2 & 0.0401 \\[3pt]
-Var(Y$_{n+1}$ – Ȳ$_{n}$) khi Y là bước ngẫu nhiên, n = 100 & 33.71 & 33.84 & 0.6742 \\[3pt]
-\bottomrule
+\hline
+\textbf{Đại lượng} & \textbf{Giá trị mô phỏng} & \textbf{Lý thuyết} & \textbf{MCSE} \\ \hline
+trung bình $\hat{\rho}$(1) của $\nabla\varepsilon$ (nhiễu trắng) & -0.4971 & -0.5 & 0.0011 \\ \hline
+Var(Y$_{n+1}$ – Y$_{n}$) khi Y là nhiễu trắng ($\sigma^{2}$ = 1) & 2.005 & 2 & 0.0401 \\ \hline
+Var(Y$_{n+1}$ – Ȳ$_{n}$) khi Y là bước ngẫu nhiên, n = 100 & 33.71 & 33.84 & 0.6742 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -2088,28 +1982,26 @@ ty_le_dung, ty_le_sai = np.mean(tau < -2.86), np.mean(tau < -1.645)       # 0.05
 \caption{Kiểm định nghiệm đơn vị ADF (H$_0$: có nghiệm đơn vị) và KPSS (H$_0$: dừng)}\label{tab:tab_b12_04_unit_root_tests}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|l|l|l|r|l|r|c|r|}
-\toprule
-Bộ & Chuỗi & Kiểm định & Hồi quy & Thống kê & p-value & Tới hạn 5\% & Bác bỏ H$_{0}$ (5\%) & Độ trễ \\
-\midrule
-NI & y & ADF & hằng số & -4.049 & 0.0012 & -2.892 & Có & 1 \\
-NI & y & ADF & hằng số + xu thế & -4.791 & 0.0005 & -3.456 & Có & 1 \\
-NI & y & KPSS & hằng số & 0.8691 & $\le$ 0.01 & 0.463 & Có & 5 \\
-NI & y & KPSS & hằng số + xu thế & 0.2376 & $\le$ 0.01 & 0.146 & Có & 4 \\
-NI & $\nabla$y & ADF & hằng số & -4.68 & $<10^{-4}$ & -2.895 & Có & 9 \\
-NI & $\nabla$y & KPSS & hằng số & 0.1171 & $\ge$ 0.10 & 0.463 & Không & 23 \\
-AP & y & ADF & hằng số & -1.925 & 0.3206 & -2.889 & Không & 13 \\
-AP & y & ADF & hằng số + xu thế & -1.575 & 0.8022 & -3.453 & Không & 13 \\
-AP & y & KPSS & hằng số & 1.744 & $\le$ 0.01 & 0.463 & Có & 6 \\
-AP & y & KPSS & hằng số + xu thế & 0.0606 & $\ge$ 0.10 & 0.146 & Không & 4 \\
-AP & $\nabla$y & ADF & hằng số & -2.343 & 0.1584 & -2.889 & Không & 12 \\
-AP & $\nabla$y & KPSS & hằng số & 0.0296 & $\ge$ 0.10 & 0.463 & Không & 1 \\
-DP & y & ADF & hằng số & 1.184 & 0.9959 & -2.863 & Không & 0 \\
-DP & y & ADF & hằng số + xu thế & -1.361 & 0.8719 & -3.413 & Không & 0 \\
-DP & y & KPSS & hằng số & 5.754 & $\le$ 0.01 & 0.463 & Có & 27 \\
-DP & y & KPSS & hằng số + xu thế & 1.139 & $\le$ 0.01 & 0.146 & Có & 27 \\
-DP & $\nabla$y & ADF & hằng số & -43.06 & $<10^{-4}$ & -2.863 & Có & 0 \\
-DP & $\nabla$y & KPSS & hằng số & 0.4372 & 0.061 & 0.463 & Không & 9 \\
-\bottomrule
+\hline
+\textbf{Bộ} & \textbf{Chuỗi} & \textbf{Kiểm định} & \textbf{Hồi quy} & \textbf{Thống kê} & \textbf{p-value} & \textbf{Tới hạn 5\%} & \textbf{Bác bỏ H$_{0}$ (5\%)} & \textbf{Độ trễ} \\ \hline
+NI & y & ADF & hằng số & -4.049 & 0.0012 & -2.892 & Có & 1 \\ \hline
+NI & y & ADF & hằng số + xu thế & -4.791 & 0.0005 & -3.456 & Có & 1 \\ \hline
+NI & y & KPSS & hằng số & 0.8691 & $\le$ 0.01 & 0.463 & Có & 5 \\ \hline
+NI & y & KPSS & hằng số + xu thế & 0.2376 & $\le$ 0.01 & 0.146 & Có & 4 \\ \hline
+NI & $\nabla$y & ADF & hằng số & -4.68 & $<10^{-4}$ & -2.895 & Có & 9 \\ \hline
+NI & $\nabla$y & KPSS & hằng số & 0.1171 & $\ge$ 0.10 & 0.463 & Không & 23 \\ \hline
+AP & y & ADF & hằng số & -1.925 & 0.3206 & -2.889 & Không & 13 \\ \hline
+AP & y & ADF & hằng số + xu thế & -1.575 & 0.8022 & -3.453 & Không & 13 \\ \hline
+AP & y & KPSS & hằng số & 1.744 & $\le$ 0.01 & 0.463 & Có & 6 \\ \hline
+AP & y & KPSS & hằng số + xu thế & 0.0606 & $\ge$ 0.10 & 0.146 & Không & 4 \\ \hline
+AP & $\nabla$y & ADF & hằng số & -2.343 & 0.1584 & -2.889 & Không & 12 \\ \hline
+AP & $\nabla$y & KPSS & hằng số & 0.0296 & $\ge$ 0.10 & 0.463 & Không & 1 \\ \hline
+DP & y & ADF & hằng số & 1.184 & 0.9959 & -2.863 & Không & 0 \\ \hline
+DP & y & ADF & hằng số + xu thế & -1.361 & 0.8719 & -3.413 & Không & 0 \\ \hline
+DP & y & KPSS & hằng số & 5.754 & $\le$ 0.01 & 0.463 & Có & 27 \\ \hline
+DP & y & KPSS & hằng số + xu thế & 1.139 & $\le$ 0.01 & 0.146 & Có & 27 \\ \hline
+DP & $\nabla$y & ADF & hằng số & -43.06 & $<10^{-4}$ & -2.863 & Có & 0 \\ \hline
+DP & $\nabla$y & KPSS & hằng số & 0.4372 & 0.061 & 0.463 & Không & 9 \\ \hline
 \end{tabular}
 \end{adjustbox}\par\vspace{2pt}{\footnotesize\textit{Ghi chú:} p-value của KPSS được nội suy từ bảng nên bị chặn trong $[0.01,0.10]$; ``$\le0.01$'' và ``$\ge0.10$'' nghĩa là ngoài khoảng bảng. Cột độ trễ: số hạng $\nabla Y_{t-i}$ của ADF (chọn theo AIC) hoặc độ trễ Newey--West của KPSS (\texttt{nlags='auto'}).}
 \end{table}
@@ -2118,14 +2010,12 @@ DP & $\nabla$y & KPSS & hằng số & 0.4372 & 0.061 & 0.463 & Không & 9 \\
 \caption{Phân phối của thống kê $\tau$ (có hệ số chặn) dưới H$_0$: bước ngẫu nhiên $n=200$, $B=2000$}\label{tab:tab_b12_04_null_distribution}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.389\linewidth-2\tabcolsep\relax}|r|r|}
-\toprule
-Đại lượng & Mô phỏng & Lý thuyết / bảng \\
-\midrule
-phân vị 5\% của $\tau$ (có chặn, n = 200) & -2.786 & -2.86 \\[3pt]
-trung bình $\tau$ & -1.51 & -1.53 \\[3pt]
-tần suất $\tau < -$2.86 & 0.0415 & 0.05 \\[3pt]
-tần suất $\tau < -$1.645 (bảng chuẩn: sai) & 0.457 & – \\[3pt]
-\bottomrule
+\hline
+\textbf{Đại lượng} & \textbf{Mô phỏng} & \textbf{Lý thuyết / bảng} \\ \hline
+phân vị 5\% của $\tau$ (có chặn, n = 200) & -2.786 & -2.86 \\ \hline
+trung bình $\tau$ & -1.51 & -1.53 \\ \hline
+tần suất $\tau < -$2.86 & 0.0415 & 0.05 \\ \hline
+tần suất $\tau < -$1.645 (bảng chuẩn: sai) & 0.457 & – \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -2134,17 +2024,15 @@ tần suất $\tau < -$1.645 (bảng chuẩn: sai) & 0.457 & – \\[3pt]
 \caption{Tỷ lệ bác bỏ nghiệm đơn vị ở mức 5\% (có hệ số chặn): DF không độ trễ và ADF chọn độ trễ theo AIC, $B=1000$}\label{tab:tab_b12_04_adf_power}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.347\linewidth-2\tabcolsep\relax}|r|r|r|}
-\toprule
-Mô hình đúng & n & DF (không độ trễ) & ADF (độ trễ theo AIC) \\
-\midrule
-AR(1), $\phi$ = 0.95 & 100 & 0.138 & 0.167 \\[3pt]
-AR(1), $\phi$ = 0.95 & 200 & 0.327 & 0.343 \\[3pt]
-AR(1), $\phi$ = 0.9 & 100 & 0.331 & 0.36 \\[3pt]
-AR(1), $\phi$ = 0.9 & 200 & 0.886 & 0.86 \\[3pt]
-AR(1), $\phi$ = 0.8 & 100 & 0.896 & 0.828 \\[3pt]
-AR(1), $\phi$ = 0.8 & 200 & 1 & 0.983 \\[3pt]
-iid N(0,1) + dịch mức 2 ở nửa sau & 100 & 1 & 0.08 \\[3pt]
-\bottomrule
+\hline
+\textbf{Mô hình đúng} & \textbf{n} & \textbf{DF (không độ trễ)} & \textbf{ADF (độ trễ theo AIC)} \\ \hline
+AR(1), $\phi$ = 0.95 & 100 & 0.138 & 0.167 \\ \hline
+AR(1), $\phi$ = 0.95 & 200 & 0.327 & 0.343 \\ \hline
+AR(1), $\phi$ = 0.9 & 100 & 0.331 & 0.36 \\ \hline
+AR(1), $\phi$ = 0.9 & 200 & 0.886 & 0.86 \\ \hline
+AR(1), $\phi$ = 0.8 & 100 & 0.896 & 0.828 \\ \hline
+AR(1), $\phi$ = 0.8 & 200 & 1 & 0.983 \\ \hline
+iid N(0,1) + dịch mức 2 ở nửa sau & 100 & 1 & 0.08 \\ \hline
 \end{tabular}
 \end{adjustbox}\par\vspace{2pt}{\footnotesize\textit{Ghi chú:} Hai cột dùng cùng các chuỗi mô phỏng. Cột ADF dùng mặc định của adfuller (độ trễ chọn theo AIC), như mã mẫu của Bài 12.}
 \end{table}
@@ -2184,18 +2072,16 @@ for ten, (phi, theta, d) in mo_hinh.items():
 \caption{Trọng số $\Psi_k$ (ảnh hưởng của một cú sốc đơn vị lên $Y_{t+k}$) và giới hạn $\theta(1)/\phi(1)$}\label{tab:tab_b12_06_psi_weights}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|r|r|}
-\toprule
-Đại lượng & NI ARIMA(0,1,1) & DP bước ngẫu nhiên & DP ARIMA(1,1,0) & Đối chứng AR(1) $\phi$=0.6, d=0 \\
-\midrule
-$\Psi_{0}$ & 1 & 1 & 1 & 1 \\
-$\Psi_{1}$ & 0.2666 & 1 & 0.9996 & 0.6 \\
-$\Psi_{2}$ & 0.2666 & 1 & 0.9996 & 0.36 \\
-$\Psi_{5}$ & 0.2666 & 1 & 0.9996 & 0.0778 \\
-$\Psi_{10}$ & 0.2666 & 1 & 0.9996 & 0.006 \\
-$\Psi_{50}$ & 0.2666 & 1 & 0.9996 & $8.083\times10^{-12}$ \\
-$\Psi_{100}$ & 0.2666 & 1 & 0.9996 & $6.533\times10^{-23}$ \\
-Giới hạn $\theta$(1)/$\phi$(1) (d = 1) hoặc 0 & 0.2666 & 1 & 0.9996 & 0 \\
-\bottomrule
+\hline
+\textbf{Đại lượng} & \textbf{NI ARIMA(0,1,1)} & \textbf{DP bước ngẫu nhiên} & \textbf{DP ARIMA(1,1,0)} & \textbf{Đối chứng AR(1) $\phi$=0.6, d=0} \\ \hline
+$\Psi_{0}$ & 1 & 1 & 1 & 1 \\ \hline
+$\Psi_{1}$ & 0.2666 & 1 & 0.9996 & 0.6 \\ \hline
+$\Psi_{2}$ & 0.2666 & 1 & 0.9996 & 0.36 \\ \hline
+$\Psi_{5}$ & 0.2666 & 1 & 0.9996 & 0.0778 \\ \hline
+$\Psi_{10}$ & 0.2666 & 1 & 0.9996 & 0.006 \\ \hline
+$\Psi_{50}$ & 0.2666 & 1 & 0.9996 & $8.083\times10^{-12}$ \\ \hline
+$\Psi_{100}$ & 0.2666 & 1 & 0.9996 & $6.533\times10^{-23}$ \\ \hline
+Giới hạn $\theta$(1)/$\phi$(1) (d = 1) hoặc 0 & 0.2666 & 1 & 0.9996 & 0 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -2225,14 +2111,12 @@ rho1 = th / (1 + th ** 2)                                        # so voi -1 / (
 \caption{NI: dự báo 1971 bằng bốn cách (ARIMA(0,1,1), đệ quy làm trơn tay, \texttt{SimpleExpSmoothing} với $\alpha$ cố định và với $\hat\alpha$ tối ưu)}\label{tab:tab_b12_07_ses_forecasts}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.410\linewidth-2\tabcolsep\relax}|r|}
-\toprule
-Cách tính & Dự báo 1971 \\
-\midrule
-ARIMA(0,1,1) & 798.5 \\[3pt]
-đệ quy tay, $\alpha$ = 1+$\hat{\theta}$ = 0.2666 & 798.5 \\[3pt]
-SimpleExpSmoothing ($\alpha$ cố định, $\ell_{1}$ = y$_{1}$) & 798.5 \\[3pt]
-SimpleExpSmoothing ($\hat{\alpha}$ = 0.2457 tối ưu) & 805.3 \\[3pt]
-\bottomrule
+\hline
+\textbf{Cách tính} & \textbf{Dự báo 1971} \\ \hline
+ARIMA(0,1,1) & 798.5 \\ \hline
+đệ quy tay, $\alpha$ = 1+$\hat{\theta}$ = 0.2666 & 798.5 \\ \hline
+SimpleExpSmoothing ($\alpha$ cố định, $\ell_{1}$ = y$_{1}$) & 798.5 \\ \hline
+SimpleExpSmoothing ($\hat{\alpha}$ = 0.2457 tối ưu) & 805.3 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -2241,12 +2125,10 @@ SimpleExpSmoothing ($\hat{\alpha}$ = 0.2457 tối ưu) & 805.3 \\[3pt]
 \caption{NI: phương sai của mô hình mức cục bộ, từ ARIMA(0,1,1) và từ \texttt{UnobservedComponents}}\label{tab:tab_b12_07_local_level}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.315\linewidth-2\tabcolsep\relax}|r|r|r|}
-\toprule
-Nguồn ước lượng & $\sigma^{2}_{\varepsilon}$ (nhiễu quan sát) & $\sigma^{2}_{\eta}$ (nhiễu mức) & q = $\sigma^{2}_{\eta}$/$\sigma^{2}_{\varepsilon}$ \\
-\midrule
-từ ($\hat{\theta}$, $\hat{\sigma}^{2}$) của ARIMA(0,1,1) & 15108 & 1463.5 & 0.0969 \\[3pt]
-UnobservedComponents('llevel') & 15078 & 1478.8 & 0.0981 \\[3pt]
-\bottomrule
+\hline
+\textbf{Nguồn ước lượng} & \textbf{$\sigma^{2}_{\varepsilon}$ (nhiễu quan sát)} & \textbf{$\sigma^{2}_{\eta}$ (nhiễu mức)} & \textbf{q = $\sigma^{2}_{\eta}$/$\sigma^{2}_{\varepsilon}$} \\ \hline
+từ ($\hat{\theta}$, $\hat{\sigma}^{2}$) của ARIMA(0,1,1) & 15108 & 1463.5 & 0.0969 \\ \hline
+UnobservedComponents('llevel') & 15078 & 1478.8 & 0.0981 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -2277,14 +2159,12 @@ for _ in range(B):                                             # do phu, khop la
 \centering\footnotesize
 \caption{Phương sai sai số dự báo: công thức tay ($\Psi$ và công thức đóng) so với statsmodels}\label{tab:tab_b12_08_forecast_variance}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{|l|r|r|r|r|r|r|}
-\toprule
-Bộ dữ liệu & h tối đa & SE tay (h=1) & SE tay (h=tối đa) & SE statsmodels (h=tối đa) & max \textbar{}tay/statsmodels – 1\textbar{} & max \textbar{}công thức đóng/$\Psi$ – 1\textbar{} \\
-\midrule
-NI ARIMA(0,1,1) & 10 & 143.5 & 183.8 & 183.8 & $2.909\times10^{-14}$ & $2.22\times10^{-16}$ \\
-DP bước ngẫu nhiên + trôi & 250 & 0.0103 & 0.1628 & 0.1628 & $2.887\times10^{-15}$ & 0 \\
-AP airline (log) & 24 & 0.0374 & 0.155 & 0.155 & $1.008\times10^{-5}$ & – \\
-\bottomrule
+\begin{tabular}{|l|r|r|r|>{\raggedleft\arraybackslash}p{\dimexpr 0.180\linewidth-2\tabcolsep\relax}|>{\raggedleft\arraybackslash}p{\dimexpr 0.180\linewidth-2\tabcolsep\relax}|>{\raggedleft\arraybackslash}p{\dimexpr 0.180\linewidth-2\tabcolsep\relax}|}
+\hline
+\textbf{Bộ dữ liệu} & \textbf{h tối đa} & \textbf{SE tay (h=1)} & \textbf{SE tay (h=tối đa)} & \textbf{SE statsmodels (h=tối đa)} & \textbf{max \textbar{}tay/statsmodels – 1\textbar{}} & \textbf{max \textbar{}công thức đóng/$\Psi$ – 1\textbar{}} \\ \hline
+NI ARIMA(0,1,1) & 10 & 143.5 & 183.8 & 183.8 & $2.909\times10^{-14}$ & $2.22\times10^{-16}$ \\ \hline
+DP bước ngẫu nhiên + trôi & 250 & 0.0103 & 0.1628 & 0.1628 & $2.887\times10^{-15}$ & 0 \\ \hline
+AP airline (log) & 24 & 0.0374 & 0.155 & 0.155 & $1.008\times10^{-5}$ & – \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -2293,12 +2173,10 @@ AP airline (log) & 24 & 0.0374 & 0.155 & 0.155 & $1.008\times10^{-5}$ & – \\
 \caption{Độ phủ mô phỏng của khoảng dự báo 95\% ARIMA(0,1,1) (khớp lại mô hình đúng mỗi lần)}\label{tab:tab_b12_08_coverage}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.473\linewidth-2\tabcolsep\relax}|r|r|r|r|}
-\toprule
-Thiết kế mô phỏng & h = 1 & h = 5 & h = 10 & MCSE $\approx$ \\
-\midrule
-$\theta$ = $-$0.5, $\sigma$ = 1, n = 100, B = 2000 & 0.9375 & 0.944 & 0.9465 & 0.0049 \\[3pt]
-$\theta$ = $-$0.733, $\sigma$ = 143.5 (NI), n = 100, B = 1000 & 0.934 & 0.943 & 0.944 & 0.0069 \\[3pt]
-\bottomrule
+\hline
+\textbf{Thiết kế mô phỏng} & \textbf{h = 1} & \textbf{h = 5} & \textbf{h = 10} & \textbf{MCSE $\approx$} \\ \hline
+$\theta$ = $-$0.5, $\sigma$ = 1, n = 100, B = 2000 & 0.9375 & 0.944 & 0.9465 & 0.0049 \\ \hline
+$\theta$ = $-$0.733, $\sigma$ = 143.5 (NI), n = 100, B = 1000 & 0.934 & 0.943 & 0.944 & 0.0069 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -2324,14 +2202,12 @@ tren, duoi = bt_dp["upper"] - bt_dp["median"], bt_dp["median"] - bt_dp["lower"]
 \centering\footnotesize
 \caption{AP: dự báo airline trên thang gốc, trung vị và trung bình, so với giá trị thực}\label{tab:tab_b12_09_ap_backtransform}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{|l|r|r|r|r|r|r|r|}
-\toprule
-Tháng & s (thang log) & Trung vị = exp(m) & Trung bình = exp(m + s$^{2}$/2) & Cận dưới 95\% & Cận trên 95\% & Thực tế & exp(s$^{2}$/2) – 1 (\%) \\
-\midrule
-1959-01 & 0.0374 & 348.6 & 348.8 & 323.9 & 375.1 & 360 & 0.0701 \\
-1959-12 & 0.0898 & 362.9 & 364.4 & 304.4 & 432.8 & 405 & 0.4043 \\
-1960-12 & 0.155 & 388.2 & 392.8 & 286.5 & 525.9 & 432 & 1.208 \\
-\bottomrule
+\begin{tabular}{|l|r|r|>{\raggedleft\arraybackslash}p{\dimexpr 0.180\linewidth-2\tabcolsep\relax}|r|r|r|r|}
+\hline
+\textbf{Tháng} & \textbf{s (thang log)} & \textbf{Trung vị = exp(m)} & \textbf{Trung bình = exp(m + s$^{2}$/2)} & \textbf{Cận dưới 95\%} & \textbf{Cận trên 95\%} & \textbf{Thực tế} & \textbf{exp(s$^{2}$/2) – 1 (\%)} \\ \hline
+1959-01 & 0.0374 & 348.6 & 348.8 & 323.9 & 375.1 & 360 & 0.0701 \\ \hline
+1959-12 & 0.0898 & 362.9 & 364.4 & 304.4 & 432.8 & 405 & 0.4043 \\ \hline
+1960-12 & 0.155 & 388.2 & 392.8 & 286.5 & 525.9 & 432 & 1.208 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -2339,14 +2215,12 @@ Tháng & s (thang log) & Trung vị = exp(m) & Trung bình = exp(m + s$^{2}$/2) 
 \centering\footnotesize
 \caption{DP: dự báo giá DAX từ bước ngẫu nhiên có trôi (giá cuối 5473.72)}\label{tab:tab_b12_09_dp_forecast}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{|r|r|r|r|r|r|r|r|}
-\toprule
-Chân trời h (ngày giao dịch) & s = $\hat{\sigma}\sqrt{h}$ & Trung vị & Trung bình & Cận dưới 95\% & Cận trên 95\% & Trên – trung vị & Trung vị – dưới \\
-\midrule
-1 & 0.0103 & 5477.3 & 5477.6 & 5367.8 & 5589.0 & 111.7 & 109.5 \\
-20 & 0.0461 & 5545.6 & 5551.5 & 5066.8 & 6069.6 & 524 & 478.8 \\
-250 & 0.1629 & 6442.8 & 6528.9 & 4682.1 & 8865.7 & 2422.9 & 1760.8 \\
-\bottomrule
+\begin{tabular}{|>{\raggedleft\arraybackslash}p{\dimexpr 0.180\linewidth-2\tabcolsep\relax}|r|r|r|r|r|r|r|}
+\hline
+\textbf{Chân trời h (ngày giao dịch)} & \textbf{s = $\hat{\sigma}\sqrt{h}$} & \textbf{Trung vị} & \textbf{Trung bình} & \textbf{Cận dưới 95\%} & \textbf{Cận trên 95\%} & \textbf{Trên – trung vị} & \textbf{Trung vị – dưới} \\ \hline
+1 & 0.0103 & 5477.3 & 5477.6 & 5367.8 & 5589.0 & 111.7 & 109.5 \\ \hline
+20 & 0.0461 & 5545.6 & 5551.5 & 5066.8 & 6069.6 & 524 & 478.8 \\ \hline
+250 & 0.1629 & 6442.8 & 6528.9 & 4682.1 & 8865.7 & 2422.9 & 1760.8 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -2378,14 +2252,12 @@ bang_ap = {k: acc(te_ap, f, tr_ap, 12) for k, f in cac_mo_hinh.items()}   # MASE
 \caption{NI: độ chính xác dự báo 20 năm cuối (huấn luyện 1871--1950, gốc cố định)}\label{tab:tab_b12_11_ni_benchmarks}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|r|r|}
-\toprule
-Phương pháp & RMSE & MAE & MAPE (\%) & MASE \\
-\midrule
-ARIMA(0,1,1) & 122.8 & 104.3 & 11.91 & 0.7777 \\
-naive & 123.1 & 102 & 11.96 & 0.7604 \\
-trôi & 122.3 & 104.6 & 11.81 & 0.7799 \\
-trung bình & 133.3 & 108 & 13.16 & 0.8056 \\
-\bottomrule
+\hline
+\textbf{Phương pháp} & \textbf{RMSE} & \textbf{MAE} & \textbf{MAPE (\%)} & \textbf{MASE} \\ \hline
+ARIMA(0,1,1) & 122.8 & 104.3 & 11.91 & 0.7777 \\ \hline
+naive & 123.1 & 102 & 11.96 & 0.7604 \\ \hline
+trôi & 122.3 & 104.6 & 11.81 & 0.7799 \\ \hline
+trung bình & 133.3 & 108 & 13.16 & 0.8056 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -2394,16 +2266,14 @@ trung bình & 133.3 & 108 & 13.16 & 0.8056 \\
 \caption{AP: độ chính xác trên tập kiểm định 24 tháng (thang gốc)}\label{tab:tab_b12_11_ap_benchmarks}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|r|r|}
-\toprule
-Phương pháp & RMSE & MAE & MAPE (\%) & MASE \\
-\midrule
-airline & 43.18 & 39.44 & 8.515 & 1.38 \\
-airline (trung bình) & 40.63 & 37.14 & 8.025 & 1.3 \\
-naive mùa vụ & 76.99 & 71.25 & 15.52 & 2.494 \\
-trôi & 115.7 & 91.62 & 18.41 & 3.206 \\
-naive & 137.3 & 115.2 & 23.58 & 4.033 \\
-trung bình & 219.4 & 206.3 & 44.23 & 7.221 \\
-\bottomrule
+\hline
+\textbf{Phương pháp} & \textbf{RMSE} & \textbf{MAE} & \textbf{MAPE (\%)} & \textbf{MASE} \\ \hline
+airline & 43.18 & 39.44 & 8.515 & 1.38 \\ \hline
+airline (trung bình) & 40.63 & 37.14 & 8.025 & 1.3 \\ \hline
+naive mùa vụ & 76.99 & 71.25 & 15.52 & 2.494 \\ \hline
+trôi & 115.7 & 91.62 & 18.41 & 3.206 \\ \hline
+naive & 137.3 & 115.2 & 23.58 & 4.033 \\ \hline
+trung bình & 219.4 & 206.3 & 44.23 & 7.221 \\ \hline
 \end{tabular}
 \end{adjustbox}\par\vspace{2pt}{\footnotesize\textit{Ghi chú:} MASE chia cho MAE của naive mùa vụ ($s=12$) trong mẫu huấn luyện. ``airline'' là trung vị $e^{m}$, ``airline (trung bình)'' là $e^{m+s^2/2}$.}
 \end{table}
@@ -2412,13 +2282,11 @@ trung bình & 219.4 & 206.3 & 44.23 & 7.221 \\
 \caption{DP: độ chính xác dự báo 1 bước trên 360 ngày kiểm định (log, đơn vị \%)}\label{tab:tab_b12_11_dp_one_step}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|}
-\toprule
-Phương pháp & RMSE (\%) & MAE (\%) \\
-\midrule
-naive & 1.439 & 1.094 \\
-trôi & 1.435 & 1.092 \\
-ARIMA(1,1,0) & 1.439 & 1.094 \\
-\bottomrule
+\hline
+\textbf{Phương pháp} & \textbf{RMSE (\%)} & \textbf{MAE (\%)} \\ \hline
+naive & 1.439 & 1.094 \\ \hline
+trôi & 1.435 & 1.092 \\ \hline
+ARIMA(1,1,0) & 1.439 & 1.094 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -2427,14 +2295,12 @@ ARIMA(1,1,0) & 1.439 & 1.094 \\
 \caption{DP: độ chính xác dự báo đa bước từ gốc cố định $t=1500$ (thang giá)}\label{tab:tab_b12_11_dp_multistep}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|r|r|}
-\toprule
-Phương pháp & RMSE & MAE & MAPE (\%) & MASE \\
-\midrule
-naive & 1332.5 & 1085.0 & 22.01 & 80.83 \\
-trôi & 1093.8 & 872.3 & 17.58 & 64.99 \\
-trung bình & 2546.4 & 2422.0 & 52.65 & 180.5 \\
-ARIMA(1,1,0) (trung vị) & 1332.5 & 1085.0 & 22.01 & 80.83 \\
-\bottomrule
+\hline
+\textbf{Phương pháp} & \textbf{RMSE} & \textbf{MAE} & \textbf{MAPE (\%)} & \textbf{MASE} \\ \hline
+naive & 1332.5 & 1085.0 & 22.01 & 80.83 \\ \hline
+trôi & 1093.8 & 872.3 & 17.58 & 64.99 \\ \hline
+trung bình & 2546.4 & 2422.0 & 52.65 & 180.5 \\ \hline
+ARIMA(1,1,0) (trung vị) & 1332.5 & 1085.0 & 22.01 & 80.83 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -2467,14 +2333,12 @@ ro_ni = E.rolling_origin_horizons(NI, ff_chon, 80, 5)
 \caption{NI: RMSE gốc cuốn chiếu theo chân trời, gồm cả bước chọn mô hình lồng trong mỗi gốc}\label{tab:tab_b12_12_ni_rolling}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.347\linewidth-2\tabcolsep\relax}|r|r|r|r|r|}
-\toprule
-Phương pháp & RMSE h=1 & RMSE h=2 & RMSE h=3 & RMSE h=5 & Số gốc h=1 \\
-\midrule
-naive & 153.1 & 163.7 & 151.5 & 175.4 & 20 \\[3pt]
-trung bình mở rộng & 131.9 & 128.8 & 125.5 & 127.5 & 20 \\[3pt]
-ARIMA(0,1,1) cố định & 126.9 & 133.5 & 137.2 & 140.6 & 20 \\[3pt]
-ARIMA chọn theo AIC trong mỗi gốc & 126.2 & 131.7 & 134.3 & 137.3 & 20 \\[3pt]
-\bottomrule
+\hline
+\textbf{Phương pháp} & \textbf{RMSE h=1} & \textbf{RMSE h=2} & \textbf{RMSE h=3} & \textbf{RMSE h=5} & \textbf{Số gốc h=1} \\ \hline
+naive & 153.1 & 163.7 & 151.5 & 175.4 & 20 \\ \hline
+trung bình mở rộng & 131.9 & 128.8 & 125.5 & 127.5 & 20 \\ \hline
+ARIMA(0,1,1) cố định & 126.9 & 133.5 & 137.2 & 140.6 & 20 \\ \hline
+ARIMA chọn theo AIC trong mỗi gốc & 126.2 & 131.7 & 134.3 & 137.3 & 20 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -2483,12 +2347,10 @@ ARIMA chọn theo AIC trong mỗi gốc & 126.2 & 131.7 & 134.3 & 137.3 & 20 \\[
 \caption{AP: RMSE 1 bước, gốc $t=120,\dots,143$}\label{tab:tab_b12_12_ap_one_step}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|}
-\toprule
-Phương pháp & RMSE 1 bước, gốc t = 120..143 \\
-\midrule
-airline & 15.27 \\
-naive mùa vụ & 49.99 \\
-\bottomrule
+\hline
+\textbf{Phương pháp} & \textbf{RMSE 1 bước, gốc t = 120..143} \\ \hline
+airline & 15.27 \\ \hline
+naive mùa vụ & 49.99 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -2498,15 +2360,13 @@ naive mùa vụ & 49.99 \\
 \caption{DP: dự báo 1 bước trên 360 ngày với tham số cố định và khớp lại định kỳ}\label{tab:tab_b12_12_dp_rolling}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.368\linewidth-2\tabcolsep\relax}|r|r|}
-\toprule
-Phương pháp & RMSE (\%) & MAE (\%) \\
-\midrule
-ARIMA(1,1,0) tham số cố định & 1.439 & 1.094 \\[3pt]
-ARIMA(1,1,0) khớp lại mỗi 60 ngày & 1.44 & 1.096 \\[3pt]
-trôi cố định ($\hat{\delta}$ của 1500 ngày đầu) & 1.435 & 1.092 \\[3pt]
-trôi cập nhật mỗi 60 ngày & 1.435 & 1.092 \\[3pt]
-naive & 1.439 & 1.094 \\[3pt]
-\bottomrule
+\hline
+\textbf{Phương pháp} & \textbf{RMSE (\%)} & \textbf{MAE (\%)} \\ \hline
+ARIMA(1,1,0) tham số cố định & 1.439 & 1.094 \\ \hline
+ARIMA(1,1,0) khớp lại mỗi 60 ngày & 1.44 & 1.096 \\ \hline
+trôi cố định ($\hat{\delta}$ của 1500 ngày đầu) & 1.435 & 1.092 \\ \hline
+trôi cập nhật mỗi 60 ngày & 1.435 & 1.092 \\ \hline
+naive & 1.439 & 1.094 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -2533,12 +2393,10 @@ c_td = luoi[np.argmin([np.mean(np.abs(tr_ap - c)) for c in luoi])]     # ~ trung
 \caption{Hàm mất mát và phiếm hàm: cực tiểu trên lưới của tổng bình phương/tuyệt đối (AP, huấn luyện)}\label{tab:tab_b12_13_loss_functional}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.304\linewidth-2\tabcolsep\relax}|r|r|r|}
-\toprule
-Hàm mất mát & Cực tiểu của hàm mất mát & Đại lượng lý thuyết & Độ lệch (skewness) \\
-\midrule
-tổng bình phương $\to$ trung bình & 246 & 245.9 & 0.5819 \\[3pt]
-tổng tuyệt đối $\to$ trung vị & 233.1 & 233.5 & 0.5819 \\[3pt]
-\bottomrule
+\hline
+\textbf{Hàm mất mát} & \textbf{Cực tiểu của hàm mất mát} & \textbf{Đại lượng lý thuyết} & \textbf{Độ lệch (skewness)} \\ \hline
+tổng bình phương $\to$ trung bình & 246 & 245.9 & 0.5819 \\ \hline
+tổng tuyệt đối $\to$ trung vị & 233.1 & 233.5 & 0.5819 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -2547,16 +2405,14 @@ tổng tuyệt đối $\to$ trung vị & 233.1 & 233.5 & 0.5819 \\[3pt]
 \caption{AP: thứ hạng sáu dự báo theo RMSE và theo MAE trên tập kiểm định}\label{tab:tab_b12_13_ranking}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|r|r|r|r|}
-\toprule
-Phương pháp & RMSE & MAE & Hạng theo RMSE & Hạng theo MAE \\
-\midrule
-airline & 43.18 & 39.44 & 2 & 2 \\
-airline (trung bình) & 40.63 & 37.14 & 1 & 1 \\
-naive mùa vụ & 76.99 & 71.25 & 3 & 3 \\
-trôi & 115.7 & 91.62 & 4 & 4 \\
-naive & 137.3 & 115.2 & 5 & 5 \\
-trung bình & 219.4 & 206.3 & 6 & 6 \\
-\bottomrule
+\hline
+\textbf{Phương pháp} & \textbf{RMSE} & \textbf{MAE} & \textbf{Hạng theo RMSE} & \textbf{Hạng theo MAE} \\ \hline
+airline & 43.18 & 39.44 & 2 & 2 \\ \hline
+airline (trung bình) & 40.63 & 37.14 & 1 & 1 \\ \hline
+naive mùa vụ & 76.99 & 71.25 & 3 & 3 \\ \hline
+trôi & 115.7 & 91.62 & 4 & 4 \\ \hline
+naive & 137.3 & 115.2 & 5 & 5 \\ \hline
+trung bình & 219.4 & 206.3 & 6 & 6 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -2565,14 +2421,12 @@ trung bình & 219.4 & 206.3 & 6 & 6 \\
 \caption{Kiểm định Diebold–Mariano trên sai số 1 bước của gốc cuốn chiếu}\label{tab:tab_b12_13_diebold_mariano}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|l|l|r|r|r|}
-\toprule
-So sánh & Hàm mất mát & Số gốc m & DM & p (t$_{m-1}$) \\
-\midrule
-AP: airline – naive mùa vụ & bình phương & 24 & -7.491 & $<10^{-4}$ \\
-AP: airline – naive mùa vụ & tuyệt đối & 24 & -8.785 & $<10^{-4}$ \\
-NI: ARIMA(0,1,1) – naive & bình phương & 20 & -1.725 & 0.1008 \\
-NI: ARIMA(0,1,1) – naive & tuyệt đối & 20 & -1.385 & 0.1822 \\
-\bottomrule
+\hline
+\textbf{So sánh} & \textbf{Hàm mất mát} & \textbf{Số gốc m} & \textbf{DM} & \textbf{p (t$_{m-1}$)} \\ \hline
+AP: airline – naive mùa vụ & bình phương & 24 & -7.491 & $<10^{-4}$ \\ \hline
+AP: airline – naive mùa vụ & tuyệt đối & 24 & -8.785 & $<10^{-4}$ \\ \hline
+NI: ARIMA(0,1,1) – naive & bình phương & 20 & -1.725 & 0.1008 \\ \hline
+NI: ARIMA(0,1,1) – naive & tuyệt đối & 20 & -1.385 & 0.1822 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -2606,18 +2460,16 @@ for ten, f in mo_hinh.items():
 \caption{Checklist báo cáo dự báo ARIMA cho ba bộ dữ liệu}\label{tab:tab_b12_14_checklist}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.154\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.272\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.272\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.272\linewidth-2\tabcolsep\relax}|}
-\toprule
-Mục & NI & AP & DP \\
-\midrule
-1. Biến đổi & không & log (sd trong năm của mức (số hành khách): 13.7–77.7; của log: 0.108–0.160) & log giá \\[3pt]
-2. d, D và bằng chứng & d = 1, D = 0; ADF p-value: 0.00118 (y), $<$0.0001 ($\nabla$y); KPSS $\eta$: 0.87 (y), 0.12 ($\nabla$y), tới hạn 5\% = 0.463 & d = 1, D = 1; ADF p-value: 0.405 (y), 0.00139 ($\nabla$y); KPSS $\eta$: 0.33 (y), 0.14 ($\nabla$y), tới hạn 5\% = 0.463 (AP: kiểm định trên $\nabla_{12}$) & d = 1, D = 0; ADF p-value: 0.991 (y), $<$0.0001 ($\nabla$y); KPSS $\eta$: 5.05 (y), 0.25 ($\nabla$y), tới hạn 5\% = 0.463 \\[3pt]
-3. Kiểm tra sai phân quá mức & $\hat{\rho}$(1) của chuỗi đã sai phân (tối đa) = -0.402; $\hat{\rho}$(1) sau khi sai phân thêm một lần = -0.626 & $\hat{\rho}$(1) của chuỗi đã sai phân (tối đa) = -0.328; $\hat{\rho}$(1) sau khi sai phân thêm một lần = -0.660 & $\hat{\rho}$(1) của chuỗi đã sai phân (tối đa) = -0.004; $\hat{\rho}$(1) sau khi sai phân thêm một lần = -0.490 \\[3pt]
-4. Mô hình khớp (ML) & $\theta$ = -0.7334 (SE 0.074); $\sigma^{2}$ = 2.06$\times$10$^{4}$ (SE 2900) & $\theta$ = -0.3425 (SE 0.087); $\Theta$ (mùa vụ) = -0.5406 (SE 0.1); $\sigma^{2}$ = 0.001402 (SE 1.8$\times$10$^{-4}$) & $\mu_{W}$ (độ trôi) = 4.875$\times$10$^{-4}$ (SE 2.4$\times$10$^{-4}$); $\sigma^{2}$ = 8.208$\times$10$^{-5}$ (SE 1.2$\times$10$^{-6}$) \\[3pt]
-5. Nhân quả / khả nghịch & không có phần AR; min\textbar{}nghiệm MA\textbar{} = 1.36 & không có phần AR; min\textbar{}nghiệm MA\textbar{} = 1.05 & không có phần AR; không có phần MA \\[3pt]
-6. Phần dư & $Q_{LB}$(12) = 13.57, df = 11, p = 0.258; phần dư$^{2}$: Q = 7.27, p = 0.839 (bỏ 1 phần dư đầu: p = 0.269; phần dư$^{2}$: p = 0.857) & $Q_{LB}$(24) = 19.76, df = 22, p = 0.598; phần dư$^{2}$: Q = 35.15, p = 0.0662 (bỏ 13 phần dư đầu: p = 0.707; phần dư$^{2}$: p = 0.113) & $Q_{LB}$(10) = 10.43, df = 10, p = 0.404; phần dư$^{2}$: Q = 53.68, p = 5.57$\times$10$^{-8}$ (bỏ 1 phần dư đầu: p = 0.404; phần dư$^{2}$: p = 5.71$\times$10$^{-8}$) \\[3pt]
-7. Dự báo + khoảng 95\% (thang gốc) & phân phối dự báo chuẩn trên thang gốc, trung bình = trung vị; h=1: 799 [517, 1080]; h=10: 799 [438, 1159] & gốc 12/1958; trung vị/trung bình (1/1959): 348.6/348.8 [324, 375]; (12/1960): 388.2/392.8 [286, 526] & gốc t = 1500 (cuối tập huấn luyện); h=1: trung vị 3409, trung bình 3410 [3349, 3471]; h=20: trung vị 3441, trung bình 3444 [3179, 3726] \\[3pt]
-8. So với mốc chuẩn & RMSE 20 năm cuối: ARIMA 122.8 vs naive 123.1 & RMSE 24 tháng: airline 43.2 vs naive mùa vụ 77.0; MASE 1.38 & RMSE 1 bước (\%): trôi 1.435 vs naive 1.439 \\[3pt]
-\bottomrule
+\hline
+\textbf{Mục} & \textbf{NI} & \textbf{AP} & \textbf{DP} \\ \hline
+1. Biến đổi & không & log (sd trong năm của mức (số hành khách): 13.7–77.7; của log: 0.108–0.160) & log giá \\ \hline
+2. d, D và bằng chứng & d = 1, D = 0; ADF p-value: 0.00118 (y), $<$0.0001 ($\nabla$y); KPSS $\eta$: 0.87 (y), 0.12 ($\nabla$y), tới hạn 5\% = 0.463 & d = 1, D = 1; ADF p-value: 0.405 (y), 0.00139 ($\nabla$y); KPSS $\eta$: 0.33 (y), 0.14 ($\nabla$y), tới hạn 5\% = 0.463 (AP: kiểm định trên $\nabla_{12}$) & d = 1, D = 0; ADF p-value: 0.991 (y), $<$0.0001 ($\nabla$y); KPSS $\eta$: 5.05 (y), 0.25 ($\nabla$y), tới hạn 5\% = 0.463 \\ \hline
+3. Kiểm tra sai phân quá mức & $\hat{\rho}$(1) của chuỗi đã sai phân (tối đa) = -0.402; $\hat{\rho}$(1) sau khi sai phân thêm một lần = -0.626 & $\hat{\rho}$(1) của chuỗi đã sai phân (tối đa) = -0.328; $\hat{\rho}$(1) sau khi sai phân thêm một lần = -0.660 & $\hat{\rho}$(1) của chuỗi đã sai phân (tối đa) = -0.004; $\hat{\rho}$(1) sau khi sai phân thêm một lần = -0.490 \\ \hline
+4. Mô hình khớp (ML) & $\theta$ = -0.7334 (SE 0.074); $\sigma^{2}$ = 2.06$\times$10$^{4}$ (SE 2900) & $\theta$ = -0.3425 (SE 0.087); $\Theta$ (mùa vụ) = -0.5406 (SE 0.1); $\sigma^{2}$ = 0.001402 (SE 1.8$\times$10$^{-4}$) & $\mu_{W}$ (độ trôi) = 4.875$\times$10$^{-4}$ (SE 2.4$\times$10$^{-4}$); $\sigma^{2}$ = 8.208$\times$10$^{-5}$ (SE 1.2$\times$10$^{-6}$) \\ \hline
+5. Nhân quả / khả nghịch & không có phần AR; min\textbar{}nghiệm MA\textbar{} = 1.36 & không có phần AR; min\textbar{}nghiệm MA\textbar{} = 1.05 & không có phần AR; không có phần MA \\ \hline
+6. Phần dư & $Q_{LB}$(12) = 13.57, df = 11, p = 0.258; phần dư$^{2}$: Q = 7.27, p = 0.839 (bỏ 1 phần dư đầu: p = 0.269; phần dư$^{2}$: p = 0.857) & $Q_{LB}$(24) = 19.76, df = 22, p = 0.598; phần dư$^{2}$: Q = 35.15, p = 0.0662 (bỏ 13 phần dư đầu: p = 0.707; phần dư$^{2}$: p = 0.113) & $Q_{LB}$(10) = 10.43, df = 10, p = 0.404; phần dư$^{2}$: Q = 53.68, p = 5.57$\times$10$^{-8}$ (bỏ 1 phần dư đầu: p = 0.404; phần dư$^{2}$: p = 5.71$\times$10$^{-8}$) \\ \hline
+7. Dự báo + khoảng 95\% (thang gốc) & phân phối dự báo chuẩn trên thang gốc, trung bình = trung vị; h=1: 799 [517, 1080]; h=10: 799 [438, 1159] & gốc 12/1958; trung vị/trung bình (1/1959): 348.6/348.8 [324, 375]; (12/1960): 388.2/392.8 [286, 526] & gốc t = 1500 (cuối tập huấn luyện); h=1: trung vị 3409, trung bình 3410 [3349, 3471]; h=20: trung vị 3441, trung bình 3444 [3179, 3726] \\ \hline
+8. So với mốc chuẩn & RMSE 20 năm cuối: ARIMA 122.8 vs naive 123.1 & RMSE 24 tháng: airline 43.2 vs naive mùa vụ 77.0; MASE 1.38 & RMSE 1 bước (\%): trôi 1.435 vs naive 1.439 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -2641,44 +2493,40 @@ Bảng~\ref{tab:xeploai} xếp loại từng cặp nội dung và bộ dữ li�
 
 \begin{longtable}{|l|c|c|c|c|c|c|}
 \caption{Xếp loại mức độ phù hợp giữa thực nghiệm và lý thuyết}\label{tab:xeploai}\\
-\toprule
-Địa chỉ & HU & LY & DR & NI & AP & DP \\
-\midrule
+\hline
+\textbf{Địa chỉ} & \textbf{HU} & \textbf{LY} & \textbf{DR} & \textbf{NI} & \textbf{AP} & \textbf{DP} \\ \hline
 \endfirsthead
-\toprule
-Địa chỉ & HU & LY & DR & NI & AP & DP \\
-\midrule
+\hline
+\textbf{Địa chỉ} & \textbf{HU} & \textbf{LY} & \textbf{DR} & \textbf{NI} & \textbf{AP} & \textbf{DP} \\ \hline
 \endhead
-\bottomrule
-\endlastfoot
-\ndlk{4.1(a)} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & -- & -- & -- \\
-\ndlk{4.1(b)} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & -- & -- & -- \\
-\ndlk{4.1(c)} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & -- & -- & -- \\
-\ndlk{4.1(d)} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & -- & -- & -- \\
-\ndlk{4.2(a)} & \textcolor{orange!85!black}{M} & \textcolor{orange!85!black}{M} & \textcolor{green!45!black}{P} & -- & -- & -- \\
-\ndlk{4.2(b)} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & -- & -- & -- \\
-\ndlk{4.2(c)} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{orange!85!black}{M} & -- & -- & -- \\
-\ndlk{4.2(d)} & \textcolor{green!45!black}{P} & \textcolor{red!65!black}{K} & \textcolor{green!45!black}{P} & -- & -- & -- \\
-\ndlk{4.2(e)} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & -- & -- & -- \\
-\ndlk{4.3(a)} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & -- & -- & -- \\
-\ndlk{4.3(b)} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & -- & -- & -- \\
-\ndlk{4.3(c)} & \textcolor{green!45!black}{P} & \textcolor{orange!85!black}{M} & \textcolor{green!45!black}{P} & -- & -- & -- \\
-\ndlk{4.3(d)} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & -- & -- & -- \\
-\ndlk{4.3(e)} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & -- & -- & -- \\
-\ndlk{5.1(a)} & -- & -- & -- & \textcolor{orange!85!black}{M} & \textcolor{orange!85!black}{M} & \textcolor{green!45!black}{P} \\
-\ndlk{5.1(b)} & -- & -- & -- & \textcolor{red!65!black}{K} & \textcolor{red!65!black}{K} & \textcolor{green!45!black}{P} \\
-\ndlk{5.2(a)} & -- & -- & -- & \textcolor{green!45!black}{P} & \textcolor{orange!85!black}{M} & \textcolor{green!45!black}{P} \\
-\ndlk{5.2(b)} & -- & -- & -- & \textcolor{orange!85!black}{M} & \textcolor{green!45!black}{P} & \textcolor{orange!85!black}{M} \\
-\ndlk{5.3(a)} & -- & -- & -- & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} \\
-\ndlk{5.3(b)} & -- & -- & -- & \textcolor{green!45!black}{P} & \textcolor{orange!85!black}{M} & \textcolor{green!45!black}{P} \\
-\ndlk{6.1(a)} & -- & -- & -- & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} \\
-\ndlk{6.1(b)} & -- & -- & -- & \textcolor{green!45!black}{P} & \textcolor{orange!85!black}{M} & \textcolor{green!45!black}{P} \\
-\ndlk{6.2(a)} & -- & -- & -- & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} \\
-\ndlk{6.2(b)} & -- & -- & -- & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} \\
-\ndlk{6.3(a)} & -- & -- & -- & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} \\
-\ndlk{6.3(b)} & -- & -- & -- & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} \\
-\ndlk{6.3(c)} & -- & -- & -- & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} \\
-\ndlk{6.3(d)} & -- & -- & -- & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} \\
+\ndlk{4.1(a)} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & -- & -- & -- \\ \hline
+\ndlk{4.1(b)} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & -- & -- & -- \\ \hline
+\ndlk{4.1(c)} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & -- & -- & -- \\ \hline
+\ndlk{4.1(d)} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & -- & -- & -- \\ \hline
+\ndlk{4.2(a)} & \textcolor{orange!85!black}{M} & \textcolor{orange!85!black}{M} & \textcolor{green!45!black}{P} & -- & -- & -- \\ \hline
+\ndlk{4.2(b)} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & -- & -- & -- \\ \hline
+\ndlk{4.2(c)} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{orange!85!black}{M} & -- & -- & -- \\ \hline
+\ndlk{4.2(d)} & \textcolor{green!45!black}{P} & \textcolor{red!65!black}{K} & \textcolor{green!45!black}{P} & -- & -- & -- \\ \hline
+\ndlk{4.2(e)} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & -- & -- & -- \\ \hline
+\ndlk{4.3(a)} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & -- & -- & -- \\ \hline
+\ndlk{4.3(b)} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & -- & -- & -- \\ \hline
+\ndlk{4.3(c)} & \textcolor{green!45!black}{P} & \textcolor{orange!85!black}{M} & \textcolor{green!45!black}{P} & -- & -- & -- \\ \hline
+\ndlk{4.3(d)} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & -- & -- & -- \\ \hline
+\ndlk{4.3(e)} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & -- & -- & -- \\ \hline
+\ndlk{5.1(a)} & -- & -- & -- & \textcolor{orange!85!black}{M} & \textcolor{orange!85!black}{M} & \textcolor{green!45!black}{P} \\ \hline
+\ndlk{5.1(b)} & -- & -- & -- & \textcolor{red!65!black}{K} & \textcolor{red!65!black}{K} & \textcolor{green!45!black}{P} \\ \hline
+\ndlk{5.2(a)} & -- & -- & -- & \textcolor{green!45!black}{P} & \textcolor{orange!85!black}{M} & \textcolor{green!45!black}{P} \\ \hline
+\ndlk{5.2(b)} & -- & -- & -- & \textcolor{orange!85!black}{M} & \textcolor{green!45!black}{P} & \textcolor{orange!85!black}{M} \\ \hline
+\ndlk{5.3(a)} & -- & -- & -- & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} \\ \hline
+\ndlk{5.3(b)} & -- & -- & -- & \textcolor{green!45!black}{P} & \textcolor{orange!85!black}{M} & \textcolor{green!45!black}{P} \\ \hline
+\ndlk{6.1(a)} & -- & -- & -- & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} \\ \hline
+\ndlk{6.1(b)} & -- & -- & -- & \textcolor{green!45!black}{P} & \textcolor{orange!85!black}{M} & \textcolor{green!45!black}{P} \\ \hline
+\ndlk{6.2(a)} & -- & -- & -- & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} \\ \hline
+\ndlk{6.2(b)} & -- & -- & -- & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} \\ \hline
+\ndlk{6.3(a)} & -- & -- & -- & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} \\ \hline
+\ndlk{6.3(b)} & -- & -- & -- & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} \\ \hline
+\ndlk{6.3(c)} & -- & -- & -- & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} \\ \hline
+\ndlk{6.3(d)} & -- & -- & -- & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} & \textcolor{green!45!black}{P} \\ \hline
 \end{longtable}
 
 {\footnotesize\textit{Chú thích:} P: phù hợp; M: phù hợp một phần; K: không phù hợp; --: bộ dữ liệu của bài giảng còn lại.}
@@ -2793,16 +2641,14 @@ Từ những hạn chế ở \muc{7.5}, có thể mở rộng theo bốn hướn
 
 \begin{table}[H]
 \centering\small
-\begin{tabular}{|p{3.6cm}|p{10.6cm}|p{1.9cm}|}
-\toprule
-Thành viên & Công việc & Đóng góp \\
-\midrule
-Lý Anh Quân & Tổ chức mã nguồn Python và kiểm thử tự động & 20\% \\
-Vũ Trần Hoàng Quân & Kiểm chứng và viết Chương 4: chuỗi dừng và mô hình ARMA & 20\% \\
-Hồ Lê Ngọc Quang & Kiểm chứng và viết Chương 5: chuỗi không dừng và ARIMA & 20\% \\
-Phạm Nhật Quang & Kiểm chứng và viết Chương 6: dự báo và đánh giá dự báo & 20\% \\
-Phạm Anh Quốc & Soạn Chương 1 đến 3, thảo luận, kết luận và dàn trang LaTeX & 20\% \\
-\bottomrule
+\begin{tabular}{|L{3.6cm}|L{10.6cm}|c|}
+\hline
+\textbf{Thành viên} & \textbf{Công việc} & \textbf{Đóng góp} \\ \hline
+Lý Anh Quân & Tổ chức mã nguồn Python và kiểm thử tự động & 20\% \\ \hline
+Vũ Trần Hoàng Quân & Kiểm chứng và viết Chương 4: chuỗi dừng và mô hình ARMA & 20\% \\ \hline
+Hồ Lê Ngọc Quang & Kiểm chứng và viết Chương 5: chuỗi không dừng và ARIMA & 20\% \\ \hline
+Phạm Nhật Quang & Kiểm chứng và viết Chương 6: dự báo và đánh giá dự báo & 20\% \\ \hline
+Phạm Anh Quốc & Soạn Chương 1 đến 3, thảo luận, kết luận và dàn trang LaTeX & 20\% \\ \hline
 \end{tabular}
 \end{table}
 
@@ -2845,27 +2691,29 @@ python -m pip install matplotlib==3.11.2 statsmodels==0.15.0
 
 \subsection*{B.3. Tìm phép tính và đối chiếu đầu ra}
 
-\noindent\begin{tabularx}{\linewidth}{|p{4.0cm}|X|}
-\toprule
-Phần trong notebook & Nội dung trong báo cáo \\
-\midrule
-Dữ liệu và khám phá & Sáu chuỗi HU, LY, DR, NI, AP, DP; bảng mô tả và đồ thị ở Chương 3. \\
-Bài 11, mục 11.1--11.14 & Mười bốn nội dung ARMA của Chương 4. Bảng cuối Bài 11 ghi địa chỉ báo cáo cho từng mục. \\
-Bài 12, mục 12.1--12.14 & Mười bốn nội dung ARIMA và dự báo của Chương 5 và 6. Chẳng hạn, mục 12.13 tính kiểm định Diebold--Mariano ở mục 6.3(c) cho AP, NI và DP. \\
-\bottomrule
+\noindent\begin{tabularx}{\linewidth}{|L{4.6cm}|l|Y|}
+\hline
+\textbf{Phần trong notebook} & \textbf{Vị trí} & \textbf{Nội dung đối chiếu} \\ \hline
+Dữ liệu và khám phá & Chương 3 & Bảng mô tả và đồ thị của sáu chuỗi HU, LY, DR, NI, AP, DP. \\ \hline
+Bài 11, mục 11.1--11.14 & Chương 4 & 14 nội dung kiểm chứng ARMA. Bảng cuối Bài 11 ghi mục tương ứng trong báo cáo. \\ \hline
+Bài 12, mục 12.1--12.14 & Chương 5 và 6 & 14 nội dung về ARIMA và dự báo. Mục 12.13 tính kiểm định Diebold--Mariano cho AP, NI và DP ở mục 6.3(c) của báo cáo. \\ \hline
 \end{tabularx}
 
 \medskip
-Sáu tệp CSV trong \texttt{data/processed/} được tạo sau khi chạy notebook.
+\noindent\textbf{Tệp đầu ra sau khi chạy notebook}
+\begin{description}[style=multiline,leftmargin=3.8cm,labelwidth=3.5cm,labelsep=0.3cm,topsep=4pt,itemsep=2pt,parsep=0pt]
+\item[\texttt{data/processed/}] Sáu tệp dữ liệu đã xử lý\newline
+\texttt{HU\_lakehuron.csv}, \texttt{LY\_lynx\_log10.csv}, \texttt{DR\_dax\_returns.csv},\newline
+\texttt{NI\_nile.csv}, \texttt{AP\_airpassengers.csv}, \texttt{DP\_dax\_logprice.csv}.
+\item[\texttt{outputs/tables/}] 67 bảng, mỗi bảng có bản CSV, Markdown và LaTeX.
+\item[\texttt{outputs/figures/}] 26 hình PNG.
+\end{description}
 
-\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}XXX@{}}
-\texttt{HU\_lakehuron.csv} & \texttt{LY\_lynx\_log10.csv} & \texttt{DR\_dax\_returns.csv} \\
-\texttt{NI\_nile.csv} & \texttt{AP\_airpassengers.csv} & \texttt{DP\_dax\_logprice.csv}
-\end{tabularx}
-
-Thư mục \texttt{outputs/tables/} có 67 bảng (mỗi bảng ở ba dạng CSV, Markdown và LaTeX) và \texttt{outputs/figures/} có 26 hình PNG.
-
-Để dựng lại bản PDF từ gói nộp LMS, đặt \texttt{main.tex} cạnh notebook và 11 tệp CSV, giải nén \texttt{figures.zip} tại đó và chạy \texttt{pdflatex main.tex} cho đến khi các tham chiếu ổn định.
+\medskip
+\noindent\textbf{Biên dịch lại bản PDF từ gói nộp LMS}\par\smallskip
+\noindent Đặt \texttt{main.tex}, notebook và 11 tệp CSV trong cùng một thư mục. Giải nén \texttt{figures.zip} tại đó rồi chạy lệnh sau ba lượt để cập nhật mục lục, các danh sách và tham chiếu.
+\begin{codeblock}
+pdflatex main.tex
+\end{codeblock}
 
 \end{document}

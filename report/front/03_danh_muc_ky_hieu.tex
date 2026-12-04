@@ -6,48 +6,41 @@
 
 \begin{center}
 \small
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{|p{2.6cm}|p{14.4cm}|}
-\toprule
-Ký hiệu & Ý nghĩa \\
-\midrule
-\multicolumn{2}{|l|}{\textit{Bộ dữ liệu}} \\
-HU & Hồ Huron: mực nước hồ hằng năm \\
-LY & Linh miêu: logarit số linh miêu bị bẫy hằng năm \\
-DR & DAX dạng suất sinh lợi: suất sinh lợi log hằng ngày của chỉ số DAX \\
-NI & Nile: lưu lượng hằng năm của sông Nile \\
-AP & AirPassengers: logarit số hành khách hàng không hằng tháng \\
-DP & DAX dạng log giá: logarit giá đóng cửa hằng ngày của chỉ số DAX \\
-DAX, SMI & chỉ số chứng khoán của Đức, chỉ số chứng khoán của Thụy Sĩ \\
-DL1--DL6 & nguồn dữ liệu đánh số trong mục Tài liệu tham khảo \\
-\midrule
-\multicolumn{2}{|l|}{\textit{Mô hình}} \\
-AR & tự hồi quy (autoregressive) \\
-MA & trung bình trượt (moving average) \\
-ARMA & tự hồi quy trung bình trượt \\
-ARIMA & ARMA cho chuỗi đã lấy sai phân (tích hợp) \\
-SARIMA & ARIMA có thành phần mùa vụ \\
-GARCH & mô hình phương sai có điều kiện thay đổi theo thời gian \\
-$I(d)$ & chuỗi tích hợp bậc $d$, tức chuỗi dừng sau $d$ lần lấy sai phân \\
-WN, iid & nhiễu trắng; độc lập và cùng phân phối \\
-\midrule
-\multicolumn{2}{|l|}{\textit{Phương pháp ước lượng và kiểm định}} \\
-ACF, PACF & hàm tự tương quan, hàm tự tương quan riêng phần \\
-YW, OLS, ML & ước lượng Yule--Walker, bình phương tối thiểu, cực đại hợp lý \\
-LB, $Q_{LB}$ & kiểm định Ljung--Box và thống kê của nó \\
-ADF, KPSS & kiểm định nghiệm đơn vị Dickey--Fuller mở rộng; kiểm định tính dừng Kwiatkowski--Phillips--Schmidt--Shin \\
-DM & kiểm định Diebold--Mariano \\
-AIC, BIC & tiêu chuẩn thông tin Akaike, tiêu chuẩn thông tin Bayes \\
-SD, SE & độ lệch chuẩn; sai số chuẩn \\
-\midrule
-\multicolumn{2}{|l|}{\textit{Thước đo sai số}} \\
-MAE, RMSE & sai số tuyệt đối trung bình; căn bậc hai của sai số bình phương trung bình \\
-MAPE, MASE & sai số phần trăm tuyệt đối trung bình; sai số tuyệt đối trung bình đã chuẩn hóa \\
-MCSE & sai số Monte Carlo của một kết quả mô phỏng \\
-\midrule
-\multicolumn{2}{|l|}{\textit{Quy ước trong báo cáo}} \\
-CH1--CH3 & ba câu hỏi nghiên cứu nêu ở \muc{1.2} \\
-P, M, K & xếp loại phù hợp, phù hợp một phần, không phù hợp \\
-\bottomrule
+\begin{tabular}{|L{2.6cm}|L{14.4cm}|}
+\hline
+\textbf{Ký hiệu} & \textbf{Ý nghĩa} \\ \hline
+\multicolumn{2}{|l|}{\textit{Bộ dữ liệu}} \\ \hline
+HU & Hồ Huron: mực nước hồ hằng năm \\ \hline
+LY & Linh miêu: logarit số linh miêu bị bẫy hằng năm \\ \hline
+DR & DAX dạng suất sinh lợi: suất sinh lợi log hằng ngày của chỉ số DAX \\ \hline
+NI & Nile: lưu lượng hằng năm của sông Nile \\ \hline
+AP & AirPassengers: logarit số hành khách hàng không hằng tháng \\ \hline
+DP & DAX dạng log giá: logarit giá đóng cửa hằng ngày của chỉ số DAX \\ \hline
+DAX, SMI & chỉ số chứng khoán của Đức, chỉ số chứng khoán của Thụy Sĩ \\ \hline
+DL1--DL6 & nguồn dữ liệu đánh số trong mục Tài liệu tham khảo \\ \hline
+\multicolumn{2}{|l|}{\textit{Mô hình}} \\ \hline
+AR & tự hồi quy (autoregressive) \\ \hline
+MA & trung bình trượt (moving average) \\ \hline
+ARMA & tự hồi quy trung bình trượt \\ \hline
+ARIMA & ARMA cho chuỗi đã lấy sai phân (tích hợp) \\ \hline
+SARIMA & ARIMA có thành phần mùa vụ \\ \hline
+GARCH & mô hình phương sai có điều kiện thay đổi theo thời gian \\ \hline
+$I(d)$ & chuỗi tích hợp bậc $d$, tức chuỗi dừng sau $d$ lần lấy sai phân \\ \hline
+WN, iid & nhiễu trắng; độc lập và cùng phân phối \\ \hline
+\multicolumn{2}{|l|}{\textit{Phương pháp ước lượng và kiểm định}} \\ \hline
+ACF, PACF & hàm tự tương quan, hàm tự tương quan riêng phần \\ \hline
+YW, OLS, ML & ước lượng Yule--Walker, bình phương tối thiểu, cực đại hợp lý \\ \hline
+LB, $Q_{LB}$ & kiểm định Ljung--Box và thống kê của nó \\ \hline
+ADF, KPSS & kiểm định nghiệm đơn vị Dickey--Fuller mở rộng; kiểm định tính dừng Kwiatkowski--Phillips--Schmidt--Shin \\ \hline
+DM & kiểm định Diebold--Mariano \\ \hline
+AIC, BIC & tiêu chuẩn thông tin Akaike, tiêu chuẩn thông tin Bayes \\ \hline
+SD, SE & độ lệch chuẩn; sai số chuẩn \\ \hline
+\multicolumn{2}{|l|}{\textit{Thước đo sai số}} \\ \hline
+MAE, RMSE & sai số tuyệt đối trung bình; căn bậc hai của sai số bình phương trung bình \\ \hline
+MAPE, MASE & sai số phần trăm tuyệt đối trung bình; sai số tuyệt đối trung bình đã chuẩn hóa \\ \hline
+MCSE & sai số Monte Carlo của một kết quả mô phỏng \\ \hline
+\multicolumn{2}{|l|}{\textit{Quy ước trong báo cáo}} \\ \hline
+CH1--CH3 & ba câu hỏi nghiên cứu nêu ở \muc{1.2} \\ \hline
+P, M, K & xếp loại phù hợp, phù hợp một phần, không phù hợp \\ \hline
 \end{tabular}
 \end{center}

@@ -199,7 +199,7 @@ Hình và bảng không chép tay mà được chèn tự động từ [`outputs
 │   ├── evaluation.py         # MAE/RMSE/MAPE/MASE, gốc cuốn chiếu, Diebold–Mariano
 │   ├── simulation.py         # mô phỏng AR/MA/ARMA/bước ngẫu nhiên, child_rng
 │   ├── plotting.py           # style hình thống nhất, lưu PNG 300 dpi
-│   ├── reporting.py          # xuất bảng .csv/.md/.tex (booktabs)
+│   ├── reporting.py          # xuất bảng .csv/.md/.tex
 │   └── captions.py           # chú thích của từng hình và bảng
 │
 ├── notebooks/                # nơi sinh kết quả

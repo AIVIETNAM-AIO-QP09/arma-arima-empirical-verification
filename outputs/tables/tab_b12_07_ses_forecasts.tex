@@ -3,14 +3,12 @@
 \caption{NI: dự báo 1971 bằng bốn cách (ARIMA(0,1,1), đệ quy làm trơn tay, \texttt{SimpleExpSmoothing} với $\alpha$ cố định và với $\hat\alpha$ tối ưu)}\label{tab:tab_b12_07_ses_forecasts}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.410\linewidth-2\tabcolsep\relax}|r|}
-\toprule
-Cách tính & Dự báo 1971 \\
-\midrule
-ARIMA(0,1,1) & 798.5 \\[3pt]
-đệ quy tay, $\alpha$ = 1+$\hat{\theta}$ = 0.2666 & 798.5 \\[3pt]
-SimpleExpSmoothing ($\alpha$ cố định, $\ell_{1}$ = y$_{1}$) & 798.5 \\[3pt]
-SimpleExpSmoothing ($\hat{\alpha}$ = 0.2457 tối ưu) & 805.3 \\[3pt]
-\bottomrule
+\hline
+\textbf{Cách tính} & \textbf{Dự báo 1971} \\ \hline
+ARIMA(0,1,1) & 798.5 \\ \hline
+đệ quy tay, $\alpha$ = 1+$\hat{\theta}$ = 0.2666 & 798.5 \\ \hline
+SimpleExpSmoothing ($\alpha$ cố định, $\ell_{1}$ = y$_{1}$) & 798.5 \\ \hline
+SimpleExpSmoothing ($\hat{\alpha}$ = 0.2457 tối ưu) & 805.3 \\ \hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
