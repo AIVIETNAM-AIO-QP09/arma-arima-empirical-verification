@@ -1,7 +1,7 @@
 % Báo cáo AS3179: khung theo template (trang bìa, đầu/chân trang, mục lục) và bố cục trong docs/report_outline.md.
-% Biên dịch: pdfLaTeX hai lượt: VS Code (LaTeX Workshop, tự biên dịch khi lưu), hoặc python scripts/04_build_report.py, hoặc Overleaf (pdfLaTeX).
+% Biên dịch bằng pdfLaTeX qua LaTeX Workshop, scripts/04_build_report.py hoặc Overleaf.
 % Khối mã: \begin{codeblock} ... \end{codeblock} (chỉ ký tự ASCII và chữ Việt, không dùng chữ Hy Lạp trong mã).
-% Lời cảm ơn, lời nói đầu, danh mục ký hiệu: front/; các chương: chapters/; tài liệu tham khảo, phụ lục: back/. Chương 4, 5, 6 có hình/bảng chèn tự động từ outputs/.
+% Lời cảm ơn, tóm tắt, danh mục ký hiệu: front/; các chương: chapters/; tài liệu tham khảo, phụ lục: back/. Chương 4, 5, 6 có hình/bảng chèn tự động từ outputs/.
 \documentclass[11pt,a4paper]{article}
 \usepackage[a4paper,includeheadfoot,textheight=26.2cm,textwidth=18cm,headheight=28pt]{geometry}
 \setlength{\emergencystretch}{2em}  % chỉ dùng khi một đoạn không ngắt dòng được, tránh dòng tràn lề
@@ -13,11 +13,14 @@
 \usepackage{listings}  % khối mã Python có tô màu cú pháp (thuần LaTeX, không cần shell-escape)
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{tocloft}
+\tocloftpagestyle{fancy}
 \setlength{\cftbeforesecskip}{4pt}\setlength{\cftbeforesubsecskip}{0pt}
 
 % --- đường dẫn hình/bảng (script 06 đổi ../figures, ../tables thành figures, tables cho Overleaf) ---
 \newcommand{\figdir}{figures}
 \newcommand{\notebookdir}{.}
+\newcommand{\rawdatadir}{.}
+\newcommand{\processeddatadir}{.}
 \newcommand{\tabdir}{../outputs/tables}
 
 % --- ký hiệu và macro dùng chung ---
@@ -38,6 +41,23 @@
 \newcommand{\tlk}[1]{[\def\tl@sep{}\@for\@tempa:=#1\do{\tl@sep\hyperlink{tl\@tempa}{\@tempa}\def\tl@sep{, }}]}   % [2, 3]
 \newcommand{\dlk}[1]{\hyperlink{dl#1}{[DL#1]}}                 % [DL2]
 \makeatother
+
+% Tên tệp ASCII trong cây EmbeddedFiles phải được thêm theo thứ tự byte.
+\newcommand{\attachmentnames}{}
+\newcommand{\reportattachment}[2]{%
+  \immediate\pdfobj stream attr {/Type /EmbeddedFile} file {#1/#2}%
+  \edef\attachmentstream{\the\pdflastobj}%
+  \immediate\pdfobj{<< /Type /Filespec /F (#2) /UF (#2)
+    /EF << /F \attachmentstream\space 0 R >> >>}%
+  \xdef\attachmentnames{\attachmentnames\space (#2) \the\pdflastobj\space 0 R}%
+}
+\newcommand{\downloadfile}[1]{%
+  \leavevmode
+  \pdfstartlink attr {/Border [0 0 0]} user { /Subtype /Link
+    /A << /S /JavaScript /JS (\pdfescapestring{this.exportDataObject("#1");}) >> }%
+  \textcolor{blue!50!black}{\texttt{\detokenize{#1}}}%
+  \pdfendlink
+}
 
 % --- ký hiệu toán và khung kết quả lý thuyết (Chương 2) ---
 \newcommand{\E}{\mathrm{E}}
@@ -70,13 +90,25 @@
 \pretocmd{\subsection}{\Needspace{9\baselineskip}}{}{}
 \pretocmd{\subsubsection}{\Needspace{8\baselineskip}}{}{}
 \setcounter{secnumdepth}{3}
-\setcounter{tocdepth}{2}
+\setcounter{tocdepth}{3}
 \counterwithin{figure}{section}
 \counterwithin{table}{section}
 \captionsetup{font=small,labelfont=bf,labelsep=period}
 \setstretch{1.04}
 \setlength{\parindent}{1cm}
 \renewcommand*{\contentsname}{\LARGE\textbf{Mục lục}}
+\addto\captionsvietnamese{%
+  \renewcommand*{\listfigurename}{DANH SÁCH HÌNH VẼ}%
+  \renewcommand*{\listtablename}{DANH SÁCH BẢNG}%
+}
+\renewcommand*{\cftloftitlefont}{\normalfont\fontsize{13}{16}\selectfont\bfseries}
+\renewcommand*{\cftlottitlefont}{\cftloftitlefont}
+\setlength{\cftbeforeloftitleskip}{0pt}
+\setlength{\cftbeforelottitleskip}{0pt}
+\setlength{\cftafterloftitleskip}{14pt}
+\setlength{\cftafterlottitleskip}{14pt}
+\setlength{\cftfignumwidth}{2.7em}
+\setlength{\cfttabnumwidth}{2.7em}
 % màu cú pháp cho khối mã (đủ tương phản khi in đen trắng)
 \definecolor{mkw}{HTML}{1F4E9C}   % từ khóa
 \definecolor{mbi}{HTML}{0B7A75}   % hàm dựng sẵn
@@ -178,8 +210,8 @@
 \rfoot{Trang \thepage}
 \setcounter{page}{1}
 
-% ================= LỜI CẢM ƠN, LỜI NÓI ĐẦU =================
-% LỜI CẢM ƠN: đặt ngay sau trang bìa, trước Lời nói đầu và Mục lục.
+% ================= PHẦN ĐẦU BÁO CÁO =================
+% Lời cảm ơn đặt ngay sau trang bìa, trước Tóm tắt.
 \clearpage
 \phantomsection
 \section*{LỜI CẢM ƠN}
@@ -197,26 +229,26 @@ Cuối cùng, các thành viên trong nhóm xin cảm ơn nhau vì sự phối h
 \textit{Thành phố Hồ Chí Minh, tháng 11 năm 2026}\\[2pt]
 \textbf{Nhóm 7}
 \end{minipage}\par
-% LỜI NÓI ĐẦU: đặt sau Lời cảm ơn, trước Mục lục; nêu lý do chọn đề tài và cách đọc báo cáo, không lặp lại Chương 1.
 \clearpage
 \phantomsection
-\section*{LỜI NÓI ĐẦU}
-\addcontentsline{toc}{section}{Lời nói đầu}
+\section*{TÓM TẮT}
+\addcontentsline{toc}{section}{Tóm tắt}
 
-Chuỗi thời gian xuất hiện ở hầu hết các lĩnh vực, từ mực nước hồ và lưu lượng sông đến giá chứng khoán và lượng hành khách hàng không. Các mô hình ARMA và ARIMA là công cụ cổ điển để mô tả và dự báo những chuỗi này, nhưng lý thuyết của chúng dựa trên các giả thiết mà dữ liệu thực không phải lúc nào cũng thỏa mãn. Vì vậy nhóm chọn cách học bằng thực nghiệm: lấy từng kết quả lý thuyết, chạy nó trên dữ liệu thực bằng Python, rồi đối chiếu xem lý thuyết nói gì và dữ liệu cho thấy gì.
+Báo cáo kiểm chứng 28 nội dung lý thuyết về chuỗi thời gian dừng, chuỗi không dừng và dự báo trên sáu chuỗi thực, gồm mực nước hồ Huron, số linh miêu bị bẫy, lưu lượng sông Nile, lượng hành khách hàng không, suất sinh lợi và log giá của chỉ số DAX. Nhóm tự cài đặt các phép tính bằng Python, đối chiếu với thư viện \texttt{statsmodels}, dùng mô phỏng để khảo sát ảnh hưởng của cỡ mẫu và đánh giá dự báo ngoài mẫu theo gốc cuốn chiếu.
 
-Báo cáo này là kết quả của quá trình đó. Thay vì nhắc lại toàn bộ lý thuyết, báo cáo chỉ tóm tắt những gì cần cho việc kiểm chứng ở \chg{2}, rồi đi thẳng vào kiểm chứng ở \chg{4}, \chn{5} và \chn{6}. Mỗi kết quả đều có đủ phần phát biểu, cách làm, mã lệnh, số liệu, diễn giải và nhận xét, nên người đọc có thể theo dõi hoặc tự chạy lại. Nơi nào kết quả khớp lý thuyết, nhóm nói rõ; nơi nào lệch, nhóm cố gắng chỉ ra lý do.
-
-Để đọc thuận tiện, các bộ dữ liệu được gọi bằng những ký hiệu ngắn như HU, LY hay DR, và mọi chữ viết tắt đều được giải thích trong Danh mục ký hiệu và chữ viết tắt ngay sau Mục lục. Người đã quen với lý thuyết có thể đọc thẳng các chương kiểm chứng, còn các nhận xét tổng hợp nằm ở \chg{7} và \chg{8}. Mã nguồn đầy đủ và cách chạy lại có trong \phuluc{B}.
-
-Nhóm hy vọng báo cáo này vừa chính xác vừa dễ theo dõi, và mong nhận được những góp ý để hoàn thiện hơn.
+Trong 84 cặp nội dung và bộ dữ liệu được kiểm chứng, 70 cặp phù hợp với lý thuyết, 11 cặp phù hợp một phần và 3 cặp không phù hợp. Các công thức tự cài đặt phần lớn khớp với kết quả từ thư viện đến sai số $10^{-10}$ hoặc nhỏ hơn. Trên chuỗi hành khách hàng không, đưa mùa vụ vào mô hình giúp cải thiện dự báo. Với chuỗi Nile, dự báo bằng trung bình mở rộng có sai số thấp hơn ARIMA ở các chân trời 2, 3 và 5 năm trong đánh giá cuốn chiếu. Những kết quả này cho thấy việc chọn mô hình cần dựa vào cấu trúc của từng chuỗi và các giả thiết mà dữ liệu thỏa mãn. Mã nguồn, dữ liệu và hướng dẫn tái lập được cung cấp trong \phuluc{B}.
 \clearpage
 
-{\hypersetup{linkcolor=black}\setstretch{0.84}\tableofcontents\thispagestyle{fancy}}
-\newpage
-
-% ================= NỘI DUNG =================
-% DANH MỤC KÝ HIỆU VÀ CHỮ VIẾT TẮT: đặt sau Mục lục, trước Chương 1; mọi ký hiệu hoặc chữ viết tắt mới xuất hiện trong báo cáo được thêm vào bảng này.
+{\hypersetup{linkcolor=black}\setstretch{0.84}\tableofcontents}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Danh sách hình vẽ}
+{\hypersetup{linkcolor=black}\listoffigures}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Danh sách bảng}
+{\hypersetup{linkcolor=black}\listoftables}
+% Danh mục ký hiệu và chữ viết tắt đặt sau Danh sách bảng, trước Chương 1.
 \clearpage
 \phantomsection
 \section*{DANH MỤC KÝ HIỆU VÀ CHỮ VIẾT TẮT}
@@ -269,6 +301,8 @@ P, M, K & xếp loại phù hợp, phù hợp một phần, không phù hợp \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+% ================= NỘI DUNG =================
 % CHƯƠNG 1. GIỚI THIỆU
 \clearpage
 \section[Giới thiệu]{GIỚI THIỆU}
@@ -2778,27 +2812,29 @@ Phạm Anh Quốc & Soạn Chương 1 đến 3, thảo luận, kết luận và 
 \addcontentsline{toc}{section}{Phụ lục B. Mã nguồn và tái lập}
 \setcounter{table}{0}\renewcommand{\thetable}{B.\arabic{table}}
 
+\reportattachment{\processeddatadir}{AP_airpassengers.csv}
+\reportattachment{\notebookdir}{AS3179_Nhom7.ipynb}
+\reportattachment{\rawdatadir}{AirPassengers.csv}
+\reportattachment{\processeddatadir}{DP_dax_logprice.csv}
+\reportattachment{\processeddatadir}{DR_dax_returns.csv}
+\reportattachment{\rawdatadir}{EuStockMarkets.csv}
+\reportattachment{\processeddatadir}{HU_lakehuron.csv}
+\reportattachment{\processeddatadir}{LY_lynx_log10.csv}
+\reportattachment{\rawdatadir}{LakeHuron.csv}
+\reportattachment{\processeddatadir}{NI_nile.csv}
+\reportattachment{\rawdatadir}{Nile.csv}
+\reportattachment{\rawdatadir}{lynx.csv}
+\immediate\pdfobj{<< /Names [\attachmentnames] >>}
+\pdfnames{/EmbeddedFiles \the\pdflastobj\space 0 R}
 
 \subsection*{B.1. Notebook đính kèm}
 
-Tệp \texttt{AS3179\_Nhom7.ipynb} chứa mã xử lý dữ liệu, các hàm thống kê, mô phỏng, ước lượng, dự báo và mã sinh bảng, hình của báo cáo. Trong bản PDF, có thể lưu notebook bằng biểu tượng kẹp giấy dưới đây hoặc từ danh sách tệp đính kèm của trình đọc PDF. Trên LMS, cùng tệp này được nộp riêng để có thể mở trực tiếp bằng Jupyter.
-
-\par\noindent
-\immediate\pdfobj stream attr {/Type /EmbeddedFile } file {\notebookdir/AS3179_Nhom7.ipynb}
-\edef\notebookstream{\the\pdflastobj}
-\immediate\pdfobj{<< /Type /Filespec /F (AS3179_Nhom7.ipynb) /UF (AS3179_Nhom7.ipynb)
- /Desc (AS3179 - Nhom 7 - Jupyter Notebook) /EF << /F \notebookstream\space 0 R >> >>}
-\edef\notebookfile{\the\pdflastobj}
-\immediate\pdfobj{<< /Names [(AS3179_Nhom7.ipynb) \notebookfile\space 0 R] >>}
-\edef\notebooknames{\the\pdflastobj}
-\pdfnames{/EmbeddedFiles \notebooknames\space 0 R}
-\leavevmode\pdfannot width 12pt height 12pt depth 0pt {/Subtype /FileAttachment /FS \notebookfile\space 0 R /Name /Paperclip /Contents (AS3179_Nhom7.ipynb) /C [0.1 0.3 0.6]}
-\hspace{16pt}\texttt{AS3179\_Nhom7.ipynb}\quad (mã nguồn của Nhóm 7)
+Tệp \downloadfile{AS3179_Nhom7.ipynb} chứa mã xử lý dữ liệu, các hàm thống kê, mô phỏng, ước lượng, dự báo và mã sinh bảng, hình của báo cáo. Trong Adobe Acrobat Reader, bấm vào tên tệp để chọn nơi lưu. Bạn cũng có thể lưu notebook và các tệp CSV từ bảng \textit{Tệp đính kèm} của trình đọc PDF. Notebook được nộp riêng trên LMS để mở trực tiếp bằng Jupyter.
 
 \subsection*{B.2. Chạy từ năm tệp dữ liệu gốc}
 
 \begin{enumerate}
-\item Đặt notebook cạnh \texttt{AirPassengers.csv}, \texttt{EuStockMarkets.csv}, \texttt{LakeHuron.csv}, \texttt{lynx.csv} và \texttt{Nile.csv}. Cũng có thể giữ nguyên cấu trúc \texttt{data/raw/} trong kho dự án. Notebook kiểm tra SHA-256 của từng CSV trước khi dùng.
+\item Đặt notebook cạnh năm tệp dữ liệu gốc \downloadfile{AirPassengers.csv}, \downloadfile{EuStockMarkets.csv}, \downloadfile{LakeHuron.csv}, \downloadfile{lynx.csv} và \downloadfile{Nile.csv}. Cũng có thể giữ nguyên cấu trúc \texttt{data/raw/} trong kho dự án. Notebook kiểm tra SHA-256 của từng CSV trước khi dùng.
 \item Chọn môi trường Python 3.12 trong Jupyter. Có thể cài các thư viện của lần chạy báo cáo bằng lệnh sau trong môi trường đó.
 \begin{codeblock}
 python -m pip install jupyter ipykernel pillow numpy==2.5.5 pandas==3.1.1 scipy==1.18.1
@@ -2809,7 +2845,7 @@ python -m pip install matplotlib==3.11.2 statsmodels==0.15.0
 
 \subsection*{B.3. Tìm phép tính và đối chiếu đầu ra}
 
-\noindent\begin{tabularx}{\linewidth}{@{}p{4.0cm}X@{}}
+\noindent\begin{tabularx}{\linewidth}{|p{4.0cm}|X|}
 \toprule
 Phần trong notebook & Nội dung trong báo cáo \\
 \midrule
@@ -2819,6 +2855,17 @@ Bài 12, mục 12.1--12.14 & Mười bốn nội dung ARIMA và dự báo của 
 \bottomrule
 \end{tabularx}
 
-Sau một lần chạy, \texttt{data/processed/} có sáu CSV, \texttt{outputs/tables/} có 67 bảng (mỗi bảng ở ba dạng CSV, Markdown và LaTeX) và \texttt{outputs/figures/} có 26 hình PNG. Năm tệp gốc, sáu tệp đã xử lý, notebook, PDF và tệp LaTeX được nộp rời. Để dựng lại bản PDF, đặt \texttt{main.tex} cạnh notebook, giải nén \texttt{figures.zip} tại đó và chạy \texttt{pdflatex main.tex} cho đến khi các tham chiếu ổn định.
+\medskip
+Sáu tệp CSV trong \texttt{data/processed/} được tạo sau khi chạy notebook.
+
+\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}XXX@{}}
+\texttt{HU\_lakehuron.csv} & \texttt{LY\_lynx\_log10.csv} & \texttt{DR\_dax\_returns.csv} \\
+\texttt{NI\_nile.csv} & \texttt{AP\_airpassengers.csv} & \texttt{DP\_dax\_logprice.csv}
+\end{tabularx}
+
+Thư mục \texttt{outputs/tables/} có 67 bảng (mỗi bảng ở ba dạng CSV, Markdown và LaTeX) và \texttt{outputs/figures/} có 26 hình PNG.
+
+Để dựng lại bản PDF từ gói nộp LMS, đặt \texttt{main.tex} cạnh notebook và 11 tệp CSV, giải nén \texttt{figures.zip} tại đó và chạy \texttt{pdflatex main.tex} cho đến khi các tham chiếu ổn định.
 
 \end{document}

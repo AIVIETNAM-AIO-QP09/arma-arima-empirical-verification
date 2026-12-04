@@ -1,4 +1,4 @@
-"""Biên dịch report/main.tex ra PDF bằng pdfLaTeX hai lượt (mục lục, tham chiếu chéo).
+"""Biên dịch report/main.tex bằng pdfLaTeX và cập nhật mục lục, danh sách hình và bảng.
 
 Kết quả: report/build/main.pdf, đồng thời sao chép thành report/BaoCao_AS3179_Nhom7.pdf (bản PDF để nộp và xem nhanh).
 Cần MiKTeX hoặc TeX Live (pdflatex trên PATH). Trong VS Code dùng extension LaTeX Workshop (cấu hình ở .vscode/settings.json);
@@ -20,7 +20,8 @@ def main() -> None:
     (REPORT_DIR / "build").mkdir(exist_ok=True)
     subprocess.run([sys.executable, ROOT / "scripts/07_make_notebook.py"], check=True)
     cmd = ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "-file-line-error", "-output-directory=build", "main.tex"]
-    for _ in range(2):
+    # Lượt hai dàn trang các danh sách và lượt ba cập nhật các số trang đã đổi.
+    for _ in range(3):
         subprocess.run(cmd, cwd=REPORT_DIR, check=True)
     shutil.copy2(REPORT_DIR / "build" / "main.pdf", REPORT_DIR / PDF_NAME)
     print("PDF:", REPORT_DIR / PDF_NAME)

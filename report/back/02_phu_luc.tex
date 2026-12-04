@@ -25,27 +25,29 @@ Phạm Anh Quốc & Soạn Chương 1 đến 3, thảo luận, kết luận và 
 \addcontentsline{toc}{section}{Phụ lục B. Mã nguồn và tái lập}
 \setcounter{table}{0}\renewcommand{\thetable}{B.\arabic{table}}
 
+\reportattachment{\processeddatadir}{AP_airpassengers.csv}
+\reportattachment{\notebookdir}{AS3179_Nhom7.ipynb}
+\reportattachment{\rawdatadir}{AirPassengers.csv}
+\reportattachment{\processeddatadir}{DP_dax_logprice.csv}
+\reportattachment{\processeddatadir}{DR_dax_returns.csv}
+\reportattachment{\rawdatadir}{EuStockMarkets.csv}
+\reportattachment{\processeddatadir}{HU_lakehuron.csv}
+\reportattachment{\processeddatadir}{LY_lynx_log10.csv}
+\reportattachment{\rawdatadir}{LakeHuron.csv}
+\reportattachment{\processeddatadir}{NI_nile.csv}
+\reportattachment{\rawdatadir}{Nile.csv}
+\reportattachment{\rawdatadir}{lynx.csv}
+\immediate\pdfobj{<< /Names [\attachmentnames] >>}
+\pdfnames{/EmbeddedFiles \the\pdflastobj\space 0 R}
 
 \subsection*{B.1. Notebook đính kèm}
 
-Tệp \texttt{AS3179\_Nhom7.ipynb} chứa mã xử lý dữ liệu, các hàm thống kê, mô phỏng, ước lượng, dự báo và mã sinh bảng, hình của báo cáo. Trong bản PDF, có thể lưu notebook bằng biểu tượng kẹp giấy dưới đây hoặc từ danh sách tệp đính kèm của trình đọc PDF. Trên LMS, cùng tệp này được nộp riêng để có thể mở trực tiếp bằng Jupyter.
-
-\par\noindent
-\immediate\pdfobj stream attr {/Type /EmbeddedFile } file {\notebookdir/AS3179_Nhom7.ipynb}
-\edef\notebookstream{\the\pdflastobj}
-\immediate\pdfobj{<< /Type /Filespec /F (AS3179_Nhom7.ipynb) /UF (AS3179_Nhom7.ipynb)
- /Desc (AS3179 - Nhom 7 - Jupyter Notebook) /EF << /F \notebookstream\space 0 R >> >>}
-\edef\notebookfile{\the\pdflastobj}
-\immediate\pdfobj{<< /Names [(AS3179_Nhom7.ipynb) \notebookfile\space 0 R] >>}
-\edef\notebooknames{\the\pdflastobj}
-\pdfnames{/EmbeddedFiles \notebooknames\space 0 R}
-\leavevmode\pdfannot width 12pt height 12pt depth 0pt {/Subtype /FileAttachment /FS \notebookfile\space 0 R /Name /Paperclip /Contents (AS3179_Nhom7.ipynb) /C [0.1 0.3 0.6]}
-\hspace{16pt}\texttt{AS3179\_Nhom7.ipynb}\quad (mã nguồn của Nhóm 7)
+Tệp \downloadfile{AS3179_Nhom7.ipynb} chứa mã xử lý dữ liệu, các hàm thống kê, mô phỏng, ước lượng, dự báo và mã sinh bảng, hình của báo cáo. Trong Adobe Acrobat Reader, bấm vào tên tệp để chọn nơi lưu. Bạn cũng có thể lưu notebook và các tệp CSV từ bảng \textit{Tệp đính kèm} của trình đọc PDF. Notebook được nộp riêng trên LMS để mở trực tiếp bằng Jupyter.
 
 \subsection*{B.2. Chạy từ năm tệp dữ liệu gốc}
 
 \begin{enumerate}
-\item Đặt notebook cạnh \texttt{AirPassengers.csv}, \texttt{EuStockMarkets.csv}, \texttt{LakeHuron.csv}, \texttt{lynx.csv} và \texttt{Nile.csv}. Cũng có thể giữ nguyên cấu trúc \texttt{data/raw/} trong kho dự án. Notebook kiểm tra SHA-256 của từng CSV trước khi dùng.
+\item Đặt notebook cạnh năm tệp dữ liệu gốc \downloadfile{AirPassengers.csv}, \downloadfile{EuStockMarkets.csv}, \downloadfile{LakeHuron.csv}, \downloadfile{lynx.csv} và \downloadfile{Nile.csv}. Cũng có thể giữ nguyên cấu trúc \texttt{data/raw/} trong kho dự án. Notebook kiểm tra SHA-256 của từng CSV trước khi dùng.
 \item Chọn môi trường Python 3.12 trong Jupyter. Có thể cài các thư viện của lần chạy báo cáo bằng lệnh sau trong môi trường đó.
 \begin{codeblock}
 python -m pip install jupyter ipykernel pillow numpy==2.5.5 pandas==3.1.1 scipy==1.18.1
@@ -56,7 +58,7 @@ python -m pip install matplotlib==3.11.2 statsmodels==0.15.0
 
 \subsection*{B.3. Tìm phép tính và đối chiếu đầu ra}
 
-\noindent\begin{tabularx}{\linewidth}{@{}p{4.0cm}X@{}}
+\noindent\begin{tabularx}{\linewidth}{|p{4.0cm}|X|}
 \toprule
 Phần trong notebook & Nội dung trong báo cáo \\
 \midrule
@@ -66,4 +68,15 @@ Bài 12, mục 12.1--12.14 & Mười bốn nội dung ARIMA và dự báo của 
 \bottomrule
 \end{tabularx}
 
-Sau một lần chạy, \texttt{data/processed/} có sáu CSV, \texttt{outputs/tables/} có 67 bảng (mỗi bảng ở ba dạng CSV, Markdown và LaTeX) và \texttt{outputs/figures/} có 26 hình PNG. Năm tệp gốc, sáu tệp đã xử lý, notebook, PDF và tệp LaTeX được nộp rời. Để dựng lại bản PDF, đặt \texttt{main.tex} cạnh notebook, giải nén \texttt{figures.zip} tại đó và chạy \texttt{pdflatex main.tex} cho đến khi các tham chiếu ổn định.
+\medskip
+Sáu tệp CSV trong \texttt{data/processed/} được tạo sau khi chạy notebook.
+
+\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}XXX@{}}
+\texttt{HU\_lakehuron.csv} & \texttt{LY\_lynx\_log10.csv} & \texttt{DR\_dax\_returns.csv} \\
+\texttt{NI\_nile.csv} & \texttt{AP\_airpassengers.csv} & \texttt{DP\_dax\_logprice.csv}
+\end{tabularx}
+
+Thư mục \texttt{outputs/tables/} có 67 bảng (mỗi bảng ở ba dạng CSV, Markdown và LaTeX) và \texttt{outputs/figures/} có 26 hình PNG.
+
+Để dựng lại bản PDF từ gói nộp LMS, đặt \texttt{main.tex} cạnh notebook và 11 tệp CSV, giải nén \texttt{figures.zip} tại đó và chạy \texttt{pdflatex main.tex} cho đến khi các tham chiếu ổn định.

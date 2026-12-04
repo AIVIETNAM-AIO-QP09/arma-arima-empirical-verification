@@ -1,6 +1,6 @@
 """Đóng gói báo cáo để upload lên Overleaf (compiler pdfLaTeX, main document main.tex): dist/AS3179_Nhom7_Overleaf.zip.
 
-Cấu trúc trong zip: main.tex ở gốc, front/, chapters/, back/, assets/, figures/ (PNG), tables/ (chỉ .tex). Đường dẫn
+Cấu trúc trong zip: main.tex ở gốc, front/, chapters/, back/, assets/, figures/ (PNG), tables/ (chỉ .tex), notebook và CSV đính kèm. Đường dẫn
 ../outputs/figures và ../outputs/tables trong main.tex được đổi thành figures và tables cho khớp Overleaf. Chỉ đưa vào zip những hình
 và bảng mà báo cáo thực sự gọi, nên gói gọn nhẹ. Đây là gói biên dịch, không phải gói nộp bài (xem 05_package_submission.py).
 """
@@ -27,8 +27,17 @@ def main() -> None:
     used_tabs = set(re.findall(r"\\tabdir/([A-Za-z0-9_]+)\.tex", body))
     with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
         z.write(ROOT / "AS3179_Nhom7.ipynb", "AS3179_Nhom7.ipynb")
+        for folder in ("data/raw", "data/processed"):
+            for path in sorted((ROOT / folder).glob("*.csv")):
+                z.write(path, f"{folder}/{path.name}")
         for name, text in texts.items():
-            z.writestr(name, text.replace(r"\newcommand{\notebookdir}{..}", r"\newcommand{\notebookdir}{.}").replace("{../outputs/figures}", "{figures}").replace("{../outputs/tables}", "{tables}"))
+            z.writestr(name, (
+                text.replace(r"\newcommand{\notebookdir}{..}", r"\newcommand{\notebookdir}{.}")
+                .replace("{../outputs/figures}", "{figures}")
+                .replace("{../outputs/tables}", "{tables}")
+                .replace("{../data/raw}", "{data/raw}")
+                .replace("{../data/processed}", "{data/processed}")
+            ))
         for f in sorted((REPORT / "assets").glob("*")):
             z.write(f, f"assets/{f.name}")
         for n in sorted(used_tabs):

@@ -10,7 +10,7 @@
     }
   ],
   "latex-workshop.latex.recipes": [
-    { "name": "pdflatex ×2 (mục lục, tham chiếu)", "tools": ["pdflatex", "pdflatex"] }
+    { "name": "pdflatex ×3 (mục lục, danh sách hình và bảng)", "tools": ["pdflatex", "pdflatex", "pdflatex"] }
   ],
   "latex-workshop.latex.recipe.default": "first",
   "latex-workshop.latex.outDir": "%DIR%/build",

@@ -260,7 +260,7 @@ Gói nội bộ `as3179ts` được cài ở chế độ editable (`-e .`). `req
 
 **Biên dịch báo cáo**
 
-- *VS Code (khuyến nghị):* cài MiKTeX (`winget install MiKTeX.MiKTeX --scope user`) và extension *LaTeX Workshop* (đã gợi ý trong `.vscode/extensions.json`); mở `report/main.tex` rồi lưu (Ctrl+S) là tự biên dịch bằng pdfLaTeX hai lượt vào `report/build/`.
+- *VS Code (khuyến nghị):* cài MiKTeX (`winget install MiKTeX.MiKTeX --scope user`) và extension *LaTeX Workshop* (đã gợi ý trong `.vscode/extensions.json`); mở `report/main.tex` rồi lưu (Ctrl+S) là tự biên dịch bằng pdfLaTeX ba lượt vào `report/build/`.
 - *Dòng lệnh:* `python scripts\04_build_report.py`, kết quả là `report/BaoCao_AS3179_Nhom7.pdf`.
 
 **Overleaf**

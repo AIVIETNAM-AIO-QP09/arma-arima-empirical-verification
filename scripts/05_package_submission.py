@@ -26,8 +26,12 @@ def single_tex():
         return pattern.sub(expand, path.read_text(encoding="utf8").rstrip())
 
     source = pattern.sub(expand, (REPORT / "main.tex").read_text(encoding="utf8"))
-    return source.replace("{../outputs/figures}", "{figures}").replace(
-        r"\newcommand{\notebookdir}{..}", r"\newcommand{\notebookdir}{.}")
+    return (
+        source.replace("{../outputs/figures}", "{figures}")
+        .replace(r"\newcommand{\notebookdir}{..}", r"\newcommand{\notebookdir}{.}")
+        .replace("{../data/raw}", "{.}")
+        .replace("{../data/processed}", "{.}")
+    )
 
 
 def main():
