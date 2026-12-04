@@ -11,20 +11,16 @@ DR và DP cùng là chỉ số DAX nhưng ở hai dạng. Log giá đóng cửa 
 \begin{table}[H]
 \centering\footnotesize
 \caption{Sáu bộ dữ liệu được sử dụng}\label{tab:dulieu}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{|p{1.4cm}|p{3.4cm}|p{2.0cm}|p{4.4cm}|r|p{2.6cm}|p{3.4cm}|}
-\toprule
-Ký hiệu & Nguồn & Quan sát & Biến được mô hình hóa & $n$ & Thời gian & Phép biến đổi \\
-\midrule
-HU & \dlk{2} & hằng năm & mực nước hồ, tính bằng ft & 98 & 1875--1972 & không; thêm biến xu thế $x=\text{năm}-1920$ \\
-LY & \dlk{3} & hằng năm & số linh miêu bị bẫy ở Canada & 114 & 1821--1934 & $\log_{10}$ \\
-DR & \dlk{4} & ngày giao dịch & suất sinh lợi log, tính bằng \% & 1859 & $t=2,\dots,1860$ & $100\,\Delta\log P_t$ \\
-NI & \dlk{5} & hằng năm & lưu lượng sông Nile tại Aswan, đơn vị $10^8\,\mathrm{m}^3$ & 100 & 1871--1970 & không; huấn luyện 80, kiểm định 20 \\
-AP & \dlk{6} & hằng tháng & hành khách hàng không quốc tế, đơn vị nghìn người & 144 & 01/1949--12/1960 & $\log$; huấn luyện 120, kiểm định 24 \\
-DP & \dlk{4} & ngày giao dịch & log giá đóng cửa & 1860 & $t=1,\dots,1860$ & $\log P_t$; huấn luyện 1500, kiểm định 360 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
+\begin{tabularx}{\linewidth}{|l|l|L{1.8cm}|Y|r|L{2.4cm}|L{3.7cm}|}
+\hline
+\textbf{Ký hiệu} & \textbf{Nguồn} & \textbf{Quan sát} & \textbf{Biến được mô hình hóa} & \textbf{$n$} & \textbf{Thời gian} & \textbf{Phép biến đổi} \\ \hline
+HU & \dlk{2} & hằng năm & mực nước hồ, tính bằng ft & 98 & 1875--1972 & không; thêm biến xu thế $x=\text{năm}-1920$ \\ \hline
+LY & \dlk{3} & hằng năm & số linh miêu bị bẫy ở Canada & 114 & 1821--1934 & $\log_{10}$ \\ \hline
+DR & \dlk{4} & ngày giao dịch & suất sinh lợi log, tính bằng \% & 1859 & $t=2,\dots,1860$ & $100\,\Delta\log P_t$ \\ \hline
+NI & \dlk{5} & hằng năm & lưu lượng sông Nile tại Aswan, đơn vị $10^8\,\mathrm{m}^3$ & 100 & 1871--1970 & không; huấn luyện 80, kiểm định 20 \\ \hline
+AP & \dlk{6} & hằng tháng & hành khách hàng không quốc tế, đơn vị nghìn người & 144 & 01/1949--12/1960 & $\log$; huấn luyện 120, kiểm định 24 \\ \hline
+DP & \dlk{4} & ngày giao dịch & log giá đóng cửa & 1860 & $t=1,\dots,1860$ & $\log P_t$; huấn luyện 1500, kiểm định 360 \\ \hline
+\end{tabularx}
 \end{table}
 
 \subsection{Xử lý dữ liệu}
@@ -71,22 +67,19 @@ chẳng hạn khoảng $0.005$ khi $B=2000$ và $\hat p\approx0.95$, còn với 
 \begin{table}[H]
 \centering\footnotesize
 \caption{Các mô phỏng và mô hình ``sự thật'' tương ứng}\label{tab:mophong}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{|l|p{12.5cm}|}
-\toprule
-Nội dung & Mô hình dùng làm ``sự thật'' \\
-\midrule
-\ndlk{4.1(c)} & AR(1) với $\phi=0.6$, $n=100$ \\
-\ndlk{4.2(a)} & AR(1) với $\hat\phi$ và $\hat\sigma$ của HU, $n=98$ \\
-\ndlk{4.2(d)} & MA(2) với $\hat\theta$ của HU, $n=98$ \\
-\ndlk{4.2(e)} & nhiễu trắng, $n=200$, để minh họa việc khớp thừa tham số ARMA(1,1) \\
-\ndlk{4.3(a)} & nhiễu iid $N(0,1)$, $n=200$ \\
-\ndlk{4.3(c)} & AR(2) với $\hat\phi$ của LY, $n=114$ \\
-\ndlk{5.1(b)} & bước ngẫu nhiên có trôi với $\hat\delta$ và $\hat\sigma$ của DP, và các bước ngẫu nhiên độc lập \\
-\ndlk{5.3(a)} & nhiễu trắng $n=400$ ($1000$ chuỗi) cho $\hat\rho(1)$ của chuỗi đã sai phân; nhiễu trắng và bước ngẫu nhiên $n=100$, $B=5000$ cho hai chi phí \\
-\ndlk{5.3(b)} & bước ngẫu nhiên ($n=200$), AR(1) với $\phi=0.95,0.9,0.8$ ($n=100,200$) và nhiễu iid $N(0,1)$ có mức tăng $2$ từ quan sát thứ $51$ ($n=100$) \\
-\ndlk{6.2(a)} & ARIMA$(0,1,1)$ với $\theta=-0.5$, và với tham số của NI \\
-\bottomrule
+\begin{tabular}{|l|L{12.5cm}|}
+\hline
+\textbf{Nội dung} & \textbf{Mô hình dùng làm ``sự thật''} \\ \hline
+\ndlk{4.1(c)} & AR(1) với $\phi=0.6$, $n=100$ \\ \hline
+\ndlk{4.2(a)} & AR(1) với $\hat\phi$ và $\hat\sigma$ của HU, $n=98$ \\ \hline
+\ndlk{4.2(d)} & MA(2) với $\hat\theta$ của HU, $n=98$ \\ \hline
+\ndlk{4.2(e)} & nhiễu trắng, $n=200$, để minh họa việc khớp thừa tham số ARMA(1,1) \\ \hline
+\ndlk{4.3(a)} & nhiễu iid $N(0,1)$, $n=200$ \\ \hline
+\ndlk{4.3(c)} & AR(2) với $\hat\phi$ của LY, $n=114$ \\ \hline
+\ndlk{5.1(b)} & bước ngẫu nhiên có trôi với $\hat\delta$ và $\hat\sigma$ của DP, và các bước ngẫu nhiên độc lập \\ \hline
+\ndlk{5.3(a)} & nhiễu trắng $n=400$ ($1000$ chuỗi) cho $\hat\rho(1)$ của chuỗi đã sai phân; nhiễu trắng và bước ngẫu nhiên $n=100$, $B=5000$ cho hai chi phí \\ \hline
+\ndlk{5.3(b)} & bước ngẫu nhiên ($n=200$), AR(1) với $\phi=0.95,0.9,0.8$ ($n=100,200$) và nhiễu iid $N(0,1)$ có mức tăng $2$ từ quan sát thứ $51$ ($n=100$) \\ \hline
+\ndlk{6.2(a)} & ARIMA$(0,1,1)$ với $\theta=-0.5$, và với tham số của NI \\ \hline
 \end{tabular}
 \end{table}
 
@@ -103,15 +96,12 @@ Mỗi nội dung kiểm chứng kết thúc bằng một nhận xét xếp loạ
 \begin{table}[H]
 \centering\footnotesize
 \caption{Thang xếp loại mức độ phù hợp}\label{tab:thangdo}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\linewidth}{|l|X|X|}
-\toprule
-Mức & Đại lượng tính toán hoặc mô phỏng & Kết quả trên dữ liệu thực \\
-\midrule
-Phù hợp & Sai khác với công thức hoặc thư viện trong dung sai ở \muc{3.3} (thường $10^{-8}$, riêng phương sai dự báo mùa vụ dùng dung sai tương đối $2\times10^{-3}$). Sai số mô phỏng trong $3$ MCSE. & Kết luận khớp lý thuyết ở mức ý nghĩa 5\%, hoặc nằm trong dải $\pm1.96/\sqrt n$. \\
-Phù hợp một phần & Đúng về dạng hoặc chiều hướng nhưng sai khác lớn hơn dung sai trên. & Đúng với một số bộ dữ liệu, độ trễ hoặc chân trời nhưng không với tất cả. \\
-Không phù hợp & Trái với dạng hoặc chiều hướng mà lý thuyết nêu. & Trái với kết luận của lý thuyết ở hầu hết các bộ áp dụng. \\
-\bottomrule
+\begin{tabularx}{\linewidth}{|l|Y|Y|}
+\hline
+\textbf{Mức} & \textbf{Đại lượng tính toán hoặc mô phỏng} & \textbf{Kết quả trên dữ liệu thực} \\ \hline
+Phù hợp & Sai khác với công thức hoặc thư viện trong dung sai ở \muc{3.3} (thường $10^{-8}$, riêng phương sai dự báo mùa vụ dùng dung sai tương đối $2\times10^{-3}$). Sai số mô phỏng trong $3$ MCSE. & Kết luận khớp lý thuyết ở mức ý nghĩa 5\%, hoặc nằm trong dải $\pm1.96/\sqrt n$. \\ \hline
+Phù hợp một phần & Đúng về dạng hoặc chiều hướng nhưng sai khác lớn hơn dung sai trên. & Đúng với một số bộ dữ liệu, độ trễ hoặc chân trời nhưng không với tất cả. \\ \hline
+Không phù hợp & Trái với dạng hoặc chiều hướng mà lý thuyết nêu. & Trái với kết luận của lý thuyết ở hầu hết các bộ áp dụng. \\ \hline
 \end{tabularx}
 \end{table}
 

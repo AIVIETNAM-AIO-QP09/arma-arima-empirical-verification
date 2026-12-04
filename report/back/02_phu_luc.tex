@@ -6,16 +6,14 @@
 
 \begin{table}[H]
 \centering\small
-\begin{tabular}{|p{3.6cm}|p{10.6cm}|p{1.9cm}|}
-\toprule
-Thành viên & Công việc & Đóng góp \\
-\midrule
-Lý Anh Quân & Tổ chức mã nguồn Python và kiểm thử tự động & 20\% \\
-Vũ Trần Hoàng Quân & Kiểm chứng và viết Chương 4: chuỗi dừng và mô hình ARMA & 20\% \\
-Hồ Lê Ngọc Quang & Kiểm chứng và viết Chương 5: chuỗi không dừng và ARIMA & 20\% \\
-Phạm Nhật Quang & Kiểm chứng và viết Chương 6: dự báo và đánh giá dự báo & 20\% \\
-Phạm Anh Quốc & Soạn Chương 1 đến 3, thảo luận, kết luận và dàn trang LaTeX & 20\% \\
-\bottomrule
+\begin{tabular}{|L{3.6cm}|L{10.6cm}|c|}
+\hline
+\textbf{Thành viên} & \textbf{Công việc} & \textbf{Đóng góp} \\ \hline
+Lý Anh Quân & Tổ chức mã nguồn Python và kiểm thử tự động & 20\% \\ \hline
+Vũ Trần Hoàng Quân & Kiểm chứng và viết Chương 4: chuỗi dừng và mô hình ARMA & 20\% \\ \hline
+Hồ Lê Ngọc Quang & Kiểm chứng và viết Chương 5: chuỗi không dừng và ARIMA & 20\% \\ \hline
+Phạm Nhật Quang & Kiểm chứng và viết Chương 6: dự báo và đánh giá dự báo & 20\% \\ \hline
+Phạm Anh Quốc & Soạn Chương 1 đến 3, thảo luận, kết luận và dàn trang LaTeX & 20\% \\ \hline
 \end{tabular}
 \end{table}
 
@@ -58,25 +56,27 @@ python -m pip install matplotlib==3.11.2 statsmodels==0.15.0
 
 \subsection*{B.3. Tìm phép tính và đối chiếu đầu ra}
 
-\noindent\begin{tabularx}{\linewidth}{|p{4.0cm}|X|}
-\toprule
-Phần trong notebook & Nội dung trong báo cáo \\
-\midrule
-Dữ liệu và khám phá & Sáu chuỗi HU, LY, DR, NI, AP, DP; bảng mô tả và đồ thị ở Chương 3. \\
-Bài 11, mục 11.1--11.14 & Mười bốn nội dung ARMA của Chương 4. Bảng cuối Bài 11 ghi địa chỉ báo cáo cho từng mục. \\
-Bài 12, mục 12.1--12.14 & Mười bốn nội dung ARIMA và dự báo của Chương 5 và 6. Chẳng hạn, mục 12.13 tính kiểm định Diebold--Mariano ở mục 6.3(c) cho AP, NI và DP. \\
-\bottomrule
+\noindent\begin{tabularx}{\linewidth}{|L{4.6cm}|l|Y|}
+\hline
+\textbf{Phần trong notebook} & \textbf{Vị trí} & \textbf{Nội dung đối chiếu} \\ \hline
+Dữ liệu và khám phá & Chương 3 & Bảng mô tả và đồ thị của sáu chuỗi HU, LY, DR, NI, AP, DP. \\ \hline
+Bài 11, mục 11.1--11.14 & Chương 4 & 14 nội dung kiểm chứng ARMA. Bảng cuối Bài 11 ghi mục tương ứng trong báo cáo. \\ \hline
+Bài 12, mục 12.1--12.14 & Chương 5 và 6 & 14 nội dung về ARIMA và dự báo. Mục 12.13 tính kiểm định Diebold--Mariano cho AP, NI và DP ở mục 6.3(c) của báo cáo. \\ \hline
 \end{tabularx}
 
 \medskip
-Sáu tệp CSV trong \texttt{data/processed/} được tạo sau khi chạy notebook.
+\noindent\textbf{Tệp đầu ra sau khi chạy notebook}
+\begin{description}[style=multiline,leftmargin=3.8cm,labelwidth=3.5cm,labelsep=0.3cm,topsep=4pt,itemsep=2pt,parsep=0pt]
+\item[\texttt{data/processed/}] Sáu tệp dữ liệu đã xử lý\newline
+\texttt{HU\_lakehuron.csv}, \texttt{LY\_lynx\_log10.csv}, \texttt{DR\_dax\_returns.csv},\newline
+\texttt{NI\_nile.csv}, \texttt{AP\_airpassengers.csv}, \texttt{DP\_dax\_logprice.csv}.
+\item[\texttt{outputs/tables/}] 67 bảng, mỗi bảng có bản CSV, Markdown và LaTeX.
+\item[\texttt{outputs/figures/}] 26 hình PNG.
+\end{description}
 
-\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}XXX@{}}
-\texttt{HU\_lakehuron.csv} & \texttt{LY\_lynx\_log10.csv} & \texttt{DR\_dax\_returns.csv} \\
-\texttt{NI\_nile.csv} & \texttt{AP\_airpassengers.csv} & \texttt{DP\_dax\_logprice.csv}
-\end{tabularx}
-
-Thư mục \texttt{outputs/tables/} có 67 bảng (mỗi bảng ở ba dạng CSV, Markdown và LaTeX) và \texttt{outputs/figures/} có 26 hình PNG.
-
-Để dựng lại bản PDF từ gói nộp LMS, đặt \texttt{main.tex} cạnh notebook và 11 tệp CSV, giải nén \texttt{figures.zip} tại đó và chạy \texttt{pdflatex main.tex} cho đến khi các tham chiếu ổn định.
+\medskip
+\noindent\textbf{Biên dịch lại bản PDF từ gói nộp LMS}\par\smallskip
+\noindent Đặt \texttt{main.tex}, notebook và 11 tệp CSV trong cùng một thư mục. Giải nén \texttt{figures.zip} tại đó rồi chạy lệnh sau ba lượt để cập nhật mục lục, các danh sách và tham chiếu.
+\begin{codeblock}
+pdflatex main.tex
+\end{codeblock}

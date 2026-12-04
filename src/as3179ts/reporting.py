@@ -1,4 +1,4 @@
-"""Xuất bảng kết quả: CSV (đủ chữ số), Markdown và LaTeX (booktabs) vào outputs/tables/, tên tab_b<bài>_<mục>_<nội dung>.
+"""Xuất bảng kết quả dạng CSV (đủ chữ số), Markdown và LaTeX vào outputs/tables/.
 
 Chú thích (caption), nhãn cột, định dạng số nằm ở một nơi (captions.py) để mọi bảng trình bày nhất quán.
 """
@@ -218,22 +218,28 @@ def to_markdown(df: pd.DataFrame, caption: str | None = None, fmt: dict | None =
     return head + "\n".join(rows) + "\n" + tail
 
 
-def _to_latex_tall(d: pd.DataFrame, cells: list, n_idx: int, name: str, caption: str, note: str | None) -> str:
-    """Bảng rộng mà ít dòng (nhiều đại lượng, vài bộ dữ liệu) được xoay: mỗi hàng một đại lượng, mỗi cột một bộ/mô hình."""
-    labels = [cap(", ".join(str(x) for x in row[:n_idx])) for row in cells]
-    names = list(d.columns[n_idx:])
-    header = " & ".join(tex(c) for c in ["Đại lượng"] + labels) + r" \\"
-    body = "\n".join(" & ".join(tex(x) for x in [names[k]] + [row[n_idx + k] for row in cells]) + r" \\" for k in range(len(names)))
-    spec = "|" + "|".join("l" + "r" * len(cells)) + "|"
+def _latex_table(name, caption, note, size, spec, headings, rows) -> str:
+    header = " & ".join(rf"\textbf{{{tex(value)}}}" for value in headings)
+    body = [" & ".join(tex(value) for value in row) for row in rows]
+    end_row = r" \\ \hline" + "\n"
+    content = end_row.join([header, *body]) + end_row
     notes = rf"\par\vspace{{2pt}}{{\footnotesize\textit{{Ghi chú:}} {tex(note)}}}" if note else ""
-    return (f"\\begin{{table}}[H]\n\\centering\\footnotesize\n\\caption{{{tex(caption)}}}\\label{{tab:{name}}}\n"
-            f"\\begin{{adjustbox}}{{max width=\\linewidth}}\n\\begin{{tabular}}{{{spec}}}\n\\toprule\n{header}\n\\midrule\n{body}\n\\bottomrule\n"
+    return (f"\\begin{{table}}[H]\n\\centering{size}\n\\caption{{{tex(caption)}}}\\label{{tab:{name}}}\n"
+            f"\\begin{{adjustbox}}{{max width=\\linewidth}}\n\\begin{{tabular}}{{{spec}}}\n\\hline\n{content}"
             f"\\end{{tabular}}\n\\end{{adjustbox}}{notes}\n\\end{{table}}\n")
+
+
+def _to_latex_tall(d: pd.DataFrame, cells: list, n_idx: int, name: str, caption: str, note: str | None) -> str:
+    """Bảng rộng mà ít dòng: mỗi hàng một đại lượng, mỗi cột một bộ/mô hình."""
+    labels = [cap(", ".join(str(x) for x in row[:n_idx])) for row in cells]
+    rows = [[heading, *(row[j] for row in cells)] for j, heading in enumerate(d.columns[n_idx:], start=n_idx)]
+    spec = "|" + "|".join("l" + "r" * len(cells)) + "|"
+    return _latex_table(name, caption, note, r"\footnotesize", spec, ["Đại lượng", *labels], rows)
 
 
 def to_latex(df: pd.DataFrame, name: str, caption: str, fmt: dict | None = None, index_label: str | None = None,
              note: str | None = None) -> str:
-    """Bảng booktabs, tự co về vừa bề rộng trang; cột chữ dài dùng p{}; có caption, nhãn `tab:<name>` và ghi chú."""
+    """Xuất bảng LaTeX có đường kẻ liền, tiêu đề đậm, nhãn `tab:<name>` và ghi chú."""
     d = _prepare(df, index_label)
     fmt = fmt or {}
     cells = [[fmt_value(v, c, fmt.get(c), latex=True) for v, c in zip(r, d.columns)] for r in d.itertuples(index=False)]
@@ -245,6 +251,7 @@ def to_latex(df: pd.DataFrame, name: str, caption: str, fmt: dict | None = None,
     maxlen = [max(len(plain(c)), *(len(plain(row[j])) for row in cells)) for j, c in enumerate(d.columns)]
     numeric = [pd.api.types.is_numeric_dtype(d.iloc[:, j]) and not pd.api.types.is_bool_dtype(d.iloc[:, j]) for j in range(ncol)]
     long_text = [j for j in range(ncol) if not numeric[j] and maxlen[j] > 28]
+    long_numeric_headings = [j for j, c in enumerate(d.columns) if ncol >= 6 and numeric[j] and len(plain(c)) >= 24]
     share = {j: min(maxlen[j], 60) for j in long_text}
     frac = 0.97 if len(long_text) == ncol else 0.72
     cols = []
@@ -254,17 +261,15 @@ def to_latex(df: pd.DataFrame, name: str, caption: str, fmt: dict | None = None,
             if len(long_text) < ncol:      # cột chữ cạnh các cột số: không rộng hơn mức chữ cần (≈ 0.0105 bề rộng mỗi ký tự)
                 w = min(w, 0.0105 * share[j])
             cols.append(r">{\raggedright\arraybackslash}p{\dimexpr " + f"{w:.3f}" + r"\linewidth-2\tabcolsep\relax}")
+        elif j in long_numeric_headings:
+            # Ngắt tiêu đề dài để giữ cỡ chữ và vẫn căn phải số liệu.
+            w = min(0.18, 0.65 / len(long_numeric_headings))
+            cols.append(rf">{{\raggedleft\arraybackslash}}p{{\dimexpr {w:.3f}\linewidth-2\tabcolsep\relax}}")
         else:
             cols.append("r" if numeric[j] else ("c" if pd.api.types.is_bool_dtype(d.iloc[:, j]) else "l"))
-    spec = "|" + "|".join(cols) + "|"   # có đường kẻ dọc giữa các cột
-    header = " & ".join(tex(c) for c in d.columns) + r" \\"
-    end = r" \\[3pt]" if long_text else r" \\"   # bảng có cột chữ dài: thêm chút khoảng cách giữa các hàng
-    body = "\n".join(" & ".join(tex(x) for x in row) + end for row in cells)
+    spec = "|" + "|".join(cols) + "|"
     size = r"\scriptsize" if ncol >= 9 else r"\footnotesize"
-    notes = rf"\par\vspace{{2pt}}{{\footnotesize\textit{{Ghi chú:}} {tex(note)}}}" if note else ""
-    return (f"\\begin{{table}}[H]\n\\centering{size}\n\\caption{{{tex(caption)}}}\\label{{tab:{name}}}\n"
-            f"\\begin{{adjustbox}}{{max width=\\linewidth}}\n\\begin{{tabular}}{{{spec}}}\n\\toprule\n{header}\n\\midrule\n{body}\n\\bottomrule\n"
-            f"\\end{{tabular}}\n\\end{{adjustbox}}{notes}\n\\end{{table}}\n")
+    return _latex_table(name, caption, note, size, spec, d.columns, cells)
 
 
 def save_table(df: pd.DataFrame, name: str, caption: str | None = None, fmt: dict | None = None, index_label: str | None = None,
